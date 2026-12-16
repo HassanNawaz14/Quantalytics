@@ -21,22 +21,24 @@ deliverables/
   README.md                     # this file
   fact_sheet.md                 # verified numbers + evidence index (Step 2)
   known_limitations.md          # defect & data-quality register (Step 2)
+  analysis/
+    step3_analysis.py           # deterministic Step 3 script (seed 20261216; ~2 min run)
   evidence/
     data_requests.md            # SQL pack + screenshot checklist (Step 1 — ready)
     inbox/                      # your CSV exports + errors.md + author_info.md
     screenshots/                # your PNGs + notes.md
-    figures/                    # generated figures/tables for the documents
+    figures/                    # Step 3 figures (fig1–fig6, PDF+PNG), tables, step3_summary.md, run_log.txt
   business_report/              # LaTeX source + Quantalytics_Business_Report.pdf
   paper/                        # IEEEtran source + refs.bib + Quantalytics_Research_Paper.pdf
 ```
 
-## Current status (2026-12-16)
+## Current status (2026-12-17)
 
 - [x] Plan saved to `../plan.md`
 - [x] **Step 1 complete:** request pack + user exports (Q00–Q10 CSVs; 12-page Power BI PDF export; page PNGs rendered from the PDF in `evidence/screenshots/`).
-- [x] **Step 2 draft saved:** `fact_sheet.md` (verified counts, coverage, pipeline audit, dashboard cross-check, evidence index) and `known_limitations.md` (H/M/L defect & limitation register).
-- [ ] Step 3 — Analysis + figures — **next session**
-- [ ] Step 4 — Business report
+- [x] **Step 2 complete:** `fact_sheet.md` (verified counts, coverage, pipeline audit, dashboard cross-check, evidence index) and `known_limitations.md` (H/M/L defect & limitation register).
+- [x] **Step 3 complete (2026-12-17):** `analysis/step3_analysis.py` regenerates 6 figures, 10 result tables, `step3_summary.md` and `run_log.txt` in `evidence/figures/`; dashboard replication 33/36 match, 2 not recomputable; `fact_sheet.md` §7 records all recomputed results.
+- [ ] Step 4 — Business report — **next session**
 - [ ] Step 5 — IEEE paper
 - [ ] Step 6 — Review & package
 
@@ -45,12 +47,12 @@ deliverables/
 - Snapshot captured `2026-12-16T00:19:41Z`; IBM data `2026-02-24 → 2026-10-19`; Gold Kp ends `2026-09-25`; Gold `fact_environment` 1,832 rows, `fact_backend_daily` 665, `fact_qubit_calibration` 480,012.
 - NOAA Kp covers 202/240 report days (2026-09-25 gap); 1,095 newer NOAA Bronze rows (3 files, 26 Oct–9 Nov) not yet in Silver; IBM collection stops after 19 Oct; dashboard Data Freshness shows 1,344 h.
 - `init_error` is 100% NULL and `operational` 100% true; quarantine rows retained = 0; Gold audit `rows_updated = 0` everywhere and incremental `rows_inserted` includes candidate `fact_environment` rows (audit artifact).
-- Dashboard cards for row counts, averages, coverage, storm (26) and quiet (87) days match the exports; correlation/effect cards remain exploratory (to be recomputed in Step 3).
+- Dashboard descriptive cards (counts, averages, coverage, 26 storm / 87 quiet days, Health Index, T2/T1, SDs) replicate from the exports; row-level "T2 > 2×T1 = 0.4%" and Data Freshness are not recomputable.
+- **Step 3 inferential results:** 0 of 72 lag correlations survive BH-FDR (strongest pooled T1 lag 7 r=0.125, 95% CI −0.04 to 0.28, q=0.34); storm-vs-quiet pooled daily T1 +2.02% (95% CI −2.19 to +6.29%, p=0.336; 0/16 FDR-significant); event study near-null (pooled T1 day 0 +0.38%, day +1 +2.38%, CIs span 0); placebo Kp shift +30 d gives r=0.133 ≈ strongest real lag; T1 trends negative (fez −2.13, kingston −3.01, marrakesh −6.01 µs per 30 d).
 - Evidence gaps: `q09_daily_qubit_means.csv` was truncated to 1,000 rows (optional); `q10_databricks_usage.csv` lacks the `unit` column.
 
 ## What is still needed from you
 
-1. Fill in `evidence/screenshots/notes.md` (partially pre-filled) — confirm Power BI last refresh, PBIX file used, and "nothing else to add".
-2. Fill in `evidence/inbox/author_info.md` — author names, affiliation, emails, course/instructor, print date, and confirm page targets (business report ~10–15 pp, IEEE paper ~6–8 pp).
-3. Optional: re-export `q09_daily_qubit_means.csv` using **Download full results** (currently only 1,000 rows / through 3 Mar 2026) and add the missing `unit` column in the Q10 usage query.
-4. Next session: I run the statistical analysis + figures (Step 3), then draft the business report (Step 4) and IEEE paper (Step 5) from `fact_sheet.md` + `known_limitations.md`.
+1. Confirm Power BI capture time / last refresh in `evidence/screenshots/notes.md` (partially pre-filled; non-blocking).
+2. Optional: re-export `q09_daily_qubit_means.csv` using **Download full results** and add the missing `unit` column in the Q10 usage query.
+3. Next session: draft the business report (Step 4) and IEEE paper (Step 5) from `fact_sheet.md` + `known_limitations.md`, using `evidence/figures/` and `evidence/screenshots/`.

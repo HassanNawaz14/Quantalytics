@@ -26,11 +26,13 @@ deliverables/
   README.md                     # index, snapshot date, commit pinned (dd51b48), how to reproduce
   fact_sheet.md                 # single source of truth: every number + its evidence source (Step 2)
   known_limitations.md          # consolidated defect/data-quality register used by both documents (Step 2)
+  analysis/
+    step3_analysis.py           # deterministic Step 3 script (seed 20261216) — regenerates figures/tables (~2 min)
   evidence/
     data_requests.md            # SQL pack + screenshot checklist (Step 1)
     inbox/                      # user CSV exports (q00_*.csv ...)
     screenshots/                # user PNGs (p1_overview.png ...)
-    figures/                    # figures/tables generated for the documents (Step 3)
+    figures/                    # generated figures/tables (Step 3) + step3_summary.md + run_log.txt
   business_report/              # LaTeX source + compiled Quantalytics_Business_Report.pdf (Step 4)
   paper/                        # IEEEtran LaTeX + refs.bib + compiled Quantalytics_Research_Paper.pdf (Step 5)
 ```
@@ -86,10 +88,10 @@ Step 1 (request pack → you run queries/capture screenshots) → Steps 2–3 (f
 - [x] Plan approved and saved to `plan.md` (2026-12-16)
 - [x] Step 1 — Data & evidence request pack complete (2026-12-16)
 - [x] User returns exports/screenshots (2026-12-16; Q00–Q10 CSVs + 12-page Power BI PDF export; PNGs rendered from the PDF)
-- [x] Step 2 — Fact sheet + limitations register — draft saved 2026-12-16 (`deliverables/fact_sheet.md`, `deliverables/known_limitations.md`); finalize after remaining user inputs
-- [ ] Step 3 — Analysis + figures — NEXT SESSION
-- [ ] Step 4 — Business report
+- [x] Step 2 — Fact sheet + limitations register — draft saved 2026-12-16 (`deliverables/fact_sheet.md`, `deliverables/known_limitations.md`); updated with Step 3 results (see below)
+- [x] Step 3 — Analysis + figures — complete 2026-12-17 (`deliverables/analysis/step3_analysis.py`; 6 figures + 10 result tables + `step3_summary.md` + `run_log.txt` in `deliverables/evidence/figures/`; dashboard replication 33/36 match, 2 not recomputable; 0/72 FDR-significant lag tests; storm-vs-quiet pooled T1 +2.02% (n.s.); fact sheet §7)
+- [ ] Step 4 — Business report — NEXT SESSION
 - [ ] Step 5 — IEEE research paper
 - [ ] Step 6 — Review & package
 
-**Outstanding user inputs:** fill `deliverables/evidence/screenshots/notes.md` (partially pre-filled) and `deliverables/evidence/inbox/author_info.md`; optional full `q09_daily_qubit_means.csv` re-export and adding the `unit` column to `q10_databricks_usage.csv`.
+**Outstanding user inputs:** `author_info.md` filled 2026-12-16 ✓; confirm Power BI capture time/last refresh in `deliverables/evidence/screenshots/notes.md` (non-blocking); optional full `q09_daily_qubit_means.csv` re-export and adding the `unit` column to `q10_databricks_usage.csv`.
