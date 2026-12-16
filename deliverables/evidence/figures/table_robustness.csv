@@ -1,0 +1,19 @@
+check,subset,metric,series,statistic,value,n,perm_p,note
+alternate_storm_definition,daily mean Kp >= 4 vs < 2,T1,pooled,pct_diff,3.161,109,0.292471,9 storm / 100 quiet days
+alternate_exposure_f107,lag 0d,T1,pooled,pearson_r,-0.0337,214,0.623532,F10.7 daily average vs pooled daily T1
+alternate_exposure_f107,lag 1d,T1,pooled,pearson_r,-0.0196,214,0.775077,F10.7 daily average vs pooled daily T1
+alternate_exposure_f107,lag 7d,T1,pooled,pearson_r,0.1187,208,0.087616,F10.7 daily average vs pooled daily T1
+placebo_shift,Kp shifted +30d,T1,pooled,pearson_r,0.1329,192,0.066154,placebo (no causal pairing expected)
+placebo_shift,Kp shifted +60d,T1,pooled,pearson_r,-0.0762,163,0.333577,placebo (no causal pairing expected)
+contiguous_window,"2026-03-01..2026-05-03, lag 0d",T1,pooled,pearson_r,-0.0266,63,0.835996,first gap-free Kp window
+contiguous_window,"2026-03-01..2026-05-03, lag 7d",T1,pooled,pearson_r,0.1419,56,0.296742,first gap-free Kp window
+min5_snapshots,"days with >=5 snapshots, lag 0d",T1,pooled,pearson_r,-0.1314,185,0.074613,excludes thin-sampling days
+min5_snapshots,"days with >=5 snapshots, lag 7d",T1,pooled,pearson_r,0.168,185,0.022275,excludes thin-sampling days
+weighted_daily_t1,"calibration-count weighted, lag 0d",T1,pooled,pearson_r,-0.0145,198,0.839207,weights backend-days by snapshot count
+weighted_daily_t1,"calibration-count weighted, lag 7d",T1,pooled,pearson_r,0.1806,197,0.011102,weights backend-days by snapshot count
+exposure_max_kp,"daily max Kp, lag 0d",T1,pooled,pearson_r,0.0441,198,0.537091,robustness vs daily average Kp
+exposure_max_kp,"daily max Kp, lag 7d",T1,pooled,pearson_r,0.1685,197,0.017925,robustness vs daily average Kp
+event_normalisation,"all storm days, offset +0d",T1,pooled,mean_rel_change_pct_vs_overall,2.337,26,,dashboard-style (overall mean) normalisation
+event_normalisation,"all storm days, offset +1d",T1,pooled,mean_rel_change_pct_vs_overall,3.531,26,,dashboard-style (overall mean) normalisation
+event_normalisation,"all storm days, offset +2d",T1,pooled,mean_rel_change_pct_vs_overall,2.433,24,,dashboard-style (overall mean) normalisation
+event_normalisation,"all storm days, offset +3d",T1,pooled,mean_rel_change_pct_vs_overall,2.095,24,,dashboard-style (overall mean) normalisation

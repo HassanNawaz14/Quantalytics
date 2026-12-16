@@ -1,0 +1,17 @@
+source,stage,dataset,mode,n_runs,n_success,n_failure,total_input_rows,total_rows_inserted,total_rows_updated,total_rows_quarantined,median_duration_s,max_duration_s
+silver_logs,Bronze-to-Silver,ibm,full,4,4,0,1857336,480012,0,0,20.8,35.6
+silver_logs,Bronze-to-Silver,noaa,full,4,4,0,8373,2546,0,0,27.4,29.9
+silver_logs,Raw-to-Bronze,ibm,full,3,3,0,456612,456612,0,0,4.0,12.9
+silver_logs,Raw-to-Bronze,ibm,incremental,5,5,0,23400,23400,0,0,0.0,9.1
+silver_logs,Raw-to-Bronze,noaa,full,1,1,0,1822,1822,0,0,11.1,11.1
+silver_logs,Raw-to-Bronze,noaa,incremental,6,6,0,1819,1819,0,0,11.9,17.9
+silver_logs,Silver-to-Gold,gold,full,1,1,0,482576,482527,0,0,149.4,149.4
+silver_logs,Silver-to-Gold,gold,incremental,2,2,0,10,3674,0,0,123.9,137.5
+gold_fact,Bronze-to-Silver,ibm,full,4,4,0,1857336,480012,0,0,21.0,36.0
+gold_fact,Bronze-to-Silver,noaa,full,4,4,0,8373,2546,0,0,27.5,30.0
+gold_fact,Raw-to-Bronze,ibm,full,3,3,0,456612,456612,0,0,4.0,13.0
+gold_fact,Raw-to-Bronze,ibm,incremental,5,5,0,23400,23400,0,0,0.0,9.0
+gold_fact,Raw-to-Bronze,noaa,full,1,1,0,1822,1822,0,0,12.0,12.0
+gold_fact,Raw-to-Bronze,noaa,incremental,6,6,0,1819,1819,0,0,12.0,18.0
+gold_fact,Silver-to-Gold,gold,full,1,1,0,482576,482527,0,0,150.0,150.0
+gold_fact,Silver-to-Gold,gold,incremental,1,1,0,3,1835,0,0,138.0,138.0
