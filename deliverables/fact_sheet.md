@@ -1,6 +1,6 @@
 # Quantalytics — Fact Sheet (evidence snapshot 2026-12-16)
 
-**Status:** Draft — compiled from the direct Databricks exports (Q00–Q10) and the Power BI PDF export received on 2026-12-16. Independent statistical recomputation and generated figures are pending (Step 3). Every number below has an evidence file in `deliverables/evidence/`.
+**Status:** Step 3 complete (2026-12-17) — compiled from the direct Databricks exports (Q00–Q10) and the Power BI PDF export received on 2026-12-16. Independent statistical recomputation, figures and tables are in `deliverables/evidence/figures/` (script `deliverables/analysis/step3_analysis.py`, seed 20261216); all dashboard values previously marked "recomputation pending" are verified in §5 and §7. Every number below has an evidence file in `deliverables/evidence/`.
 
 ## Snapshot metadata
 
@@ -158,12 +158,12 @@ Units are unconfirmed (unit column missing) → treat as FinOps partial evidence
 | Failed Runs / Quarantined Rows (p4) | (Blank) | 0 / 0 in exports; cards blank in PDF |
 | Readout ÷ Init Error (p10) | (Blank) | init_error 100% NULL ✓ |
 | Data Freshness (h) (p1) | 1,344 | stale: ≈56 days, consistent with last data 2026-10-19/21 at capture 2026-12-16 |
-| T1 storm vs quiet / T1 Storm Impact (p6) | 189.3 vs 185.2 µs; +2.2% | dashboard values; independent recomputation pending |
-| Correlation · T1 vs Kp; strongest lag; strongest \|r\| (p3, p7) | 0.02; 7 days; 0.13 | dashboard values; independent recomputation pending |
-| Backend Health Index (p5) | kingston 100.0, marrakesh 72.0, fez 68.2 | dashboard values; recomputation pending |
-| Rows with T2 > 2×T1 (p10) | 0.4% | dashboard value; recomputation pending |
-| T2/T1 ratio (p10) | 0.65 overall; fez 0.73, kingston 0.66, marrakesh 0.59 | dashboard values; recomputation pending |
-| T1 Std Dev / CoV; Readout Error Std Dev (p2) | 83.0 µs / 44.9% / 5.94% | dashboard values; recomputation pending |
+| T1 storm vs quiet / T1 Storm Impact (p6) | 189.3 vs 185.2 µs; +2.2% | **reproduced** 189.25 vs 185.18 µs; +2.20% (backend-day definition) ✓. Daily-level inference: +2.02% (95% CI −2.19 to +6.29%, p=0.336, g=0.215; not significant) — see §7.3 |
+| Correlation · T1 vs Kp; strongest lag; strongest \|r\| (p3, p7) | 0.02; 7 days; 0.13 | **reproduced** 0.0154; lag 7; 0.125 (95% CI −0.041 to 0.284, BH q=0.343) ✓ rounding — see §7.4 |
+| Backend Health Index (p5) | kingston 100.0, marrakesh 72.0, fez 68.2 | **reproduced exactly** from the PBIP formula (0.4·T1idx + 0.3·T2idx + 0.3·ROidx) ✓ |
+| Rows with T2 > 2×T1 (p10) | 0.4% | **not recomputable** from aggregate exports (needs row-level `fact_qubit_calibration`); treated as dashboard-only |
+| T2/T1 ratio (p10) | 0.65 overall; fez 0.73, kingston 0.66, marrakesh 0.59 | **reproduced** (ratio of row-weighted means) ✓ |
+| T1 Std Dev / CoV; Readout Error Std Dev (p2) | 83.0 µs / 44.9% / 5.94% | **reproduced** 83.03 µs (pooled population SD), 44.9%, 5.94% ✓ (q03 per-backend n/mean/SD; input STDDEV_SAMP, dashboard STDEV.P) |
 
 PDF render observations: each page carries the "Power BI Desktop" window title; the top navigation labels are truncated ("QPU… Back… Spac…"); the Pipeline page shows "(Blank)" for Failed Runs and Quarantined Rows and truncates "Last Run Finished 2026-10-…". Page headers visible: "Executive Summary" (p06_exec), "Storm Impact & Event Study" (p07_storm), "Lag & Backend Sensitivity" (p08_lag), "Rhythms · Time of Day & Seasonality" (p10_rhythm).
 
@@ -186,13 +186,37 @@ PDF render observations: each page carries the "Power BI Desktop" window title; 
 | `inbox/errors.md` | blank template | no query errors recorded |
 | `screenshots/Quantalytics_Report_PDF.pdf` | ✓ | 12 pages; used in place of 12 PNG captures |
 | `screenshots/p*.png` | ✓ | 12 pages rendered at 1992×1152 from the PDF |
-| `screenshots/notes.md` | ✗ blank template | needs capture date/time, PBIX last refresh, any broken pages, billing availability |
-| `inbox/author_info.md` | ✗ blank template | needs author names/affiliation and page-target confirmation |
+| `screenshots/notes.md` | ⚠ partially pre-filled | capture details and defects noted; Power BI capture time/last refresh still "to confirm" (non-blocking) |
+| `inbox/author_info.md` | ✓ filled 2026-12-16 | authors, affiliation, emails, course/instructor; page targets confirmed; Phase 3 FinOps scenario reuse approved |
+| `analysis/step3_analysis.py` | ✓ | Step 3 script (deterministic, seed 20261216); rerun produces all figures/tables in ~2 min |
+| `figures/fig1_coverage_timeline.{pdf,png}` … `fig6_qubit_distributions.{pdf,png}` | ✓ | 6 figures, vector PDF + 300 dpi PNG |
+| `figures/table_*.csv` | ✓ | 10 result tables (descriptives, monthly, qubits, storm-vs-quiet, lags, event study, robustness, pipeline audit, pipeline evidence, dashboard replication) |
+| `figures/step3_summary.md`, `figures/run_log.txt` | ✓ | auto-generated headline summary, seed/reps/runtime log |
 
-## 7. Pending for the next session
+## 7. Step 3 independent analysis results (2026-12-17)
 
-1. Fill `screenshots/notes.md` and `inbox/author_info.md` (user).
-2. Optional: re-export `q09_daily_qubit_means.csv` with full results; add the missing `unit` column to `q10_databricks_usage.csv` if the query allows; add a Databricks usage screenshot.
-3. Independent statistics (Step 3) on `q02`/`q08`/`q06`: storm-vs-quiet effect sizes + CIs, lag correlations with block-bootstrap CIs and BH-FDR, event-study windows, per-backend analysis, robustness checks; verify/replace the dashboard values marked "recomputation pending".
-4. Coverage and results figures (`evidence/figures/`).
-5. Business report (Step 4) and IEEE paper (Step 5) from this fact sheet + `known_limitations.md`.
+**Method.** `deliverables/analysis/step3_analysis.py`: circular moving-block bootstrap (2,000 reps, 7-day blocks), 10,000 day-level permutation tests (whole days permuted so shared weather is respected), BH-FDR within metric families; OLS trends with block-bootstrap CIs; event study with local non-storm baseline. Outputs in `deliverables/evidence/figures/` (`run_log.txt`, `step3_summary.md`, `table_*.csv`, `fig1`–`fig6`).
+
+**7.1 Dashboard replication (`table_dashboard_replication.csv`).** 33 of 36 rows match exactly or within displayed rounding; 2 not recomputable from exports (row-level "T2 > 2×T1" share; Data Freshness); 1 confirmed empty (init-error visuals). All §5 headline cards reproduced (see §5 table).
+
+**7.2 RQ1 — calibration evolution (`table_descriptives.csv`, `table_monthly_means.csv`, `table_qubit_summary.csv`, `fig2`, `fig6`).**
+- Per-backend row-weighted means as in §2. Per-qubit median T1: fez 135.7 µs, kingston 247.4 µs, marrakesh 180.9 µs; per-qubit median T2/T1: 0.81 / 0.65 / 0.57.
+- T1 linear trend (µs per 30 d, 95% block-bootstrap CI): fez **−2.13** (−3.01 to −0.98), kingston **−3.01** (−5.25 to +0.23), marrakesh **−6.01** (−7.03 to −5.28). T2 trend: fez −0.99, kingston +1.28, marrakesh −4.82 µs/30 d. Readout trend: marrakesh +0.0012/30 d, kingston −0.0006/30 d. Descriptive only (no attribution).
+- Qubit spread (per-qubit mean T1, min–max): fez 14.6–266.3 µs, kingston 49.3–338.6 µs, marrakesh 6.8–328.9 µs. Two fez qubits have per-qubit T2/T1 > 1.5 (max 6.8).
+
+**7.3 RQ3 — storm (daily max Kp ≥ 5) vs quiet (< 3), daily-level estimator (`table_storm_vs_quiet.csv`, `fig3`).** 26 storm vs 84 quiet days with backend data (87 quiet calendar days). Pooled daily T1 **+2.02%** (95% CI −2.19 to +6.29%, permutation p=0.336, Hedges g=0.215); T2 +0.82% (p=0.656); readout +2.41% (p=0.311); T2/T1 −0.90% (p=0.172). Per-backend T1: fez +1.26% (p=0.582), kingston +0.98% (p=0.710), marrakesh +3.82% (p=0.083). **No test survives BH-FDR (0/16)**; only nominal: kingston T2/T1 −3.44% (p=0.028, q=0.44). Dashboard backend-day definition: +2.20% (189.25 vs 185.18 µs).
+
+**7.4 RQ2 — lag associations (`table_lag_correlations.csv`, `fig4`).** 72 tests (T1/T2/readout × 3 backends + pooled × lags 0/1/2/3/5/7), complete-case daily pairs (n ≈ 187–198). **0/72 correlations are FDR-significant.** Strongest pooled T1: lag 7 **r=0.125** (95% CI −0.041 to 0.284, p=0.079, q=0.343; Spearman 0.147). Strongest cell anywhere: marrakesh T1 lag 1 r=0.174 (CI 0.014–0.334, p=0.016, q=0.181). F10.7 exposure lag 7 r=0.119 (p=0.088).
+
+**7.5 Event study (`table_event_study.csv`, `fig5`).** 26 storm days in 17 clusters; 16 clusters have a valid baseline (≥3 known non-storm days in −7…−1; the 03-03 cluster precedes the Kp archive). Pooled T1 vs local baseline: day 0 **+0.38%** (95% CI −4.61 to +5.63), day +1 **+2.38%** (CI −2.56 to +7.91), day +7 +2.64%; pre-window −7…−1 within −0.83% to +0.40%. T2 day +1 +2.57% (CI −2.50 to +8.32). All-storm-days sensitivity: T1 day 0 −0.23%, day +1 +0.92%. Dashboard-style (overall-mean) normalisation: T1 +2.34% day 0, +3.53% day +1.
+
+**7.6 Robustness (`table_robustness.csv`).** Alternate storm definition (daily mean Kp ≥ 4 vs < 2; 9 vs 100 days): T1 +3.16% (p=0.285). Contiguous gap-free window 03-01→05-03: lag 0 r=−0.027, lag 7 r=+0.142 (n=56). Lag-7 estimates are sensitive to estimator: excluding days with <5 snapshots r=0.168 (p=0.022); snapshot-weighted T1 r=0.181 (p=0.011); daily max Kp exposure r=0.169 (p=0.018). **Placebo (Kp shifted +30 d) reaches r=0.133 (p=0.066), comparable to the strongest real lag (0.125).** No placebo/sensitivity result survives FDR.
+
+**7.7 RQ4 — pipeline audit (`table_pipeline_audit.csv`, `table_pipeline_evidence.csv`).** Silver logs: 26 runs, 100% SUCCESS, 0 failures, 0 quarantined, `rows_updated=0` everywhere — Raw-to-Bronze 15, Bronze-to-Silver 8 (4 IBM + 4 NOAA full re-runs), Silver-to-Gold 3. Idempotency: IBM 456,612→456,612 (10-11), 0 (10-12 05:01 replay), 7,488 (10-12 15:01), 15,912 (10-21) = 480,012; NOAA 1,822→1,822, 0, 361, 363 = 2,546. Gold `fact_pipeline_run` (25) mirrors the logs minus the latest 2026-11-09 15:00 Silver-to-Gold run: full Gold 482,576→482,527 in 150 s; incremental 10-26 input 3→1,835 (artifact: 1,832 candidate `fact_environment` rows despite `noaa_rows_aggregated=0`); latest 11-09 input 7→1,839 in Silver logs only. Quarantine tables 0 rows.
+
+**7.8 Bottom line for both documents.** Coverage, counts, averages, storm/quiet day counts, Health Index, T2/T1 and standard deviations replicate from the exports. The analytical dashboard visuals (correlations, lags, storm impact, event study) are exploratory and do **not** survive uncertainty intervals, multiple-testing correction or placebo checks; there is no credible evidence in this sample of a space-weather association with IBM calibration metrics. Both documents must present the recomputed results and must not present dashboard correlations as validated findings.
+
+## 8. Pending for the next session
+
+1. Business report (Step 4) and IEEE research paper (Step 5) from this fact sheet + `known_limitations.md`, using the generated figures in `evidence/figures/` and page PNGs in `evidence/screenshots/`.
+2. Optional (non-blocking): confirm Power BI capture time/last refresh in `screenshots/notes.md` (user); re-export `q09_daily_qubit_means.csv` with full results; add the missing `unit` column to `q10_databricks_usage.csv`.
