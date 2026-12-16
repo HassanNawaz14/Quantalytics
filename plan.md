@@ -1,61 +1,95 @@
-# Quantalytics Phase 3 Comprehensive Execution Plan & Remediation Roadmap
+# Quantalytics — Plan: Business Report + IEEE Research Paper
 
-This plan establishes the definitive protocol for human-agent collaboration to finalize data engineering pipelines, resolve all Phase 2 leftovers (specifically including the NOAA weather collection gap), and prepare the environment before connecting the Power BI dashboard and compiling the final architectural report.
+**Status:** Active (saved 2026-12-16). The previous Phase 3 remediation roadmap is preserved in git history (commit `dd51b48`).
+**Deliverables:** (1) stakeholder-facing business report (PDF); (2) IEEE two-column research paper (PDF). The existing 13-page Phase 3 architecture/FinOps PDF remains as the technical appendix.
+**Approach:** Document-only, evidence-backed. No changes to Gold/PBIP/ingestion/existing docs; all confirmed defects are disclosed in `deliverables/known_limitations.md` and in both documents.
 
----
+## Decisions locked in
 
-## 1. NOAA Weather Collection Remediation Protocol (P0.1)
+- Two new documents: a **new** stakeholder-facing business report and an **IEEE-style research paper** built from a frozen evidence snapshot.
+- **No code fixes.** Known defects are documented as limitations, with evidence.
+- **Evidence is collected by the user** from Databricks and Power BI; analysis and writing are done here from the exported CSVs/screenshots.
+- **Frozen snapshot:** code at `dd51b48` (`chore/pause-ibm-schedule`); data as-of date recorded from the exports and screenshots.
+- **Page targets (confirm if different):** business report ~10–15 pages; IEEE paper ~6–8 pages, two-column.
+- No invented market, cost, or citation numbers. Missing FinOps actuals are shown as clearly labelled scenario estimates (referencing the Phase 3 PDF).
 
-### Problem Analysis (from `Phase2_Leftovers.md`)
-- **The Gap:** The live NOAA planetary K-index feed (`planetary_k_index_1m.json`) is a rolling 30-day feed. At analysis time, it covered only ~6 hours (approx. 2026-10-23), while the IBM full-load archive cutoff was `2026-09-25`. This left an unpopulated gap of approximately 4 weeks (late September to mid-October 2026).
-- **Cadence & Precision Discrepancy:** Historical Kp records are 3-hourly decimal values. Live Kp records contain both integer `kp_index` and decimal `estimated_kp`. F10.7 historical records are date-only (midnight UTC), while live F10.7 records are timestamped at 20:00 UTC, causing potential date duplication in Silver.
+## Toolchain verified locally
 
-### Step-by-Step Resolution Steps
-1. **Adopt Official NOAA Archives for Historical Gap:**
-   - Modify or instruct the NOAA collector (`ingestion/noaa_collect.py`) to fetch NOAA's quarterly geomagnetic archive (`.txt` / `.json` summary files from NGDC/SWPC) for the missing historical window (`2026-03-01` to `2026-09-25`).
-2. **Canonical Data Standardization in Silver:**
-   - Standardize all Kp observations to use decimal estimated Kp and 3-hourly start timestamps.
-   - Separate minute-level live Kp records into a dedicated stream or normalize them to the 3-hourly cadence so they do not conflict with historical archive data.
-3. **F10.7 Date Normalization:**
-   - Force all F10.7 observation timestamps to calendar-date midnight UTC (`yyyy-MM-dd 00:00:00Z`) to prevent duplicate-day entries in Silver and Gold.
-4. **Validation Check:**
-   - Run verification queries against `workspace.bronze.noaa_space_weather_raw` and `workspace.silver.noaa_environment` to ensure zero gaps between March 2026 and current dates, with unique observation timestamps.
+- MiKTeX: `pdflatex`, `xelatex`, `lualatex`, `latexmk`; `IEEEtran.cls`, `booktabs.sty`, `algorithm2e.sty` present.
+- Python 3.11: `pandas`, `numpy`, `scipy`, `matplotlib`, `PIL`, `pypdf`, `fitz` present.
+- Missing: `pandoc`, `statsmodels`, `weasyprint` → both PDFs compiled directly from LaTeX; block bootstrap and Benjamini–Hochberg FDR implemented with NumPy/SciPy.
 
----
+## New files only — `deliverables/`
 
-## 2. Division of Labor: Agent vs. Human Tasks
+```
+deliverables/
+  README.md                     # index, snapshot date, commit pinned (dd51b48), how to reproduce
+  fact_sheet.md                 # single source of truth: every number + its evidence source (Step 2)
+  known_limitations.md          # consolidated defect/data-quality register used by both documents (Step 2)
+  evidence/
+    data_requests.md            # SQL pack + screenshot checklist (Step 1)
+    inbox/                      # user CSV exports (q00_*.csv ...)
+    screenshots/                # user PNGs (p1_overview.png ...)
+    figures/                    # figures/tables generated for the documents (Step 3)
+  business_report/              # LaTeX source + compiled Quantalytics_Business_Report.pdf (Step 4)
+  paper/                        # IEEEtran LaTeX + refs.bib + compiled Quantalytics_Research_Paper.pdf (Step 5)
+```
 
-### 🤖 Agent Responsibilities (Opencode)
-- **Code & Pipeline Implementation:**
-  - Create and refine PySpark pipeline notebooks (Bronze, Silver, Gold).
-  - Implement and test collection scripts and validation logic.
-- **Orchestration & Testing:**
-  - Generate Databricks job JSON templates (`quantalytics_ibm_job.json`, `quantalytics_noaa_job.json`).
-  - Maintain automated unit tests (`tests/test_collectors.py`) and GitHub Actions CI (`.github/workflows/ci.yml`).
-- **Documentation:**
-  - Maintain technical design guides (`Phase3/Gold_Layer_Explanation.md`, `plan.md`).
+## Step 1 — Data & evidence request pack (me → you)
 
-### 👤 Human Responsibilities (User)
-- **Databricks Workspace Execution:**
-  - Upload/sync notebooks into the Databricks workspace repository.
-  - Execute `00_setup_databricks.ipynb`, Bronze notebooks, Silver pipeline, and `spark/gold/1. Gold Pipeline.ipynb` on Databricks serverless compute.
-  - Deploy and test Databricks Jobs via the Workflows UI.
-- **BI Dashboard Development (`dashboard/Quantalytics.pbix`):**
-  - Open Power BI Desktop locally.
-  - Connect to the Databricks SQL endpoint / workspace.
-  - Import Gold dimension and fact tables.
-  - Configure star schema relationships (single active filter path: `dim_backend → dim_qubit → fact_qubit_calibration`).
-  - Build interactive visuals answering BQ1–BQ4 and audit/quarantine KPIs.
-- **Reporting & FinOps Evidence:**
-  - Capture Spark UI DAG screenshots and Azure/Databricks credit consumption metrics.
-  - Compile the final architectural PDF report (`report/Quantalytics_Phase3_Report.pdf`).
+Create `deliverables/evidence/data_requests.md` with copy-paste Databricks SQL (schema confirmed from the Gold/Silver notebooks and DBML) and a Power BI screenshot checklist. Exports are saved by the user into `deliverables/evidence/inbox/` via *Download full results*.
 
----
+- `q00_capture`: capture timestamp/user.
+- `q01_tables`, `q01_columns`, `q01_row_counts`: inventory, column metadata, row counts for Silver/Gold (plus optional Bronze) tables; reconciles 456,612 IBM / 2,194 NOAA / Gold counts.
+- `q02_daily_backend`: all rows of `fact_backend_daily` joined to `dim_backend`/`dim_date` (~665 rows) — **core analysis file**.
+- `q03_backend_summary`, `q03_snapshot_dist`, `q03_snapshot_hist`, `q03_ibm_source_files`: coverage, null rates, operational distribution, snapshot distribution, IBM provenance.
+- `q04_daily_coverage`: daily calendar grid (backend count, Kp obs, F10.7 obs) → gaps/missing days and coverage figure.
+- `q05_env_gold_coverage`, `q05_env_silver_coverage`, `q05_env_source_files`: NOAA archive-vs-live split, date ranges, source files; documents the 2026-09-25 gap and Gold full-only filter.
+- `q06_qubit_summary`: per backend/qubit (~468 rows) stats for T1/T2/readout and init_error nulls.
+- `q07_silver_logs`, `q07_gold_runs`, `q07_quarantine`: pipeline audit evidence (incl. `rows_updated=0` artifact).
+- `q08_env_daily`: daily Kp min/avg/max and F10.7 avg, counts; storm/quiet day derivation.
+- `q09_daily_qubit_means` (optional, ~104k rows): date × backend × qubit averages.
+- `q10_databricks_usage` (optional): billing/DBU export if available.
+- **Screenshots** (full page, panes closed, default filters, 1920×1080): all 12 pages in order + close-ups of the three defective visuals (`histR`, `cLagT1`, `colEvent`) + refresh timestamp + optional usage page. Names use PBIP page keys (`p1_overview.png` … `p5_about.png`).
+- **Info from you:** author names/affiliation for title blocks, confirm page targets, whether Phase 3 PDF FinOps figures can be reused as labelled scenario estimates.
 
-## 3. Action Checklist Before BI Dashboard
+## Step 2 — Fact sheet + limitations register (me, after exports)
 
-- [ ] **Step 1:** Review and approve NOAA archival backfill strategy for the Kp gap.
-- [ ] **Step 2:** Execute Databricks setup and Bronze/Silver/Gold notebook runs in the Databricks workspace.
-- [ ] **Step 3:** Verify Gold acceptance queries return expected non-zero row counts and zero orphan keys.
-- [ ] **Step 4:** Confirm automated CI workflow passes successfully on GitHub.
-- [ ] **Step 5:** Proceed to Power BI Desktop semantic model connection and dashboard creation.
+Cross-check exports against repo/Phase 3 PDF numbers; flag discrepancies before writing. Produce `fact_sheet.md` (verified counts, coverage, key stats, evidence index, "do not claim" list) and `known_limitations.md` (Gold env read-order/audit, undeployed job placeholders + paused IBM schedule, NOAA gap + live-feed exclusion, sampling/200 MB cap, init_error empty, correlation pseudo-replication, PBIP visual faults, stale docs). Every number in both documents traces to these files.
+
+## Step 3 — Analysis for the IEEE paper (local, from exported CSVs)
+
+- **RQs:** RQ1 calibration evolution across backends/qubits (BQ1); RQ2 space-weather association at same-day and lags 1/2/3/5/7 (BQ3); RQ3 storm (Kp≥5) vs quiet (Kp<3) differences and event windows; RQ4 pipeline reliability/quarantine/reproducibility descriptives (BQ4 + BQ2 variability).
+- **Methods:** coverage/descriptives; storm-vs-quiet with effect sizes and permutation/bootstrap CIs per backend; lag associations via Spearman/Pearson with moving-block bootstrap CIs and Benjamini–Hochberg FDR across lag/metric families; event study around storm days (−7…+7 days, baseline −7…−1); robustness checks (max vs avg Kp, calendar-shift lag pairing, gap boundary, per-backend). Report small-sample/power limits; no causal claims. Dashboard pooled Pearson values are presented as exploratory and compared against this analysis.
+- **Figures/tables** in `deliverables/evidence/figures/`: coverage timeline, T1/T2 daily series with storm markers, effect-size forest plot, lag correlation plot with CIs, event-window plot, dataset/pipeline tables.
+
+## Step 4 — New business report (PDF)
+
+Stakeholder-facing, ~10–15 pp:
+cover + document control (snapshot date, commit `dd51b48`, caveat box); executive summary; business context & objectives (BQ1–BQ4); solution overview (architecture diagram, Medallion, sources, dashboard); data foundation & governance (coverage, sampling, gaps, validation/quarantine/lineage); dashboard walkthrough by theme with real screenshots (pages that render correctly; defective visuals only in the limitations appendix); evidence-based findings with "what the data does/doesn't show"; FinOps & operations (actuals if provided, else labelled scenario estimates; automation status stated honestly); recommendations & roadmap (close NOAA gap, deploy/manage jobs, add init_error/gate metrics, fix Gold env logic, PBIP visual fixes); risks & limitations register; appendices (artefacts, evidence index, reproduction, glossary).
+
+## Step 5 — IEEE research paper (PDF)
+
+IEEEtran two-column, ~6–8 pp:
+abstract; I. Introduction (motivation, contributions); II. Background & related work (real, verified citations only; web-searched during execution); III. Data & pipeline (sources, sampling, Silver validation/quarantine, Gold star/snowflake, coverage table); IV. Methodology (RQs/hypotheses, metric definitions, statistical tests, reproducibility, dashboard mapping); V. Results (coverage/descriptives, backend reliability, storm vs quiet, lag associations with CIs, event windows, pipeline audit); VI. Discussion & practical implications; VII. Threats to validity (observational design, 3 backends, sampled snapshots, 200 MB cap, NOAA gap, init_error empty, no gate metrics, exploratory dashboard measures); VIII. Reproducibility & data availability (commit, evidence pack, what is/isn't public); IX. Conclusion & future work; references; appendix (SQL/measure definitions). Every table/figure generated from the fact sheet.
+
+## Step 6 — Review & package
+
+Cross-document consistency check (same snapshot, same numbers), compile PDFs with MiKTeX, inspect rendered pages, fix overfull figures/pagination, final evidence index. No existing repo files modified; only `deliverables/` added (optional single-line pointer to README only if requested).
+
+## Order of work
+
+Step 1 (request pack → you run queries/capture screenshots) → Steps 2–3 (fact sheet, analysis, figures) → Steps 4–5 (both drafts) → Step 6. No blocker if billing data is unavailable; FinOps uses labelled estimates.
+
+## Progress
+
+- [x] Plan approved and saved to `plan.md` (2026-12-16)
+- [x] Step 1 — Data & evidence request pack complete (2026-12-16)
+- [x] User returns exports/screenshots (2026-12-16; Q00–Q10 CSVs + 12-page Power BI PDF export; PNGs rendered from the PDF)
+- [x] Step 2 — Fact sheet + limitations register — draft saved 2026-12-16 (`deliverables/fact_sheet.md`, `deliverables/known_limitations.md`); finalize after remaining user inputs
+- [ ] Step 3 — Analysis + figures — NEXT SESSION
+- [ ] Step 4 — Business report
+- [ ] Step 5 — IEEE research paper
+- [ ] Step 6 — Review & package
+
+**Outstanding user inputs:** fill `deliverables/evidence/screenshots/notes.md` (partially pre-filled) and `deliverables/evidence/inbox/author_info.md`; optional full `q09_daily_qubit_means.csv` re-export and adding the `unit` column to `q10_databricks_usage.csv`.
