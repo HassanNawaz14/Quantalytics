@@ -1,0 +1,4 @@
+backend_id,first_date,last_date,days_observed,distinct_qubits,calibration_rows,t1_null_pct,t2_null_pct,readout_null_pct,init_error_null_pct,operational_true,operational_false,operational_null,min_t1_us,avg_t1_us,sd_t1_us,min_t2_us,avg_t2_us,sd_t2_us,min_readout_error,avg_readout_error,sd_readout_error
+ibm_fez,2026-03-01,2026-10-19,225,156,163020,0.03,0.46,0.00,100.00,163020,0,0,1.6753,135.1953,47.742,2.4789,98.6915,55.5774,0.000977,0.025221,0.047468
+ibm_kingston,2026-02-24,2026-10-19,216,156,157560,0.64,0.66,0.00,100.00,157560,0,0,1.794,239.308,81.4872,2.4161,158.163,109.9516,0.000488,0.022596,0.057426
+ibm_marrakesh,2026-03-01,2026-10-19,224,156,159432,0.27,0.39,0.00,100.00,159432,0,0,1.9089,182.1839,80.0278,1.1443,107.0315,81.5944,0.000488,0.031857,0.070741

@@ -1,0 +1,3 @@
+table_name,row_count
+bronze.ibm_calibration_raw,480012
+bronze.noaa_space_weather_raw,3641

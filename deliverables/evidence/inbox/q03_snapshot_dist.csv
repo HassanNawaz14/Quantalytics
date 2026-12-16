@@ -1,0 +1,4 @@
+backend_id,backend_days,min_snapshots_per_day,avg_snapshots_per_day,max_snapshots_per_day,days_fewer_than_5_snapshots,min_qubits_per_day,max_qubits_per_day
+ibm_fez,225,1,4.64,7,41,156,156
+ibm_kingston,216,1,4.68,7,33,156,156
+ibm_marrakesh,224,1,4.56,7,44,156,156

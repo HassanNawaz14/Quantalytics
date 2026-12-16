@@ -1,0 +1,198 @@
+# Quantalytics — Fact Sheet (evidence snapshot 2026-12-16)
+
+**Status:** Draft — compiled from the direct Databricks exports (Q00–Q10) and the Power BI PDF export received on 2026-12-16. Independent statistical recomputation and generated figures are pending (Step 3). Every number below has an evidence file in `deliverables/evidence/`.
+
+## Snapshot metadata
+
+| Item | Value | Source |
+|---|---|---|
+| Captured at (UTC) | `2026-12-16T00:19:41.639Z` | `inbox/q00_capture.csv` |
+| Captured by (Databricks user) | `l242610@lhr.nu.edu.pk` | `inbox/q00_capture.csv` |
+| Code snapshot | `dd51b48` (`chore/pause-ibm-schedule`) | repo |
+| Power BI export | `screenshots/Quantalytics_Report_PDF.pdf` (12 pages) | user export |
+| Page PNGs (rendered from the PDF) | `screenshots/p1_overview.png` … `p5_about.png` (1992×1152) | rendered |
+| Report date filter shown in PDF | 2/24/2026 – 10/21/2026 | PDF pages 1–11 |
+| Data Freshness card in PDF | 1,344 h (≈ 56 days) | PDF page 1 |
+| IBM data period (Gold) | 2026-02-24 → 2026-10-19 | `q02`, `q03` |
+| NOAA archive period (Gold Kp) | 2026-03-01 → 2026-09-25 | `q05_env_gold_coverage.csv` |
+| NOAA live F10.7 in Gold | 2026-10-09 → 2026-10-18 (10 days) | `q05_env_gold_coverage.csv` |
+| Latest pipeline log | 2026-11-09 15:00 UTC (Silver-to-Gold, incremental) | `q07_silver_logs.csv` |
+| Code changes | None (document-only) | — |
+
+## 1. Table inventory and row counts (`q01_row_counts.csv`, `q01_bronze_row_counts.csv`)
+
+| Layer | Table | Rows |
+|---|---|---|
+| Bronze | `ibm_calibration_raw` | 480,012 |
+| Bronze | `noaa_space_weather_raw` | 3,641 |
+| Silver | `ibm_qubit_calibration` | 480,012 |
+| Silver | `noaa_environment` | 2,546 |
+| Silver | `pipeline_execution_logs` | 26 |
+| Silver | `quarantined_records` | 0 |
+| Gold fact | `fact_qubit_calibration` | 480,012 |
+| Gold fact | `fact_environment` | 1,832 |
+| Gold fact | `fact_backend_daily` | 665 |
+| Gold fact | `fact_pipeline_run` | 25 |
+| Gold fact | `fact_quarantine` | 0 |
+| Gold dim | `dim_backend` | 3 |
+| Gold dim | `dim_qubit` | 468 |
+| Gold dim | `dim_date` | 259 |
+| Gold dim | `dim_time` | 86,400 |
+| Gold dim | `dim_observation_type` | 2 |
+| Gold dim | `dim_stage` / `dim_dataset` / `dim_mode` | 3 / 3 / 3 |
+| Gold dim | `dim_status` | 2 |
+| Gold dim | `dim_error_reason` | 0 |
+| Gold views | `vw_noaa_kp_canonical`, `vw_noaa_f107_daily` | views (not counted) |
+
+Reconciliation and differences vs Phase 2 evidence (which recorded IBM 456,612 / NOAA 2,194 at the time):
+
+- IBM grew from 456,612 → **480,012** rows with later incremental loads; Bronze, Silver and Gold all match exactly (full pass-through).
+- NOAA Silver **2,546** = archive Kp 1,613 + archive F10.7 209 + live Kp 714 + live F10.7 10 (`q05_env_silver_coverage.csv`). Gold `fact_environment` **1,832** = archive Kp 1,613 + archive F10.7 209 + live F10.7 10 (live Kp excluded by `vw_noaa_kp_canonical`).
+- **1,095 Bronze NOAA rows are not yet in Silver**: 3 weekly Raw-to-Bronze loads of 365 rows each (files `20261026T091311Z`, `20261102T113116Z`, `20261109T115516Z`) were logged on 2026-10-26 and 2026-11-09, but Silver NOAA was last run on 2026-10-21 (`q07_silver_logs.csv`). `3,641 − 2,546 = 1,095 = 3 × 365`.
+- `fact_pipeline_run` (25) = Silver logs (26) minus the latest Gold audit row (2026-11-09 15:00), which was written after that run built the fact table.
+
+### IBM provenance (`q03_ibm_source_files.csv`)
+
+| Source file | Rows | First timestamp | Last timestamp |
+|---|---|---|---|
+| `ibm_full_20261009T114215Z.csv` | 422,916 | 2026-02-24 17:38:26Z | 2026-09-25 09:30:01Z |
+| `ibm_incremental_20261009T124928Z.csv` | 33,228 | 2026-09-25 12:44:04Z | 2026-10-09 12:31:54Z |
+| `ibm_incremental_20261009T134114Z.csv` | 468 | 2026-10-09 12:47:38Z | 2026-10-09 13:05:26Z |
+| `ibm_incremental_20261012T103542Z.csv` | 7,488 | 2026-10-09 13:35:01Z | 2026-10-12 10:20:55Z |
+| `ibm_incremental_20261019T084343Z.csv` | 15,912 | 2026-10-12 13:29:05Z | 2026-10-19 08:19:57Z |
+
+### NOAA provenance (`q05_env_source_files.csv`)
+
+| Source file | Type | Rows | First timestamp | Last timestamp |
+|---|---|---|---|---|
+| `noaa_full_20261009T161409Z.jsonl` | Kp archive | 1,613 | 2026-03-01 00:00Z | 2026-09-25 12:00Z |
+| `noaa_full_20261009T161409Z.jsonl` | F10.7 archive | 209 | 2026-03-01 00:00Z | 2026-09-25 00:00Z |
+| `noaa_incremental_20261012T111103Z.jsonl` | Kp live | 358 | 2026-10-12 05:11Z | 2026-10-12 11:08Z |
+| `noaa_incremental_20261012T111103Z.jsonl` | F10.7 live | 3 | 2026-10-09 20:00Z | 2026-10-11 20:00Z |
+| `noaa_incremental_20261019T091028Z.jsonl` | Kp live | 356 | 2026-10-19 03:08Z | 2026-10-19 09:03Z |
+| `noaa_incremental_20261019T091028Z.jsonl` | F10.7 live | 7 | 2026-10-12 20:00Z | 2026-10-18 20:00Z |
+
+The 3 later Raw-to-Bronze NOAA files (2026-10-26, 2026-11-02, 2026-11-09; 365 rows each) are in Bronze only (see above).
+
+## 2. IBM calibration data (Gold)
+
+Per-backend summary (`q03_backend_summary.csv`, `q03_snapshot_dist.csv`):
+
+| Backend | First date | Last date | Days | Qubits | Rows | T1 null % | T2 null % | Readout null % | Init error null % | Operational true/false/null | Snapshots/day min/avg/max | Days <5 snapshots | Avg T1 (µs) | Avg T2 (µs) | Avg readout error |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ibm_fez | 2026-03-01 | 2026-10-19 | 225 | 156 | 163,020 | 0.03 | 0.46 | 0.00 | 100.0 | 163,020 / 0 / 0 | 1 / 4.64 / 7 | 41 | 135.20 | 98.69 | 2.52% |
+| ibm_kingston | 2026-02-24 | 2026-10-19 | 216 | 156 | 157,560 | 0.64 | 0.66 | 0.00 | 100.0 | 157,560 / 0 / 0 | 1 / 4.68 / 7 | 33 | 239.31 | 158.16 | 2.26% |
+| ibm_marrakesh | 2026-03-01 | 2026-10-19 | 224 | 156 | 159,432 | 0.27 | 0.39 | 0.00 | 100.0 | 159,432 / 0 / 0 | 1 / 4.56 / 7 | 44 | 182.18 | 107.03 | 3.19% |
+| **All** | 2026-02-24 | 2026-10-19 | — | 468 | **480,012** | — | — | 0.00 | 100.0 | 480,012 / 0 / 0 | — | — | 135–239 | — | — |
+
+- Row-weighted overall means: **T1 184.98 µs, T2 120.98 µs, readout error 2.66%** (matches the dashboard cards 184.9 / 121.0 / 2.66% to rounding; the simple mean of the 665 backend-day averages is T1 184.47, T2 120.54 — measure definition to confirm in Step 3).
+- Snapshot frequency: 5 snapshots/day dominates (181 / 181 / 178 backend-days for fez / kingston / marrakesh); 6–7 occur rarely; 1–4 occur on 33–44 days per backend (`q03_snapshot_hist.csv`). Max 7 snapshots on a day.
+- **`init_error` is NULL in 100% of rows**; `operational` is `true` in 100% of rows (0 false, 0 null). Per-qubit summary (`q06_qubit_summary.csv`): 468 rows, every qubit 100% init-error NULL, 0 operational-false observations.
+- Small T1/T2 null rates exist (T1 0.03–0.64%, T2 0.39–0.66%); readout error has no nulls.
+
+## 3. Calendar and space-weather coverage
+
+- IBM coverage grid (`q04_daily_coverage.csv`): 2026-02-24 → 2026-10-19 = **238 calendar days**; 211 days with 3 backends reporting, 18 days with 1–2 backends, 9 days with 0 backends; **665 backend-days** total.
+- Dashboard Coverage page uses **240 calendar days** (its filter runs 2/24/2026–10/21/2026, including 2 empty days after the last data), giving 665 / 720 = **92.4%** backend-day coverage and per-backend 93.8% / 90.0% / 93.3% (`93.75%`, `90.0%`, `93.33%`).
+- **Kp (Gold canonical, archive only)**: 202 days with data, 2026-03-01 → 2026-09-25, 1,613 rows (201 days × 8 observations + 1 day × 5). Missing 36 of 238 calendar days:
+  - 5 days before the archive starts: 2026-02-24 … 2026-02-28;
+  - 7 missing days inside the archive: 2026-05-04, 2026-06-14, 2026-07-16, 2026-08-12, 2026-08-16, 2026-08-17, 2026-08-25;
+  - 24 days after the cutoff: 2026-09-26 → 2026-10-19.
+  - Dashboard Kp coverage 202 / 240 = **84.2%**.
+- **F10.7 (Gold)**: 219 days with data, 2026-03-01 → 2026-10-18 (archive 209 days 2026-03-01 → 2026-09-25 + live 10 days 2026-10-09 → 2026-10-18). Missing 19 of 238 days: 2026-02-24 → 2026-02-28 (5), 2026-09-26 → 2026-10-08 (13), 2026-10-19 (1). Dashboard F10.7 coverage 219 / 240 = **91.3%**.
+- **Live NOAA split in Silver** (`q05_env_silver_coverage.csv`): live Kp = 714 rows on 2 days (2026-10-12, 2026-10-19), minute-level feed, **not in Gold**; live F10.7 = 10 rows on 10 days, **included in Gold** `fact_environment` via the daily view's archive-first ranking.
+- **Storm / quiet day definitions (observed, daily max Kp)**: storm day = daily max Kp ≥ 5 → **26 days**; quiet day = daily max Kp < 3 → **87 days**; remaining 89 of the 202 Kp days are unsettled. (Daily mean Kp < 3 would give 165 quiet days — not what the dashboard uses.)
+  - Storm days (26): 2026-03-03, 03-13, 03-14, 03-20, 03-21, 03-22, 03-23, 03-25, 04-02, 04-03, 04-18, 04-19, 04-20, 05-05, 05-15, 05-16, 06-05, 06-11, 06-25, 07-04, 07-23, 08-02, 08-08, 08-18, 08-19, 09-08.
+- Headline environment stats (`q08_env_daily.csv`, match dashboard cards): avg daily Kp **2.14**, max Kp **7.33**, avg F10.7 **125.41 sfu**, max F10.7 **203 sfu**.
+- Backend-day environment columns (`q02_daily_backend.csv`, 665 rows, 229 distinct days, 2026-02-24 → 2026-10-19): `avg_kp` / `max_kp` NULL on 91 backend-days (after 2026-09-25), `avg_f107_solar_flux` NULL on 43 backend-days, `avg_init_error` NULL on all 665. Last non-null Kp = 2026-09-25; last non-null F10.7 = 2026-10-18.
+
+## 4. Pipeline audit (`q07_silver_logs.csv`, `q07_gold_runs.csv`, `q07_quarantine.csv`)
+
+- Silver execution log: **26 rows, all SUCCESS** (0 failures): Raw-to-Bronze 15 (IBM full 3, IBM incremental 5, NOAA full 1, NOAA incremental 6), Bronze-to-Silver 8 (IBM full 4, NOAA full 4), Silver-to-Gold 3 (1 full, 2 incremental). `rows_quarantined = 0` on every row.
+- Gold `fact_pipeline_run`: 25 rows, all SUCCESS (0 failures), `rows_updated = 0` on every row.
+
+Key runs:
+
+| When (UTC) | Run | Result evidence |
+|---|---|---|
+| 2026-10-11 14:50–15:00 | Bronze full loads; Silver full | IBM input 456,612 → inserted 456,612; NOAA input 1,822 → inserted 1,822 |
+| 2026-10-12 05:01 | Silver full re-run | IBM 456,612 → inserted 0; NOAA 1,822 → inserted 0 (idempotent replay) |
+| 2026-10-12 15:00 | Silver full after new incrementals | IBM 464,100 → inserted 7,488; NOAA 2,183 → inserted 361 |
+| 2026-10-21 05:23 | Silver full after new incrementals | IBM 480,012 → inserted 15,912; NOAA 2,546 → inserted 363 |
+| 2026-10-24 11:50 | Gold **full** (150 s) | input 482,576; inserted 482,527 = 480,012 + 1,832 + 665 + 18 + 0 |
+| 2026-10-26 15:01 | Gold incremental (window 10-22→10-26, 138 s) | input 3 (logs only); inserted 1,835 = 1,832 env + 3 logs; params say `fact_environment: 1832`, `noaa_rows_aggregated: 0`, `fact_backend_daily: 0` |
+| 2026-11-09 15:00 | Gold incremental (window 10-24→11-09, 110 s) | in Silver logs only: input 7; inserted 1,839 = 1,832 env + 7 logs; not yet in Gold `fact_pipeline_run` |
+
+- Idempotency is directly evidenced: the 2026-10-12 05:01 full re-run inserted 0 rows; incremental Silver runs inserted only new rows (7,488; 361; 15,912; 363).
+- Audit artifacts confirmed: `rows_updated` is 0 on all 26 logs and 25 Gold fact rows; Gold incremental `rows_inserted` includes 1,832 candidate `fact_environment` rows even though `noaa_rows_aggregated = 0`, and only logs were actually new; the latest Gold audit row (2026-11-09) is missing from `fact_pipeline_run` (25 vs 26).
+- **Quarantine has no retained rows**: `silver.quarantined_records` = 0, `gold.fact_quarantine` = 0, `gold.dim_error_reason` = 0, `rows_quarantined` = 0 everywhere. (Phase 2 docs describe 2 QA test rows that were later removed — not verifiable from the current snapshot.)
+- Latest Raw-to-Bronze loads (NOAA): 365 rows on 2026-10-26, and two 365-row files on 2026-11-09; IBM had "no files waiting" on those dates. None of those NOAA rows are in Silver yet.
+- Databricks usage export (`q10_databricks_usage.csv`, optional): 89 rows, 2026-09-06 → 2026-11-15, columns `usage_date, sku_name, usage_quantity` (no `unit` column — reported error, removed):
+
+| SKU | Rows | Sum of `usage_quantity` |
+|---|---|---|
+| `GENIE_FREE_USAGE` | 9 | 26.8952 |
+| `PREMIUM_ALL_PURPOSE_SERVERLESS_COMPUTE_US_EAST_OHIO` | 10 | 27.8095 |
+| `PREMIUM_DATABRICKS_STORAGE_US_EAST_OHIO` | 45 | 4.1459 |
+| `PREMIUM_JOBS_SERVERLESS_COMPUTE_US_EAST_OHIO` | 20 | 13.1923 |
+| `PREMIUM_SERVERLESS_SQL_COMPUTE_US_EAST_OHIO` | 5 | 15.3103 |
+
+Units are unconfirmed (unit column missing) → treat as FinOps partial evidence only.
+
+## 5. Dashboard PDF cross-check
+
+12 pages, in page order matching the page keys. Values read from the PDF text layer (`Quantalytics_Report_PDF.pdf`) and checked against the exports:
+
+| Card / page | PDF value | Export check |
+|---|---|---|
+| Calibration Rows (p1) | 480K | 480,012 ✓ |
+| Qubits Measured (p1) | 468 | 468 ✓ |
+| Avg T1 / Avg T2 / Avg Readout (p1) | 184.9 / 121.0 / 2.66% | 184.98 / 120.98 / 2.66% ✓ (rounding/measure def.) |
+| Avg Kp / Max Kp (p3) | 2.14 / 7.33 | 2.14 / 7.33 ✓ |
+| Avg F10.7 / Max F10.7 (p3) | 125.4 / 203.0 | 125.41 / 203 ✓ |
+| Storm Days (p3, p6) | 26 | 26 (daily max Kp ≥ 5) ✓ |
+| Quiet Days (p6) | 87 | 87 (daily max Kp < 3) ✓ |
+| Calendar Days / Backend-Days (p11) | 240 / 665 | 240-day filter window (2/24–10/21); 665 rows ✓ |
+| Calibration / Kp / F10.7 coverage (p11) | 92.4% / 84.2% / 91.3% | 665/720, 202/240, 219/240 ✓ |
+| Pipeline Runs / Success Rate (p4) | 18 / 100.0% | 18 rows with run_date ≤ 2026-10-21 (25 total in fact) ✓; 0 failures ✓ |
+| Failed Runs / Quarantined Rows (p4) | (Blank) | 0 / 0 in exports; cards blank in PDF |
+| Readout ÷ Init Error (p10) | (Blank) | init_error 100% NULL ✓ |
+| Data Freshness (h) (p1) | 1,344 | stale: ≈56 days, consistent with last data 2026-10-19/21 at capture 2026-12-16 |
+| T1 storm vs quiet / T1 Storm Impact (p6) | 189.3 vs 185.2 µs; +2.2% | dashboard values; independent recomputation pending |
+| Correlation · T1 vs Kp; strongest lag; strongest \|r\| (p3, p7) | 0.02; 7 days; 0.13 | dashboard values; independent recomputation pending |
+| Backend Health Index (p5) | kingston 100.0, marrakesh 72.0, fez 68.2 | dashboard values; recomputation pending |
+| Rows with T2 > 2×T1 (p10) | 0.4% | dashboard value; recomputation pending |
+| T2/T1 ratio (p10) | 0.65 overall; fez 0.73, kingston 0.66, marrakesh 0.59 | dashboard values; recomputation pending |
+| T1 Std Dev / CoV; Readout Error Std Dev (p2) | 83.0 µs / 44.9% / 5.94% | dashboard values; recomputation pending |
+
+PDF render observations: each page carries the "Power BI Desktop" window title; the top navigation labels are truncated ("QPU… Back… Spac…"); the Pipeline page shows "(Blank)" for Failed Runs and Quarantined Rows and truncates "Last Run Finished 2026-10-…". Page headers visible: "Executive Summary" (p06_exec), "Storm Impact & Event Study" (p07_storm), "Lag & Backend Sensitivity" (p08_lag), "Rhythms · Time of Day & Seasonality" (p10_rhythm).
+
+## 6. Evidence file index
+
+| File | Status | Notes |
+|---|---|---|
+| `inbox/q00_capture.csv` | ✓ | 1 row |
+| `inbox/q01_tables.csv`, `q01_columns.csv`, `q01_row_counts.csv` | ✓ | 23 tables/views; 181 column rows; 19 counts |
+| `inbox/q01_bronze_row_counts.csv` | ✓ | 2 rows |
+| `inbox/q02_daily_backend.csv` | ✓ | 665 rows × 16 cols |
+| `inbox/q03_backend_summary.csv`, `q03_snapshot_dist.csv`, `q03_snapshot_hist.csv`, `q03_ibm_source_files.csv` | ✓ | all present |
+| `inbox/q04_daily_coverage.csv` | ✓ | 238 rows |
+| `inbox/q05_env_gold_coverage.csv`, `q05_env_silver_coverage.csv`, `q05_env_source_files.csv` | ✓ | all present |
+| `inbox/q06_qubit_summary.csv` | ✓ | 468 rows |
+| `inbox/q07_silver_logs.csv`, `q07_gold_runs.csv`, `q07_quarantine.csv` | ✓ | 26 / 25 / 0 rows |
+| `inbox/q08_env_daily.csv` | ✓ | 219 rows |
+| `inbox/q09_daily_qubit_means.csv` | ⚠ incomplete | truncated at 1,000 rows (covers 2026-02-24 → 2026-03-03 only); optional item — re-export with full results if qubit-day analysis is wanted |
+| `inbox/q10_databricks_usage.csv` | ✓ partial | 89 rows; `usage_quantity` present, `unit` column missing |
+| `inbox/errors.md` | blank template | no query errors recorded |
+| `screenshots/Quantalytics_Report_PDF.pdf` | ✓ | 12 pages; used in place of 12 PNG captures |
+| `screenshots/p*.png` | ✓ | 12 pages rendered at 1992×1152 from the PDF |
+| `screenshots/notes.md` | ✗ blank template | needs capture date/time, PBIX last refresh, any broken pages, billing availability |
+| `inbox/author_info.md` | ✗ blank template | needs author names/affiliation and page-target confirmation |
+
+## 7. Pending for the next session
+
+1. Fill `screenshots/notes.md` and `inbox/author_info.md` (user).
+2. Optional: re-export `q09_daily_qubit_means.csv` with full results; add the missing `unit` column to `q10_databricks_usage.csv` if the query allows; add a Databricks usage screenshot.
+3. Independent statistics (Step 3) on `q02`/`q08`/`q06`: storm-vs-quiet effect sizes + CIs, lag correlations with block-bootstrap CIs and BH-FDR, event-study windows, per-backend analysis, robustness checks; verify/replace the dashboard values marked "recomputation pending".
+4. Coverage and results figures (`evidence/figures/`).
+5. Business report (Step 4) and IEEE paper (Step 5) from this fact sheet + `known_limitations.md`.
