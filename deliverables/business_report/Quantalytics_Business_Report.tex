@@ -575,6 +575,8 @@ P3 & Add live monitoring and alerts for coverage, freshness, null rates and cali
 H & Shared-weather pseudo-replication: backends share daily Kp; backend-days are not independent. & Inference uses day-level resampling; pooled dashboard correlations are descriptive only. \\
 H & Dashboard statistics are exploratory: no CIs, FDR or autocorrelation handling; the recomputation adds them. & 0/72 lag tests and 0/16 storm tests are FDR-significant; present analytical pages as exploratory. \\
 H & Observational design; small storm sample: 26 storm days in 17 clusters (16 with baseline). & No causal claims; seasonal, calibration and maintenance confounds are uncontrolled. \\
+M & Common-mode shift in May (`2026-05-15`\dots`2026-06-03`): simultaneous drop across fez and kingston distorts trends and lag correlations. & Test handling variants (detrending, window exclusion); lag-7 correlation is sensitive. \\
+M & Autocorrelation-aware null tests \& placebo distributions: 0/16 storm and 0/72 lag tests survive FDR; $p_{\text{max}} = 0.849$. & Observed associations are indistinguishable from placebo and serial correlation. \\
 M & \code{init\_error} is 100\% NULL and \code{operational} is always true. & Initialisation error and operational reliability cannot be measured. \\
 M & Quarantine unevidenced: 0 retained rows; earlier QA rows were removed. & Bad-data control is argued from code and tests, not observed rejections. \\
 M & Coverage gaps: Kp ends 25 Sep; 1,095 NOAA rows Bronze-only; IBM collection paused; freshness card 1,344 h. & No space-weather claim after 25 Sep; the report is not live monitoring. \\
