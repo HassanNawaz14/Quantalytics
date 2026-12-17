@@ -1,0 +1,6 @@
+# Quantalytics analysis environment (Python 3.11.9)
+# Pinned versions match the frozen snapshot run (2026-12-16) and the research paper / business report.
+numpy==2.4.6
+pandas==3.0.6
+scipy==1.17.1
+matplotlib==3.11.1

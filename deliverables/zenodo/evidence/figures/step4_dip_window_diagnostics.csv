@@ -1,0 +1,4 @@
+backend_id,window_start,window_end,t1_pre28_mean,t1_window_mean,t1_post28_mean,t1_window_change_pct,t2_pre28_mean,t2_window_mean,t2_post28_mean,t2_window_change_pct,readout_pre28_mean,readout_window_mean,readout_post28_mean,readout_window_change_pct,n_days_with_data,qubit_count_min,qubit_count_max,calibration_count_mean,calibration_count_min,calibration_count_max,storm_days_in_window,quiet_days_in_window,unsettled_days_in_window,missing_band_days_in_window
+ibm_fez,2026-05-15,2026-06-03,144.306,117.224,139.961,-18.767,104.014,85.3642,100.85,-17.93,0.030639,0.031004,0.021728,1.189,20,156,156,5,4,6,2,7,11,0
+ibm_kingston,2026-05-15,2026-06-03,266.439,175.57,253.031,-34.105,166.681,120.479,156.305,-27.719,0.0273,0.023439,0.019774,-14.141,20,156,156,4.95,4,5,2,7,11,0
+ibm_marrakesh,2026-05-15,2026-06-03,200.2,195.199,181.022,-2.498,120.318,116.376,110.823,-3.276,0.02916,0.032711,0.030181,12.176,20,156,156,5,5,5,2,7,11,0

@@ -1,0 +1,4 @@
+observation_type,feed,rows,distinct_days,first_date,last_date,files
+f10_7_flux,archive,209,209,2026-03-01,2026-09-25,1
+f10_7_flux,live,10,10,2026-10-09,2026-10-18,2
+planetary_kp,archive,1613,202,2026-03-01,2026-09-25,1

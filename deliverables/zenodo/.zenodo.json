@@ -1,0 +1,26 @@
+{
+  "title": "Quantalytics: Reproducibility Package for QPU Calibration and Space-Weather Reanalysis",
+  "upload_type": "software",
+  "description": "Derived data tables, figure outputs, deterministic analysis scripts (step3 and step4), and Docker container recipe for Quantalytics.",
+  "creators": [
+    {
+      "name": "Hassan, Hafiz M.",
+      "affiliation": "FAST NUCES Lahore"
+    },
+    {
+      "name": "Ahmad, Muhammad Aayan",
+      "affiliation": "FAST NUCES Lahore"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "keywords": [
+    "quantum computing",
+    "superconducting qubits",
+    "calibration",
+    "medallion architecture",
+    "space weather",
+    "reproducibility"
+  ],
+  "notes": "Code commit dd51b48. Raw IBM quantum calibration rows excluded per platform terms; conformed derived aggregates and scripts included."
+}

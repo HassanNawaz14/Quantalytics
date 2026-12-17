@@ -1,0 +1,56 @@
+Quantalytics Step 4 run log
+timestamp: 2026-12-17 07:21:35
+python: 3.11.9 (Windows-10-10.0.19045-SP0)
+numpy 2.4.6 | pandas 3.0.6 | scipy 1.17.1
+seed: 20261216 | variants requested: ['raw', 'demeaned', 'dip_handled'] | bootstrap reps: 5000 | permutations: 10000
+canonical dip window: 2026-05-15 .. 2026-06-03 (detected on pooled T1; pooled T2 same window)
+runtime: 61.9 s
+
+input row counts:
+  q00: 1
+  q01_counts: 19
+  q02: 665
+  q03_summary: 3
+  q03_snap: 3
+  q03_hist: 21
+  q03_ibm_files: 5
+  q04: 238
+  q05_gold: 3
+  q05_silver: 4
+  q05_files: 6
+  q06: 468
+  q07_silver: 26
+  q07_gold: 25
+  q07_quarantine: 0
+  q08: 219
+  q10: 89
+
+output files:
+  step4_dip_window_search.csv
+  step4_dip_window_diagnostics.csv
+  step4_variant_comparison.csv
+  step4_demeaned_comparison.csv
+  step4_demeaned_lags.csv
+  step4_demeaned_event.csv
+  step4_reporting_counts.csv
+  step4_storm_autocorr_p.csv
+  step4_lag_circshift_p.csv
+  step4_placebo_max_distribution.csv
+  step4_placebo_max_summary.csv
+  step4_effect_bounds.csv
+  step4_event_independent_baseline.csv
+  step4_event_independent_meta.csv
+  step4_block_length_sensitivity.csv
+  step4_health_index_sensitivity.csv
+  step4_placebo_max_distribution.pdf/png
+  step4_event_independent_baseline.pdf/png
+  step4_summary.md
+  step4_run_log.txt
+
+methods / notes:
+- variants: raw; demeaned = subtract each backend's covered-day mean; dip_handled = exclude_window (2026-05-15..2026-06-03 set missing)
+- B1 comparison variants: original, level_shift_dummy, exclude_window, detrended (30-day centred rolling median), first_diff, demeaned, zscore
+- B4 circular shifts s=14..224 (211 shifts); non-wrapping alternative shift; p_max=(1+#{T_s>=T_obs})/(1+n_finite_shifts)
+- B6 TOST uses 90% bootstrap CI; storm 95% CIs from step3 (raw) or 5000-draw bootstrap (variants); lag 95% CIs from step3 (raw) or 5000-draw circular block bootstrap b=7 (variants)
+- B8 PW automatic length = translation of R b.star() reference code (Patton, Politis & White 2009 correction); stationary bootstrap = Politis & Romano (1994) with expected block 7
+- figures: step4_placebo_max_distribution, step4_event_independent_baseline (PDF vector + PNG 300 dpi)
