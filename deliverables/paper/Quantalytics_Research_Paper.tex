@@ -1,0 +1,291 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{cite}
+\usepackage{microtype}
+
+\graphicspath{{../evidence/figures/}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Quantalytics: A Reproducible Medallion Warehouse and Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration}
+
+\author{
+\IEEEauthorblockN{Hafiz M. Hassan and Muhammad Aayan Ahmad}
+\IEEEauthorblockA{Department of Data Science, FAST NUCES Lahore, Pakistan\\
+Email: hafizhassan142003@gmail.com, l242612@lhr.nu.edu.pk}
+}
+
+\maketitle
+
+\begin{abstract}
+Superconducting-quantum-processor calibration metrics drift over hours to months, and recent experiments link coherence fluctuations to microscopic noise and ionizing radiation. Whether coarse environmental indices such as geomagnetic activity carry detectable signal in daily calibration quality is an open, practically relevant question for quantum-computing operations. This paper reports Quantalytics, a reproducible Bronze--Silver--Gold medallion warehouse on Databricks Delta Lake that ingests IBM Quantum calibration snapshots and NOAA space-weather data. The frozen snapshot contains 480,012 qubit-calibration records for 468 qubits on three 156-qubit backends (24 February--19 October 2026), together with Kp and F10.7 series. We replicate 33 of 36 dashboard measures, audit the pipeline (26 runs, 100\% success, zero retained quarantine rows, idempotent replays), and independently reanalyse the space-weather hypotheses using day-level estimators, moving-block bootstrap confidence intervals, whole-day permutation tests, Benjamini--Hochberg FDR control, local-baseline event windows and placebo shifts. T1 trends are negative for all three backends ($-2.1$ to $-6.0\,\mu$s per 30 days). Storm days (daily maximum Kp $\geq 5$) show a pooled T1 increase of $+2.0\%$ (95\% CI $-2.2$ to $+6.3\%$, $p=0.34$) and 0 of 16 tests survive FDR control; 0 of 72 lag correlations are FDR-significant, and shifting Kp by a placebo of $+30$ days yields a correlation ($r=0.13$) comparable to the strongest real lag ($r=0.13$). We conclude that the sample provides no credible evidence of a daily-scale space-weather association and that exploratory dashboard statistics should not be presented as validated findings.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Superconducting qubits, calibration data, data warehouse, medallion architecture, space weather, geomagnetic activity, multiple testing, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Superconducting quantum processors based on the transmon \cite{koch2007} are a leading platform for near-term quantum computing \cite{gambetta2017,boixo2018}. Their performance is governed by calibration metrics---energy relaxation time $T_1$, coherence time $T_2$ and readout error---that are measured repeatedly and drift over time \cite{krantz2019,magesan2011}. Laboratory studies show that relaxation times fluctuate substantially over hours to days \cite{klimov2018,schlor2019}, and that ionizing radiation, including ambient radioactivity and cosmic rays, can produce correlated coherence and relaxation errors across qubit arrays \cite{vepsalainen2020,wilen2021,harrington2025}. These mechanisms motivate a practical operational question: can coarse environmental indicators such as the geomagnetic Kp index \cite{matzka2021} or the solar 10.7\,cm radio flux (F10.7) \cite{tapping2013} be associated with---and potentially used to anticipate---daily calibration quality on publicly accessible quantum backends? A positive answer would inform scheduling and maintenance; a negative answer is equally valuable because it guards against over-interpreting exploratory dashboard charts.
+
+Answering this question requires more than a correlation coefficient. Calibration data arrive as repeated snapshots, environmental series have gaps, backends on a given day share the same weather, and many metric--lag combinations are examined. Na\"ive pooled correlations suffer from pseudo-replication, serial correlation inflates significance, and selection among dozens of tests invites false positives. A credible analysis therefore needs a traceable pipeline, explicit estimators, uncertainty intervals, multiple-testing control and transparency about what the data cannot support.
+
+This paper reports Quantalytics, a document-only study of a frozen snapshot of an end-to-end medallion warehouse built on Databricks Delta Lake \cite{armbrust2020} with a dimensional Gold model \cite{kimball2013} and a 12-page Power BI dashboard. Our contributions are:
+\begin{enumerate}
+\item A reproducible medallion architecture ingesting 480,012 IBM Quantum calibration records \cite{ibmquantum} for 468 qubits on three backends and NOAA space-weather series \cite{noaaswpc,kpdata}, with validation, quarantine paths, star-schema Gold tables and a 12-page dashboard.
+\item A replication audit: 33 of 36 dashboard measures reproduce exactly or within displayed rounding; two are not recomputable from aggregate exports and one is structurally empty.
+\item An independent statistical reanalysis using day-level estimators, 7-day moving-block bootstrap CIs \cite{politis1994}, whole-day permutation tests, Benjamini--Hochberg FDR control \cite{benjamini1995}, Hedges' $g$ \cite{hedges1981}, local-baseline event windows \cite{mackinlay1997} and placebo shifts.
+\item A pipeline reliability audit documenting 26 successful Silver runs, zero retained quarantine rows, demonstrated idempotent replays and audit-count artifacts that limit naive reliability claims.
+\item An explicit negative finding: no credible evidence of a daily-scale space-weather association in this sample.
+\end{enumerate}
+
+\section{Background and Related Work}
+
+\subsection{Superconducting Qubits and Calibration}
+The transmon \cite{koch2007} is the workhorse of gate-based superconducting quantum computing; a comprehensive account of coherence, control and readout is given in \cite{krantz2019}. Randomized benchmarking provides scalable estimates of average gate error \cite{magesan2011}, and system-level scaling (including error correction) is reviewed in \cite{gambetta2017}. Near-term computational advantage, as characterised by cross-entropy benchmarking, depends on sustaining low error rates across many qubits \cite{boixo2018}. Calibration snapshots expose per-qubit $T_1$, $T_2$, readout error, an initialisation-error field and an operational flag. Reliable calibration is therefore both an engineering prerequisite and an operational process that generates large time series.
+
+\subsection{Temporal Fluctuations and Environmental Noise}
+Klimov \emph{et al.} \cite{klimov2018} showed that energy-relaxation times are non-stationary on hour-to-day scales and can be correlated with dephasing. Schl\"or \emph{et al.} \cite{schlor2019} performed long-term measurements on a transmon and revealed low-frequency burst noise from single two-level fluctuators. On the radiation side, Veps\"al\"ainen \emph{et al.} \cite{vepsalainen2020} linked ionizing radiation to coherence degradation, Wilen \emph{et al.} \cite{wilen2021} observed correlated charge noise and relaxation errors consistent with ionizing radiation, and Harrington \emph{et al.} \cite{harrington2025} detected cosmic rays synchronously with correlated errors across qubit arrays. These results establish physical pathways through which external radiation can perturb qubits. They concern microscopic events and controlled experiments, however, so whether a coarse, daily geomagnetic index carries detectable signal in aggregate calibration statistics remains an open empirical question.
+
+\subsection{Space-Weather Indices}
+The planetary Kp index summarises geomagnetic disturbance in eight 3-hour intervals from mid-latitude magnetometer stations on a 0--9 scale \cite{matzka2021,kpdata}. F10.7 is the daily solar radio flux at 10.7\,cm, a standard proxy for solar extreme-ultraviolet emission \cite{tapping2013}. Both are publicly distributed by NOAA SWPC \cite{noaaswpc}. They are coarse in space and time and are not direct radiation-dose measurements; testing them is a conservative first step before invoking local magnetometers or particle monitors.
+
+\subsection{Data Engineering}
+The medallion architecture organises lakehouse data into Bronze (raw), Silver (validated, conformed) and Gold (business-level) layers. Delta Lake provides ACID transactions, schema enforcement and time travel over cloud object stores \cite{armbrust2020}, while dimensional modelling supplies the star-schema patterns used for analytical facts and conformed dimensions \cite{kimball2013}. Together they make a multi-source calibration warehouse auditable at the row level.
+
+\subsection{Statistical Methods}
+Daily environmental and calibration series are serially dependent and share cross-sectional weather. We therefore use a circular moving-block bootstrap \cite{politis1994} for confidence intervals, whole-day permutation tests for storm contrasts, Benjamini--Hochberg FDR control \cite{benjamini1995}, Hedges' $g$ \cite{hedges1981} and a local-baseline event study \cite{mackinlay1997}, with placebo shifts to probe robustness.
+
+\section{Data and Pipeline}
+
+\subsection{Sources and Snapshot}
+The analysis uses a frozen snapshot captured on 2026-12-16 (00:19:41 UTC) from Databricks, with code at commit \texttt{dd51b48}. IBM Quantum calibration snapshots \cite{ibmquantum} cover three 156-qubit backends---\code{ibm\_fez}, \code{ibm\_kingston} and \code{ibm\_marrakesh}---from 24 February to 19 October 2026 (fez and marrakesh start on 1 March). NOAA Kp (3-hourly) and F10.7 (daily) come from SWPC \cite{noaaswpc}; the Kp archive used here ends on 25 September 2026.
+
+\subsection{Medallion Layers and Counts}
+Table~\ref{tab:snapshot} summarises the snapshot. Bronze holds raw IBM rows (480,012) and NOAA rows (3,641). Silver holds validated IBM rows (480,012, exact pass-through), NOAA rows (2,546: archive Kp 1,613, archive F10.7 209, live Kp 714, live F10.7 10), the pipeline execution log (26 rows) and an empty quarantine table. Gold contains a star schema with four fact tables---qubit calibration (480,012), backend-day (665), environment (1,832) and pipeline runs (25)---and conformed dimensions for backend (3), qubit (468), date (259), time (86,400), observation type (2), status, mode, stage and dataset, plus two canonical NOAA views (23 tables and views in total). The Gold facts reconcile exactly: $480{,}012 + 1{,}832 + 665 + 18 = 482{,}527$.
+
+\begin{table}[!t]
+\centering
+\caption{Frozen snapshot at a glance (2026-12-16; code \texttt{dd51b48}).}
+\label{tab:snapshot}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Item & Value \\
+\midrule
+Calibration records (Gold) & 480,012 \\
+Qubits / backends & 468 / 3 (156 each) \\
+IBM calibration window & 24 Feb--19 Oct 2026 \\
+Backend-days covered & 665/720 (92.4\%) \\
+Kp / F10.7 days covered & 202/240 / 219/240 \\
+Storm / quiet / unsettled days & 26 / 87 / 89 \\
+Silver runs (success) / quarantine rows & 26 (100\%) / 0 \\
+Dashboard measures replicated & 33/36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Validation and Data-Quality Findings}
+Silver implements validation and quarantine paths, but no rejected rows are retained in the snapshot (all quarantine tables and counters are zero), so bad-data control can be argued only from code paths, not from observed rejects. Three fields constrain interpretation: initialisation error is NULL in 100\% of rows, the operational flag is true in 100\% of rows, and no gate-error data exist. Small null rates occur in $T_1$ (0.03--0.64\%) and $T_2$ (0.39--0.66\%); readout error has none. Snapshot cadence targets five per backend-day but ranges from one to seven (mean $\approx 4.6$); 33--44 days per backend have fewer than five snapshots, and 9 of 238 days have no backend reporting.
+
+\subsection{Coverage and Gaps}
+Over the 240-day dashboard window, 665 of 720 backend-days are covered (92.4\%; 93.8\%, 90.0\% and 93.3\% per backend). Kp covers 202 days (84.2\%): five days precede the archive, seven are missing inside it, and 24 follow the 25 September cutoff. Live Kp rows on two October days (714 rows) are excluded from Gold by the canonical view, whereas ten live F10.7 days (9--18 October) are included; F10.7 covers 219 days (91.3\%). Separately, 1,095 NOAA Bronze rows from three weekly files (26 October, 2 November, 9 November) have not reached Silver, whose last NOAA run was 21 October; the latest Silver-to-Gold run (9 November) is not yet mirrored in the Gold audit fact (25 versus 26 rows).
+
+\subsection{Dashboard and Replication}
+The 12-page Power BI report was exported as PDF and its text layer checked against the exports. Of 36 measure rows, 33 match exactly or within displayed rounding (e.g.\ 184.9 vs.\ 184.98\,$\mu$s; 26 storm days; 84.2\% Kp coverage; Health Index 68.2/100/72.0). Two cannot be recomputed from aggregate exports (the row-level share of $T_2 > 2T_1$ and the Data Freshness card, 1,344\,h, a staleness indicator at capture) and one is confirmed empty (init-error visuals). Observed rendering defects include truncated navigation labels, blank Pipeline KPI cards and truncated chart labels.
+
+\section{Methodology}
+
+\subsection{Research Questions}
+\textbf{RQ1:} How do calibration metrics evolve across backends and qubits? \textbf{RQ2:} Are daily calibration metrics associated with same-day and lagged (1, 2, 3, 5, 7 days) Kp or F10.7 exposure? \textbf{RQ3:} Do storm days (daily maximum Kp $\geq 5$) differ from quiet days (daily maximum Kp $< 3$), including around storm onsets? \textbf{RQ4:} How reliable, idempotent and reproducible is the pipeline in the observed logs?
+
+\subsection{Estimators}
+For replication we use row-weighted pooled means matching the dashboard: $T_1 = 184.98\,\mu$s, $T_2 = 120.98\,\mu$s, readout error $2.66\%$, $T_1$ SD $83.03\,\mu$s, coefficient of variation $44.9\%$, and $T_2/T_1 = 0.65$. For inference we use day-level estimators---the unweighted mean of daily backend means, pooled across backends for a given day---because backend-day rows share weather and are not independent. Trends are ordinary least-squares slopes of daily backend means, reported per 30 days with 95\% block-bootstrap CIs. Effect sizes use Hedges' $g$.
+
+\subsection{Storm Contrast}
+Storm days are defined by daily maximum Kp $\geq 5$ (26 days) and quiet days by daily maximum Kp $< 3$ (87 calendar days, 84 with backend data); the remaining 89 Kp days are unsettled. We report the storm-minus-quiet difference as a percentage of the quiet mean for $T_1$, $T_2$, readout error and $T_2/T_1$, pooled and per backend. $p$-values come from 10,000 whole-day permutations (preserving shared weather); 95\% CIs come from 2,000 circular 7-day moving-block bootstrap replicates; BH-FDR is applied within the 16-test family (4 metrics $\times$ 4 series).
+
+\subsection{Lag Associations}
+Daily Kp is paired with daily metrics at lags 0, 1, 2, 3, 5 and 7 days using complete cases ($n = 185$--198). We report Pearson $r$ with block-bootstrap CIs and Spearman $\rho$ as a rank sensitivity check. The family spans 3 metrics $\times$ 4 series $\times$ 6 lags $=$ 72 tests, controlled by BH-FDR; F10.7 is tested at lag 7 as an alternate exposure.
+
+\subsection{Event Windows}
+The 26 storm days form 17 clusters of consecutive storm days; 16 clusters have a valid local baseline (at least three known non-storm days in days $-7$ to $-1$; the 3 March cluster precedes the Kp archive). For offsets $-7$ to $+7$ we compute each event day's relative change versus its cluster's local baseline, averaged across events with bootstrap CIs. Sensitivity analyses use all storm days individually and the dashboard-style overall-mean normalisation.
+
+\subsection{Robustness and Placebo Checks}
+We test an alternate storm definition (daily mean Kp $\geq 4$ vs.\ $< 2$; 9 vs.\ 100 days), a contiguous gap-free window (1 March--3 May), days with at least five snapshots, snapshot-count-weighted daily $T_1$, daily maximum Kp as the exposure, and placebo Kp series shifted by $+30$ and $+60$ days (no causal pairing expected).
+
+\subsection{Pipeline Audit}
+Run counts, durations, input/inserted/updated/quarantined rows are recomputed from the Silver log (26 rows) and the Gold pipeline-run fact (25 rows). Idempotency is assessed from full re-run and incremental insertion counts; audit fidelity is assessed by reconciling logged inserts against actual dimension and fact changes.
+
+\subsection{Reproducibility}
+All recomputations are produced by one deterministic script (\code{step3\_analysis.py}, seed 20261216, 2,000 bootstrap replicates, 10,000 permutations) with Python 3.11.9, pandas 3.0.6, NumPy 2.4.6, SciPy 1.17.1 and Matplotlib 3.11.1; result tables and vector figures are written to \code{evidence/figures/}.
+
+\section{Results}
+
+\subsection{Coverage and Descriptives (RQ1)}
+The snapshot is balanced across backends: 163,020 rows on \code{ibm\_fez} (225 days), 157,560 on \code{ibm\_kingston} (216 days) and 159,432 on \code{ibm\_marrakesh} (224 days). Pooled row-weighted means are $T_1 = 184.98\,\mu$s, $T_2 = 120.98\,\mu$s and readout error $2.66\%$; the mean $T_2/T_1$ ratio is $0.65$ ($0.73$, $0.66$, $0.59$). Snapshot counts peak at five per backend-day (181/181/178 backend-days). Per-qubit mean $T_1$ spans 14.6--266.3\,$\mu$s (fez), 49.3--338.6\,$\mu$s (kingston) and 6.8--328.9\,$\mu$s (marrakesh); per-qubit medians are 135.7, 247.4 and 180.9\,$\mu$s, and median $T_2/T_1$ ratios are 0.81, 0.65 and 0.57. Two fez qubits have per-qubit mean $T_2/T_1 > 1.5$ (maximum 6.8), consistent with the dashboard's 0.4\% implausible-ratio flag.
+
+\begin{table*}[!t]
+\centering
+\caption{Per-backend calibration summary and 30-day trends (RQ1). $T_1$, $T_2$ and readout are row-weighted means; trends are OLS slopes of daily backend means with 95\% block-bootstrap CIs. HI is the dashboard Health Index.}
+\label{tab:backends}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrrl@{}}
+\toprule
+Backend & Rows & Days & $T_1$ ($\mu$s) & $T_2$ ($\mu$s) & Readout (\%) & $T_2/T_1$ & HI & $T_1$ trend ($\mu$s/30\,d) & $T_2$ trend ($\mu$s/30\,d) \\
+\midrule
+\code{ibm\_fez}      & 163,020 & 225 & 135.20 & 98.69  & 2.52 & 0.73 & 68.2  & $-2.13$ [$ -3.01$, $-0.98$] & $-0.99$ [$ -1.49$, $-0.24$] \\
+\code{ibm\_kingston} & 157,560 & 216 & 239.31 & 158.16 & 2.26 & 0.66 & 100.0 & $-3.01$ [$ -5.25$, $+0.23$] & $+1.28$ [$+0.004$, $+3.13$] \\
+\code{ibm\_marrakesh}& 159,432 & 224 & 182.18 & 107.03 & 3.19 & 0.59 & 72.0  & $-6.01$ [$ -7.03$, $-5.28$] & $-4.82$ [$ -5.75$, $-4.18$] \\
+\midrule
+All / pooled & 480,012 & 665 & 184.98 & 120.98 & 2.66 & 0.65 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Calibration Evolution (RQ1)}
+Table~\ref{tab:backends} and Fig.~\ref{fig:series} summarise the trajectories. $T_1$ trends are negative on all three backends, although only fez and marrakesh have confidence intervals excluding zero; kingston's $T_1$ CI includes zero. $T_2$ declines on fez and, steeply, on marrakesh ($-4.82\,\mu$s per 30 days), while kingston shows a small positive trend whose CI just excludes zero. Readout error drifts upward on marrakesh by $+0.12$ percentage points per 30 days (95\% CI $+0.07$ to $+0.17$) and slightly downward on fez ($-0.11$\,pp, CI $-0.20$ to $+0.01$) and kingston ($-0.06$\,pp, CI $-0.11$ to $-0.02$). The Health Index ranks kingston highest (100.0) and marrakesh lowest (72.0), reflecting kingston's higher $T_1$ and $T_2$ and lower readout error.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig2_calibration_series.pdf}
+\caption{Calibration evolution (RQ1). Thin lines show daily mean $T_1$ (top) and $T_2$ (bottom) per backend; bold lines are centered 7-day rolling means; shaded bands mark storm days (daily maximum Kp $\geq 5$). The calibration window is 24 February--19 October 2026.}
+\label{fig:series}
+\end{figure*}
+
+\subsection{Storm versus Quiet Days (RQ3)}
+Table~\ref{tab:storm} and Fig.~\ref{fig:forest} present the daily-level storm contrast. Pooled daily $T_1$ is $+2.02\%$ higher on storm days (95\% CI $-2.19$ to $+6.29\%$, permutation $p=0.336$, Hedges $g=0.215$); pooled $T_2$ is $+0.82\%$ ($p=0.656$), readout error $+2.41\%$ ($p=0.311$) and $T_2/T_1$ $-0.90\%$ ($p=0.172$). Per-backend $T_1$ differences are $+1.26\%$ (fez, $p=0.582$), $+0.98\%$ (kingston, $p=0.710$) and $+3.82\%$ (marrakesh, $p=0.083$). No test survives BH-FDR control (0/16; smallest $q=0.44$); the only nominally significant cell is a lower kingston $T_2/T_1$ ($-3.44\%$, $p=0.028$, $q=0.44$). The dashboard's backend-day estimator is reproduced: 189.25 vs.\ 185.18\,$\mu$s, or $+2.20\%$.
+
+\begin{table}[!t]
+\centering
+\caption{Storm (daily max Kp $\geq 5$) versus quiet (daily max Kp $< 3$) contrasts at the daily level. $\Delta$ is the storm--quiet difference as a percentage of the quiet mean; CI: 95\% circular 7-day moving-block bootstrap; $p$: 10,000 whole-day permutations; $q$: Benjamini--Hochberg adjusted $p$ (16-test family).}
+\label{tab:storm}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Metric & Series & $\Delta$ (\%) & 95\% CI (\%) & $p$ & $g$ & $q$ \\
+\midrule
+$T_1$ & pooled & $+2.02$ & [$-2.19$, $+6.29$] & 0.336 & 0.215 & 0.569 \\
+$T_1$ & fez & $+1.26$ & [$-2.89$, $+5.35$] & 0.582 & 0.122 & 0.716 \\
+$T_1$ & kingston & $+0.98$ & [$-3.69$, $+5.36$] & 0.710 & 0.088 & 0.757 \\
+$T_1$ & marrakesh & $+3.82$ & [$-0.03$, $+7.44$] & 0.083 & 0.404 & 0.442 \\
+$T_2$ & pooled & $+0.82$ & [$-2.65$, $+4.37$] & 0.656 & 0.100 & 0.750 \\
+Readout & pooled & $+2.41$ & [$-1.83$, $+6.73$] & 0.311 & 0.222 & 0.569 \\
+$T_2/T_1$ & pooled & $-0.90$ & [$-2.10$, $+0.36$] & 0.172 & $-0.310$ & 0.552 \\
+$T_2/T_1$ & kingston & $-3.44$ & [$-6.08$, $-0.58$] & 0.028 & $-0.515$ & 0.442 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.80\textwidth]{fig3_storm_forest.pdf}
+\caption{Storm-versus-quiet contrast (RQ3). Markers show the difference between storm and quiet daily means as a percentage of the quiet mean, with 95\% bootstrap CIs, for $T_1$, $T_2$, readout error and $T_2/T_1$ by backend and pooled. No estimate survives Benjamini--Hochberg FDR control (0/16).}
+\label{fig:forest}
+\end{figure*}
+
+\subsection{Lag Associations (RQ2)}
+Across 72 lag tests, no Pearson or Spearman correlation survives FDR control (0/72). The strongest pooled $T_1$ association is at lag 7: $r=0.125$ (95\% CI $-0.041$ to $0.284$, $p=0.079$, $q=0.343$; Spearman $\rho=0.147$). The largest cell anywhere is marrakesh $T_1$ at lag 1 ($r=0.174$, CI $0.014$--$0.334$, $p=0.016$, $q=0.181$). F10.7 exposure at lag 7 yields $r=0.119$ ($p=0.088$). All correlations are small ($|r| \leq 0.18$) and their intervals generally include zero (Fig.~\ref{fig:lags}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig4_lag_correlations.pdf}
+\caption{Lag correlations (RQ2). Pearson $r$ between daily calibration metrics and daily mean Kp at lags 0, 1, 2, 3, 5 and 7 days, per backend and pooled (pooled 95\% CI band). No Pearson or Spearman test is FDR-significant (0/72).}
+\label{fig:lags}
+\end{figure*}
+
+\subsection{Event Windows (RQ3)}
+Figure~\ref{fig:event} shows the local-baseline event study. Pooled $T_1$ changes relative to the local baseline are $+0.38\%$ on day 0 (95\% CI $-4.61$ to $+5.63\%$), $+2.38\%$ on day $+1$ (CI $-2.56$ to $+7.91\%$) and $+2.64\%$ on day $+7$ (CI $-3.40$ to $+8.83\%$); pre-window offsets from $-7$ to $-1$ stay within $-0.83\%$ to $+0.40\%$, indicating no systematic pre-trend. Pooled $T_2$ on day $+1$ is $+2.57\%$ (CI $-2.50$ to $+8.32\%$). Sensitivity using all storm days individually gives $T_1$ day 0 of $-0.23\%$ and day $+1$ of $+0.92\%$; the dashboard-style overall-mean normalisation gives $+2.34\%$ and $+3.53\%$. All intervals on storm days include zero.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.90\textwidth]{fig5_event_study.pdf}
+\caption{Event study around storm-cluster onsets (RQ3). Mean change versus the local non-storm baseline (days $-7$ to $-1$) for pooled $T_1$ (left) and $T_2$ (right), with pooled 95\% bootstrap CI band; per-backend lines are shown for reference. Day 0 is the storm onset.}
+\label{fig:event}
+\end{figure*}
+
+\subsection{Robustness and Placebo Checks}
+The alternate storm definition (daily mean Kp $\geq 4$ vs.\ $< 2$; 9 vs.\ 100 days) gives a $T_1$ difference of $+3.16\%$ ($p=0.292$). In the contiguous gap-free window (1 March--3 May), the lag-0 correlation is $r=-0.027$ ($n=63$) and lag 7 is $r=+0.142$ ($n=56$, $p=0.297$). Lag-7 estimates are sensitive to the estimator: excluding days with fewer than five snapshots gives $r=0.168$ ($p=0.022$), snapshot-count weighting gives $r=0.181$ ($p=0.011$), and daily maximum Kp exposure gives $r=0.169$ ($p=0.018$). Crucially, the placebo Kp series shifted by $+30$ days yields $r=0.133$ ($p=0.066$), comparable in magnitude to the strongest real lag ($0.125$); the $+60$-day placebo gives $r=-0.076$ ($p=0.334$). No sensitivity or placebo result survives FDR control: trends and autocorrelation can generate correlations of the observed size without physical pairing.
+
+\subsection{Pipeline Audit (RQ4)}
+The Silver execution log contains 26 runs, all successful (0 failures), with zero quarantined and zero updated rows on every entry: 15 Raw-to-Bronze runs, 8 Bronze-to-Silver runs (4 IBM, 4 NOAA) and 3 Silver-to-Gold runs. Idempotency is directly evidenced. The 12 October 05:01 full Silver re-run re-read 456,612 IBM and 1,822 NOAA rows and inserted zero rows; later incremental runs inserted only new rows---7,488 IBM and 361 NOAA on 12 October, then 15,912 and 363 on 21 October---reaching exactly 480,012 and 2,546. Gold full load on 24 October read 482,576 rows and inserted 482,527 in 150\,s ($\approx 3{,}200$ rows/s); incremental Gold runs took 138\,s and 110\,s. Table~\ref{tab:pipeline} summarises the audit.
+
+Two audit artifacts limit stronger claims. First, updated-row counts are zero everywhere, so the logs are not true MERGE counts; incremental Gold runs report 1,835 and 1,839 rows inserted, which include 1,832 candidate environment rows although no NOAA rows were aggregated and only 3 and 7 log rows were new. Second, the Gold audit fact (25 rows) mirrors the Silver log minus the latest 9 November run, whose audit row was written after the fact table was rebuilt. Quarantine tables are empty, so rejection behaviour is not observed; 1,095 NOAA Bronze rows await Silver processing.
+
+\begin{table}[!t]
+\centering
+\caption{Pipeline audit summary (RQ4). Rows inserted are summed over runs; max duration is the slowest run in the stage. All 26 Silver runs succeeded with zero quarantined rows.}
+\label{tab:pipeline}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stage & Runs & Success & Rows inserted & Max dur.\ (s) \\
+\midrule
+Raw-to-Bronze & 15 & 15 & 483,653 & 17.9 \\
+Bronze-to-Silver & 8 & 8 & 482,558 & 35.6 \\
+Silver-to-Gold & 3 & 3 & 486,201 & 149.4 \\
+\midrule
+Total (Silver log) & 26 & 26 & --- & 149.4 \\
+Gold audit fact & 25 & 25 & --- & 150.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+\emph{No credible daily-scale space-weather signal.} Across primary storm contrasts, event windows and lag correlations, no inferential test survives FDR control, and the pooled storm effect on $T_1$ ($+2.0\%$) is small relative to its uncertainty. The intervals remain informative: the pooled storm $T_1$ CI rules out average effects above roughly $+6\%$ (and below $-2\%$) under this design, and the day-$+1$ event window rules out shifts beyond about $-2.6\%$ to $+7.9\%$. Smaller effects, or effects concentrated in particular qubits or sub-daily intervals, are not excluded. The nominally significant marrakesh cells ($+3.82\%$ storm $T_1$, lag-1 $r=0.17$) and sensitivity estimates ($r \approx 0.17$--$0.18$) are hypotheses for follow-up, not findings.
+
+\emph{Why the null is plausible.} Kp is a planetary 3-hour index over mid-latitude stations; it resolves neither local radiation dose nor the qubit environment inside a dilution refrigerator. Calibration metrics are noisy estimates, and $T_1$ variability is dominated by microscopic two-level systems \cite{klimov2018,schlor2019}. With 26 storm days in 17 clusters (16 with valid baselines), power for small effects is limited. The placebo result---a 30-day-shifted Kp series correlating at the same magnitude as the best real lag---shows that trends and serial dependence readily generate correlations of the observed size.
+
+\emph{Engineering and dashboard implications.} The pipeline is operationally reliable in the observed logs: all 26 runs succeeded, replays were idempotent, and the full Gold load took 150\,s. The audit exposes fixable gaps: zero updated-row counts, over-counted Gold inserts, the missing latest audit row, empty quarantine evidence, the unprocessed NOAA backlog, exclusion of live Kp and the structurally empty init-error field. The dashboard's storm-impact cards and strongest-lag callouts are descriptive point estimates that do not survive uncertainty quantification or multiple-testing control, and the Health Index is a relative composite rather than an external benchmark.
+
+\emph{Practical recommendations.} Operators should not schedule calibrations around Kp based on this sample; they should monitor calibration metrics directly, close the NOAA gap, schedule the Silver and Gold jobs, add gate-error and initialisation-error collection, and annotate or remove inferential wording on exploratory dashboard visuals. Future analyses should pre-register storm and lag definitions and report uncertainty for every effect.
+
+\section{Threats to Validity}
+
+\textbf{Internal validity.} The design is observational: time and season confounds (drift, calibration-cadence changes, backend maintenance) are uncontrolled, and storm days cluster in time. The day-level estimator avoids backend-day pseudo-replication but cannot remove shared temporal confounding. Trends are descriptive least-squares slopes, and the event study relies on a local baseline that may itself be affected by adjacent disturbed days.
+
+\textbf{Construct validity.} Kp and F10.7 are coarse proxies for geomagnetic and solar activity, not direct radiation measurements; storm and quiet thresholds are choices, and alternative definitions change group sizes substantially (daily mean Kp $<3$ would label 165 quiet days; mean Kp $\geq 4$ gives 9 storm days). $T_1$ and $T_2$ are vendor-calibration estimates, and 0.4\% of rows reportedly have $T_2 > 2T_1$; the aggregate exports cannot re-derive that share. The optional qubit-day export was truncated at 1,000 rows and is not used, so no qubit-level temporal inference is claimed.
+
+\textbf{External validity.} The study covers three 156-qubit IBM backends over roughly eight months in 2026. Results should not be generalised to other vendors, architectures, longer periods or sub-daily scales.
+
+\textbf{Statistical validity.} BH-FDR controls the false discovery rate under independence or positive dependence, but cross-backend tests share the same weather and are not independent, so the correction is approximate. The block bootstrap uses 7-day blocks and 2,000 replicates; the permutation test permutes whole days (10,000 draws). Power is limited by 26 storm days in 17 clusters. The placebo and estimator-sensitivity checks are included precisely because the sample is small and autocorrelated.
+
+\textbf{Data limitations.} The NOAA Kp archive ends 25 September and live Kp is excluded from Gold, so no Kp-based conclusion covers late September or October; F10.7 has gaps (219/240 days). The snapshot is stale relative to its 16 December capture (last IBM data 19 October; Data Freshness 1,344\,h), 1,095 NOAA Bronze rows remain unprocessed, init error is NULL in 100\% of rows, the operational flag is constant and no gate-error data exist. The dashboard PDF contains rendering defects. None of these limitations is repaired here: the study is document-only and changes no pipeline or dashboard code.
+
+\section{Reproducibility and Data Availability}
+
+The analysis is fully specified by the code snapshot (\texttt{dd51b48}), the frozen evidence pack and a deterministic script, \code{step3\_analysis.py} (seed 20261216). The evidence pack contains the database exports, the 12-page dashboard PDF and rendered pages, and all generated tables and figures; rerunning the script reproduces every number and figure in this paper. IBM Quantum data are subject to IBM's platform terms; NOAA space-weather data are public (SWPC and the GFZ Kp dataset). Derived tables, figure sources and this manuscript are available in the project repository. The snapshot is a fixed historical extract, not a live monitoring service, and no pipeline or dashboard code was modified.
+
+\section{Conclusion and Future Work}
+
+We presented Quantalytics, a reproducible medallion warehouse and independent reanalysis of 480,012 superconducting-qubit calibration records paired with Kp and F10.7 series. The warehouse and dashboard replicate 33 of 36 dashboard measures, and the pipeline exhibits 26 successful runs with demonstrated idempotent replays. After accounting for serial dependence, shared weather, multiple testing and placebo pairing, the sample shows no credible daily-scale space-weather association: 0 of 16 storm contrasts and 0 of 72 lag correlations survive FDR control, and the strongest real lag is matched by a 30-day placebo shift. Forecasts of calibration quality from geomagnetic indices are therefore not supported by this sample. Future work should extend the window and backend count, add local magnetometers and radiation monitors, use hierarchical models and sub-daily lag structures, collect gate-error and initialisation-error metrics, and pre-register hypotheses before testing them.
+
+\appendix
+
+\section{Definitions and Evidence Map}
+\label{app:defs}
+
+\textbf{Definitions.} $T_1$ (energy relaxation time, $\mu$s) and $T_2$ (coherence time, $\mu$s) are per-qubit calibration estimates; readout error is the per-qubit assignment error (fraction); $T_2/T_1$ is their ratio. The dashboard Health Index is $0.4\cdot T_{1,\mathrm{idx}} + 0.3\cdot T_{2,\mathrm{idx}} + 0.3\cdot \mathrm{RO}_{\mathrm{idx}}$, where each index normalises the backend's metric to the best backend in the period. A storm day has daily maximum Kp $\geq 5$; a quiet day has daily maximum Kp $< 3$; otherwise the day is unsettled. Pooled daily means average the three backend daily means.
+
+\textbf{Estimators.} Row-weighted means reproduce the dashboard cards. Inference uses day-level means with a 7-day circular block bootstrap (2,000 replicates), whole-day permutations (10,000 draws), BH-FDR within 16-test (storm) and 72-test (lag) families, Hedges' $g$, OLS trends per 30 days and a local-baseline event study ($-7$ to $+7$ days).
+
+\textbf{Evidence map.} Snapshot metadata and row counts are in \path{fact_sheet.md}; the ten result tables are in \path{evidence/figures/} (descriptives, qubit summary, storm versus quiet, lag correlations, event study, robustness, pipeline audit, pipeline evidence, dashboard replication, monthly means); pipeline logs are \path{q07_silver_logs.csv} and \path{q07_gold_runs.csv}. No pipeline, Gold or dashboard code was changed.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

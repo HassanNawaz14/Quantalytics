@@ -40,8 +40,8 @@ deliverables/
 - [x] **Step 2 complete:** `fact_sheet.md` (verified counts, coverage, pipeline audit, dashboard cross-check, evidence index) and `known_limitations.md` (H/M/L defect & limitation register).
 - [x] **Step 3 complete (2026-12-17):** `analysis/step3_analysis.py` regenerates 6 figures, 10 result tables, `step3_summary.md` and `run_log.txt` in `evidence/figures/`; dashboard replication 33/36 match, 2 not recomputable; `fact_sheet.md` §7 records all recomputed results.
 - [x] **Step 4 complete (2026-12-17):** `business_report/Quantalytics_Business_Report.tex` + 15-page PDF (cover, document control, executive summary, solution overview, data foundation, dashboard walkthrough, evidence-based findings, FinOps, recommendations, limitations, evidence index, glossary, defect-crop appendix); six defect crops in `evidence/figures/crop_*.png` via `analysis/make_crops.py`.
-- [ ] Step 5 — IEEE paper — **next session**
-- [ ] Step 6 — Review & package
+- [x] **Step 5 complete (2026-12-17):** `paper/Quantalytics_Research_Paper.tex` + `refs.bib` + 8-page PDF (IEEEtran conference two-column; abstract, Sections I–IX, Appendix A; 4 tables; 4 figures fig2–fig5; 21 verified references; numbers audited against `fact_sheet.md` §7 and the evidence CSVs).
+- [ ] Step 6 — Review & package — **next**
 
 ## Headline findings from the snapshot
 
@@ -56,4 +56,4 @@ deliverables/
 
 1. Confirm Power BI capture time / last refresh in `evidence/screenshots/notes.md` (partially pre-filled; non-blocking).
 2. Optional: re-export `q09_daily_qubit_means.csv` using **Download full results** and add the missing `unit` column in the Q10 usage query.
-3. Next session: draft the IEEE paper (Step 5) from `fact_sheet.md` + `known_limitations.md`, using `evidence/figures/` and `evidence/screenshots/`.
+3. Step 6: cross-document consistency check and final packaging (both PDFs are now complete: business report 15 pp, IEEE paper 8 pp).
