@@ -1,0 +1,121 @@
+variant,metric,series,event_set,offset_day,n_events,mean_change_native,ci_low_native,ci_high_native,mean_rel_change_pct,ci_low_pct,ci_high_pct,avg_baseline_days,note
+original,T1,pooled,cluster_onset,-7,16,-0.220293,-8.95712,6.62813,0.107511,-4.37992,3.79343,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,-6,15,-0.0934667,-2.57453,2.32094,-0.0865011,-1.44276,1.21663,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,-5,16,-1.32448,-2.90628,0.328292,-0.693698,-1.5403,0.182205,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,-4,16,-1.36236,-5.13178,1.28923,-0.826619,-2.99665,0.666894,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,-3,15,-0.459917,-2.36835,1.41391,-0.285006,-1.33288,0.707426,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,-2,15,-1.10168,-3.11588,0.661255,-0.61902,-1.75965,0.34815,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,-1,16,0.604291,-2.84283,5.01994,0.400768,-1.44516,2.84693,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,0,16,0.30059,-9.13118,10.5969,0.37562,-4.58409,5.99765,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,1,16,3.70097,-6.22676,13.6195,2.37937,-2.73281,7.69294,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,2,15,1.27686,-8.46759,8.75549,1.04097,-3.83681,5.10398,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,3,14,0.549394,-9.06711,8.16987,0.694262,-4.08042,4.69241,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,4,16,-1.85125,-10.4113,5.28465,-0.652987,-4.88028,3.0499,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,5,16,-1.21805,-10.185,6.14128,-0.3313,-4.76829,3.5426,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,6,16,1.69566,-9.36759,13.3338,1.26552,-4.5189,7.52111,6.0625,relative vs local baseline
+original,T1,pooled,cluster_onset,7,15,3.98279,-8.83328,15.4689,2.64003,-3.9535,8.83194,6.0625,relative vs local baseline
+original,T1,pooled,all_storm_days,-7,24,-0.285247,-5.84121,4.15883,0.0190986,-2.87137,2.42795,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,-6,23,-0.743168,-2.44667,1.00537,-0.404618,-1.3007,0.504013,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,-5,24,-0.878434,-2.24343,0.448772,-0.457371,-1.17115,0.236427,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,-4,24,-0.3988,-3.1421,1.62022,-0.301146,-1.85428,0.820798,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,-3,23,-0.0461642,-1.73311,1.54357,-0.0869435,-1.01302,0.764775,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,-2,23,-0.164221,-1.80736,1.51975,-0.103899,-0.973551,0.784997,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,-1,24,-1.93126,-6.99143,2.78716,-0.949359,-3.60781,1.5737,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,0,24,-1.03602,-9.14236,6.99691,-0.233533,-4.45112,3.99888,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,1,24,0.87134,-7.75089,8.58443,0.918295,-3.44601,5.04824,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,2,22,-0.746436,-8.33634,6.1579,0.0523534,-3.77577,3.63564,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,3,22,-1.57939,-10.294,5.3844,-0.371991,-4.65423,3.22392,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,4,24,-1.95916,-9.97894,4.84673,-0.642908,-4.61167,2.84611,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,5,24,-1.10158,-9.50739,5.88479,-0.188964,-4.39177,3.32635,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,6,24,0.0690093,-9.26947,9.27774,0.490933,-4.32514,5.35182,5.83333,relative vs local baseline
+original,T1,pooled,all_storm_days,7,23,1.0819,-9.29404,10.3242,1.13981,-4.09476,6.0341,5.83333,relative vs local baseline
+original,T2,pooled,cluster_onset,-7,16,0.0939086,-4.14779,3.77607,0.19631,-3.27965,3.30218,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,-6,15,0.364571,-1.06725,1.85793,0.295825,-0.876687,1.51382,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,-5,16,-0.358084,-1.93027,1.18723,-0.289564,-1.61789,1.0034,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,-4,16,-1.35319,-4.06705,0.396954,-1.22816,-3.61987,0.291022,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,-3,15,0.0340615,-1.11635,1.21277,0.000269701,-0.965839,0.969976,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,-2,15,-0.267416,-1.70531,1.12946,-0.226655,-1.42639,0.942273,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,-1,16,-0.322374,-2.77205,2.51863,-0.171442,-2.20213,2.21137,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,0,16,0.220366,-5.89694,6.64425,0.41212,-4.52591,5.78903,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,1,16,2.65448,-3.53358,9.28527,2.56686,-2.42851,8.13128,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,2,15,0.867651,-4.1339,4.71865,1.02416,-2.86097,4.07662,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,3,14,0.769187,-4.83593,5.33051,0.930911,-3.39403,4.54944,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,4,16,-0.889377,-6.14228,3.33013,-0.466021,-4.48698,2.94468,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,5,16,-0.717396,-6.19876,3.6709,-0.307914,-4.52217,3.13247,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,6,16,0.288377,-6.81283,7.18305,0.492414,-5.12797,6.1258,6.0625,relative vs local baseline
+original,T2,pooled,cluster_onset,7,15,2.55294,-5.21952,10.1929,2.47325,-3.70377,8.83576,6.0625,relative vs local baseline
+original,T2,pooled,all_storm_days,-7,24,-0.136726,-3.25223,2.50709,-0.0119271,-2.58171,2.22045,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,-6,23,-0.158136,-1.33494,0.97068,-0.143978,-1.10537,0.799696,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,-5,24,-0.119185,-1.20523,1.08298,-0.11289,-1.00639,0.879775,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,-4,24,-0.493829,-2.44343,0.955597,-0.487688,-2.1825,0.751145,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,-3,23,0.233255,-0.880855,1.36232,0.154692,-0.749089,1.07466,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,-2,23,0.0649872,-1.27059,1.40173,0.069686,-1.01973,1.15074,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,-1,24,-1.60019,-5.12342,1.3625,-1.19159,-3.88107,1.19909,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,0,24,-1.02841,-5.63733,3.77759,-0.536996,-4.20731,3.46589,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,1,24,0.450769,-4.47275,5.51203,0.774873,-3.10312,5.06139,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,2,22,-0.38737,-4.94609,3.56588,0.0538632,-3.51284,3.15466,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,3,22,-0.898358,-5.87995,3.50609,-0.360006,-4.18156,3.13548,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,4,24,-1.27728,-6.32991,2.71376,-0.700215,-4.50127,2.45306,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,5,24,-0.665998,-5.71148,3.7599,-0.195071,-4.0421,3.37094,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,6,24,-0.372948,-6.27876,5.88517,0.0591815,-4.58961,5.13907,5.83333,relative vs local baseline
+original,T2,pooled,all_storm_days,7,23,0.979509,-5.09544,6.81393,1.23474,-3.58029,5.97582,5.83333,relative vs local baseline
+demeaned,T1,pooled,cluster_onset,-7,16,-0.145365,-2.97248,3.08956,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,-6,15,0.119842,-2.37993,2.696,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,-5,16,-1.1245,-2.68854,0.488838,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,-4,16,0.52923,-0.825555,2.0148,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,-3,15,-0.202147,-2.04952,1.71372,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,-2,15,-0.843909,-2.42546,0.64282,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,-1,16,0.804268,-2.70887,5.44942,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,0,16,-1.44115,-8.45154,3.95383,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,1,16,-1.1739,-9.26241,4.47387,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,2,15,-0.447608,-9.24877,6.66835,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,3,14,-2.9457,-12.4654,4.12483,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,4,16,-3.34289,-11.8183,2.80095,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,5,16,-2.70969,-11.1176,3.16604,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,6,16,-1.48759,-10.1014,4.98488,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,cluster_onset,7,15,-1.21707,-10.9449,6.69233,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-7,24,-0.235294,-2.29621,1.98571,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-6,23,-0.604053,-2.37956,1.26685,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-5,24,-0.745116,-2.07006,0.510761,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-4,24,0.862262,-0.332492,2.06694,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-3,23,0.121947,-1.58623,1.76348,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-2,23,0.00388976,-1.42215,1.43802,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,-1,24,-0.836933,-5.87029,3.44554,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,0,24,-3.32492,-9.6312,1.88997,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,1,24,-3.50632,-10.3854,1.89315,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,2,22,-3.15248,-10.4938,3.20885,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,3,22,-5.03381,-13.4983,1.1929,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,4,24,-4.08133,-11.4335,1.79816,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,5,24,-3.22376,-11.0871,2.4886,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,6,24,-3.18091,-10.7954,2.99062,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T1,pooled,all_storm_days,7,23,-3.48609,-11.7836,3.04595,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-7,16,-0.34939,-2.38031,1.81026,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-6,15,0.378413,-1.15554,2.01786,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-5,16,-0.345108,-1.74477,1.1302,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-4,16,-0.184737,-0.991976,0.680653,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-3,15,0.210134,-1.07434,1.55514,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-2,15,-0.0913436,-1.42487,1.25708,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,-1,16,-0.309398,-2.84215,2.66372,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,0,16,-1.83468,-6.36944,1.64631,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,1,16,-0.798975,-5.45976,2.65456,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,2,15,-0.83771,-5.8182,3.33606,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,3,14,-1.33562,-6.49149,2.65106,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,4,16,-2.03188,-7.06231,1.87987,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,5,16,-1.8599,-7.11513,1.89292,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,6,16,-2.0096,-7.50876,2.10057,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,cluster_onset,7,15,-1.13075,-7.17885,3.16217,,,,6.0625,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-7,24,-0.432259,-1.93915,1.05433,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-6,23,-0.149109,-1.30186,1.06122,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-5,24,-0.110534,-1.14256,0.963515,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-4,24,0.28514,-0.558211,1.1645,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-3,23,0.348085,-0.805995,1.55128,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-2,23,0.179817,-1.06079,1.52873,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,-1,24,-1.42959,-4.65087,1.37898,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,0,24,-3.16876,-6.89102,-0.14051,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,1,24,-2.62185,-6.33486,0.641504,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,2,22,-2.39046,-6.51174,1.25111,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,3,22,-3.07813,-7.5609,0.674742,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,4,24,-2.80927,-7.38434,0.89498,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,5,24,-2.19798,-6.71764,1.44458,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,6,24,-2.67525,-7.37587,1.16431,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
+demeaned,T2,pooled,all_storm_days,7,23,-2.2267,-6.92175,1.64874,,,,5.83333,"demeaned series: level removed, native change reported; relative % not defined"
