@@ -1,7 +1,7 @@
 # Step 3 analysis summary (auto-generated)
 
-Generated: 2026-12-17 04:29 | seed 20261216 | bootstrap 2000 (block 7 d) | permutations 10000
-Runtime: 133.6 s
+Generated: 2026-12-17 06:54 | seed 20261216 | bootstrap 2000 (block 7 d) | permutations 10000
+Runtime: 93.6 s
 
 ## Headline recomputation
 
