@@ -1,0 +1,684 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=0.88]{helvet}
+\usepackage[a4paper,margin=2.15cm,top=2.4cm,bottom=2.3cm,headheight=19pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,raster,breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{0B1F3A}
+\definecolor{navysoft}{HTML}{1E3A5F}
+\definecolor{teal}{HTML}{0E7C86}
+\definecolor{tealdark}{HTML}{0A5B63}
+\definecolor{lightteal}{HTML}{EAF4F5}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FDF4E3}
+\definecolor{greytext}{HTML}{4B5563}
+\definecolor{lightgrey}{HTML}{F3F5F7}
+
+\graphicspath{{../evidence/figures/}{../evidence/screenshots/}}
+
+\hypersetup{
+  pdftitle={Quantalytics: QPU Reliability and Space-Weather Analytics -- Business Report},
+  pdfauthor={Hafiz M. Hassan; Muhammad Aayan Ahmad},
+  pdfsubject={Business report on IBM Quantum calibration data, NOAA space weather and pipeline reliability},
+  pdfkeywords={quantum computing, QPU calibration, space weather, Kp index, medallion architecture, Power BI, data governance}
+}
+
+\renewcommand{\arraystretch}{1.07}
+\setlength{\parskip}{0.30em}
+\setlength{\parindent}{0pt}
+
+\titleformat{\section}
+  {\sffamily\Large\bfseries\color{navy}}
+  {\thesection}{0.65em}{}
+  [{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{3.0ex plus 1ex minus .2ex}{1.6ex plus .2ex}
+\titleformat{\subsection}
+  {\sffamily\large\bfseries\color{navysoft}}
+  {\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{2.2ex plus .8ex minus .2ex}{0.9ex plus .2ex}
+\titleformat{\subsubsection}
+  {\sffamily\normalsize\bfseries\color{tealdark}}
+  {\thesubsubsection}{0.5em}{}
+
+\captionsetup{font=small,labelfont={bf,color=navy},textfont={color=black!85},skip=3pt}
+\captionsetup[sub]{font=footnotesize,labelfont={bf,color=navy}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\footnotesize\sffamily\color{navy}Quantalytics -- Business Report}
+\fancyhead[R]{\footnotesize\sffamily\color{greytext}Evidence snapshot 2026-12-16 \quad$\cdot$\quad v1.0}
+\fancyfoot[C]{\footnotesize\sffamily\color{greytext}Page \thepage\ of \pageref{LastPage}}
+\fancyfoot[L]{\footnotesize\sffamily\color{greytext}DS3001 -- DAV}
+\fancyfoot[R]{\footnotesize\sffamily\color{greytext}Document-only; no code changed}
+
+\newtcolorbox{takeaway}{enhanced,breakable,colback=lightteal,colframe=teal,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.5mm,bottom=1.5mm,fontupper=\small}
+\newtcolorbox{caveat}{enhanced,breakable,colback=amberbg,colframe=amber,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.5mm,bottom=1.5mm,fontupper=\small}
+\newtcolorbox{methodbox}{enhanced,breakable,colback=lightgrey,colframe=greytext!55,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.5mm,bottom=1.5mm,fontupper=\small}
+
+\newcommand{\mus}{$\mu$s}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\srcnote}[1]{\par\vspace{0.5mm}{\footnotesize\color{greytext}#1}}
+
+\begin{document}
+
+% ===================== COVER =====================
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-8.3cm]current page.north east);
+  \fill[teal] ([yshift=-8.3cm]current page.north west) rectangle ([yshift=-8.43cm]current page.north east);
+  \node[anchor=north west,text width=16.4cm,align=left] at ([xshift=2.3cm,yshift=-1.55cm]current page.north west) {%
+    {\color{teal!55!white}\sffamily\bfseries\small QUANTALYTICS \quad$\cdot$\quad BUSINESS REPORT}\\[5mm]
+    {\color{white}\sffamily\bfseries\fontsize{29}{33}\selectfont QPU Reliability and\\[0.5mm] Space-Weather Analytics}\\[5mm]
+    {\color{white!82!navy}\sffamily\fontsize{13}{17}\selectfont Evidence from an IBM Quantum / NOAA medallion pipeline\\[0.5mm] and a 12-page Power BI dashboard}
+  };
+\end{tikzpicture}
+
+\vspace*{8.9cm}
+
+\begin{minipage}[t]{0.54\textwidth}
+  {\sffamily\bfseries\color{teal} PREPARED BY}\\[1.5mm]
+  {\large\bfseries Hafiz M. Hassan}\\
+  {\large\bfseries Muhammad Aayan Ahmad}\\[1.5mm]
+  {\color{greytext}Department of Data Science}\\
+  {\color{greytext}FAST-NUCES Lahore}\\[3mm]
+  {\sffamily\bfseries\color{teal} COURSE}\\[1.5mm]
+  {\color{greytext}DS3001 -- Data Analysis and Visualisation}\\
+  {\color{greytext}Instructor: Mr. Amir Iqbal}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+  {\sffamily\bfseries\color{teal} DATE}\\[1.5mm]
+  {\color{greytext}17 December 2026}\\[3mm]
+  {\sffamily\bfseries\color{teal} VERSION}\\[1.5mm]
+  {\color{greytext}1.0 (final for submission)}\\[3mm]
+  {\sffamily\bfseries\color{teal} COMPANION DOCUMENT}\\[1.5mm]
+  {\color{greytext}IEEE research paper}
+\end{minipage}
+
+\vfill
+
+\begin{tcolorbox}[enhanced,colback=lightteal,colframe=teal,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.8mm,right=2.8mm,top=2mm,bottom=2mm]
+{\small\sffamily\bfseries\color{navy} EVIDENCE SNAPSHOT}\par\vspace{1mm}
+{\footnotesize
+Data captured 16 December 2026, 00:19 UTC \quad$\cdot$\quad Code commit \code{dd51b48} (\code{chore/pause-ibm-schedule})\\
+IBM calibration window 24 Feb -- 19 Oct 2026 \quad$\cdot$\quad NOAA Kp window 1 Mar -- 25 Sep 2026 \quad$\cdot$\quad 480,012 calibration rows\\
+Recomputation: \code{deliverables/analysis/step3\_analysis.py}, seed 20261216 \quad$\cdot$\quad 10 result tables, 6 figures\par\vspace{1mm}
+\textbf{Document-only:} no pipeline, warehouse or dashboard code was changed to produce this report.}
+\end{tcolorbox}
+
+\vspace{2mm}
+{\footnotesize\color{greytext}\raggedright Exploratory observational analysis. Temporal association is not evidence of causation; limitations are set out in Section 9 and in \code{known\_limitations.md}.\par}
+\thispagestyle{empty}
+\end{titlepage}
+
+% ===================== CONTENTS + CONTROL =====================
+\setcounter{page}{2}
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+
+\vspace{2mm}
+\begin{tcolorbox}[enhanced,colback=lightgrey,colframe=greytext!55,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.8mm,bottom=1.8mm]
+{\small\sffamily\bfseries\color{navy} DOCUMENT CONTROL}\par\vspace{1mm}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{greytext}}l@{\hspace{4mm}}X@{}}
+Document & Quantalytics Business Report, version 1.0 \\
+Date and audience & 17 December 2026; course assessors and project stakeholders \\
+Evidence snapshot & \code{2026-12-16T00:19:41Z}; code commit \code{dd51b48} \\
+Primary sources & 11 direct Databricks exports (Q00--Q10) and the 12-page Power BI PDF export \\
+Recomputation & \code{analysis/step3\_analysis.py} (seed 20261216; bootstrap 2,000; permutations 10,000) \\
+Companion document & IEEE two-column research paper \\
+\end{tabularx}}
+\end{tcolorbox}
+
+\vspace{1.5mm}
+\begin{tcolorbox}[enhanced,colback=lightteal,colframe=teal,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.8mm,bottom=1.8mm]
+{\small\sffamily\bfseries\color{navy} HOW TO READ THE NUMBERS}\par\vspace{1mm}
+{\footnotesize Values labelled \emph{dashboard} are read from the Power BI PDF export. Values labelled \emph{recomputed} come from independent analysis of the exports (Section~6). Of 36 dashboard checks, 33 match exactly or within displayed rounding, 2 cannot be recomputed from aggregate exports (the row-level ``T2 $>$ 2$\times$T1'' share and Data Freshness) and 1 is confirmed empty (initialisation-error visuals). Because the three backends share the same daily space weather, inference is performed at day level, not on pooled backend-days.}
+\end{tcolorbox}
+
+\vspace{1mm}
+
+% ===================== 1. EXECUTIVE SUMMARY =====================
+\section{Executive summary}
+
+Quantalytics is an end-to-end analytics solution that tracks the reliability of three IBM Quantum processors -- \code{ibm\_fez}, \code{ibm\_kingston} and \code{ibm\_marrakesh} -- and relates their calibration metrics (T1, T2 and readout error) to space-weather activity (NOAA Kp and F10.7). It combines scheduled collectors, a Databricks/PySpark medallion pipeline on Delta Lake, a dimensional Gold layer and a 12-page Power BI dashboard. This report summarises what the delivered solution shows for the period 24 February -- 19 October 2026 and, equally important, what it does not show.
+
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=1.6mm,raster row skip=1.6mm,colback=navy,colframe=navy,boxrule=0pt,arc=1.2mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]
+\begin{tcolorbox}\centering{\sffamily\bfseries\Large\color{teal!70!white}480,012}\\[-0.6mm]{\scriptsize\color{white!75!navy}calibration rows (Gold); 468 qubits, 3 backends}\end{tcolorbox}
+\begin{tcolorbox}\centering{\sffamily\bfseries\Large\color{teal!70!white}184.98 \mus}\\[-0.6mm]{\scriptsize\color{white!75!navy}average T1; T2 120.98 \mus; readout 2.66\%}\end{tcolorbox}
+\begin{tcolorbox}\centering{\sffamily\bfseries\Large\color{teal!70!white}44.9\%}\\[-0.6mm]{\scriptsize\color{white!75!navy}T1 coefficient of variation (pooled SD 83.03 \mus)}\end{tcolorbox}
+\begin{tcolorbox}\centering{\sffamily\bfseries\Large\color{teal!70!white}26 days}\\[-0.6mm]{\scriptsize\color{white!75!navy}storm days (Kp $\geq$ 5) vs 87 quiet days (Kp $<$ 3)}\end{tcolorbox}
+\begin{tcolorbox}\centering{\sffamily\bfseries\Large\color{teal!70!white}0 of 72}\\[-0.6mm]{\scriptsize\color{white!75!navy}lag tests FDR-significant; strongest pooled T1 r = 0.125}\end{tcolorbox}
+\begin{tcolorbox}\centering{\sffamily\bfseries\Large\color{teal!70!white}26 / 26}\\[-0.6mm]{\scriptsize\color{white!75!navy}Silver runs SUCCESS; 25 / 25 Gold audit rows; 0 quarantined}\end{tcolorbox}
+\end{tcbraster}
+
+\vspace{1mm}
+\textbf{Three findings.}
+\begin{enumerate}[leftmargin=1.35em,itemsep=0.8mm,topsep=1mm]
+\item \textbf{The data foundation is sound but not yet production-grade.} Counts reconcile across Bronze, Silver and Gold (480,012 IBM rows; 2,546 NOAA Silver rows; 665 backend-days) and 33 of 36 dashboard cards replicate from the exports. The pipeline logged 26 successful Silver runs, including a directly evidenced idempotent replay. However, the audit fields are unreliable (\code{rows\_updated} $=$ 0 everywhere; incremental \code{rows\_inserted} includes candidate environment rows), the latest Gold run is missing from its own audit table (25 vs 26), 1,095 Bronze NOAA rows have not reached Silver, and no quarantined records survive in the snapshot to demonstrate bad-data handling.
+\item \textbf{Backends differ materially in level, variability and direction.} Kingston has the longest mean T1 (239.3 \mus; Health Index 100), fez the shortest (135.2 \mus; 68.2), and marrakesh the highest readout error (3.19\%) and the steepest T1 decline ($-$6.01 \mus\ per 30 days; 95\% CI $-$7.03 to $-$5.28). T1 trends are negative for all three backends, although only fez and marrakesh have confidence intervals excluding zero; these are descriptive trends, not attributed causes.
+\item \textbf{The data do not support a space-weather effect.} The dashboard's storm premium (+2.2\%, backend-day definition) reproduces as 189.25 vs 185.18 \mus, but at the day level it is +2.02\% (95\% CI $-$2.19 to +6.29\%; permutation $p=0.336$; Hedges $g=0.215$). None of 72 lag correlations survives multiple-testing correction (strongest pooled T1--Kp lag 7: $r=0.125$, $q=0.343$), and a placebo that shifts Kp by +30 days reaches $r=0.133$ -- as large as the ``strongest'' real lag. The event study is likewise null (day 0 +0.38\%, day +1 +2.38\%; both CIs cross zero).
+\end{enumerate}
+
+\textbf{Three actions.}
+\begin{itemize}[leftmargin=1.35em,itemsep=0.5mm,topsep=1mm]
+\item \emph{Productionise and complete the pipeline:} deploy the job definitions on real compute, resume the IBM collector, process the 1,095 pending NOAA rows, extend Kp beyond 25 September, and fix the Gold environment join and the audit metric.
+\item \emph{Close the measurement gap:} \code{init\_error} is NULL in 100\% of rows and \code{operational} is always true, so instrument initialisation error, gate errors and non-operational events; add row-level QA for T2 $>$ 2$\times$T1.
+\item \emph{Fix the dashboard and re-run the analysis:} repair the broken visuals and truncated navigation labels, refresh against fresh data, and keep the analytical pages labelled exploratory until a longer Kp overlap supports a pre-registered analysis.
+\end{itemize}
+
+\begin{takeaway}
+\textbf{Bottom line.} The dashboard reliably tells you \emph{what happened} to the calibration metrics of the three processors and whether the pipeline ran. It does not yet tell you \emph{why}, and it does not show that space weather is the reason: the observed space-weather associations are small, uncertain and indistinguishable from placebo.
+\end{takeaway}
+
+% ===================== 2. CONTEXT =====================
+\section{Context, business questions and scope}
+
+Quantum processors require frequent recalibration, and coherence times (T1, T2) and readout error vary by backend, by qubit and over time. Two questions matter to the teams that rely on this data. First, is the calibration record trustworthy and auditable? Second, do candidate external drivers such as geomagnetic activity measurably coincide with calibration changes? Quantalytics was built to answer both with a governed pipeline and a single dashboard, structured around four business questions.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Business question} & \textbf{Dashboard pages} & \textbf{Answer status} \\
+\midrule
+BQ1 & How do IBM QPU calibration metrics change over time by backend and qubit? & QPU Health Overview; Executive Summary & Descriptive evidence; trends estimated \\
+BQ2 & Which backends or qubits show the largest reliability degradation or variability? & Backend \& Qubit Reliability; Rhythms; Coherence Physics & Descriptive evidence \\
+BQ3 & Do QPU calibration metrics correlate with space-weather activity? & Space Weather vs QPUs; Storm Impact; Lag \& Sensitivity; Solar Regimes & Exploratory; no validated association \\
+BQ4 & Is the pipeline reliable and is bad data under control? & Pipeline \& Data Quality; Coverage \& Trust & Reliable execution; quarantine unevidenced \\
+\bottomrule
+\end{tabularx}
+\caption{Business questions, their dashboard pages and the strength of the evidence delivered in this snapshot.}
+\end{table}
+
+\textbf{Scope and period.} Three fixed-frequency 156-qubit backends; 480,012 calibration rows from 24 February to 19 October 2026; canonical Kp archive from 1 March to 25 September 2026 (202 days with data); F10.7 from 1 March to 18 October 2026 (219 days). The dashboard filter runs 24 February -- 21 October 2026 (240 calendar days) and therefore includes two empty days after the last calibration data. This is an observational, document-only study of an eight-month convenient sample; it is not a controlled experiment and makes no causal claims.
+
+% ===================== 3. SOLUTION OVERVIEW =====================
+\section{Solution overview}
+
+Quantalytics is organised as a medallion pipeline feeding a model-first Power BI report. Figure~\ref{fig:arch} shows the designed flow: collectors write raw files to a Unity Catalog volume; Bronze tables preserve source strings and lineage; Silver parses, validates, quarantines invalid records and merges on business keys; Gold builds five fact tables and ten dimensions; and Power BI imports Gold through the Databricks connector.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  stage/.style={draw=teal!75!black,fill=lightteal,rounded corners=1mm,line width=0.6pt,text width=2.28cm,minimum height=2.15cm,align=center,inner sep=2.4pt},
+  end/.style={draw=navy,fill=navy,text=white,rounded corners=1mm,line width=0.6pt,text width=2.28cm,minimum height=2.15cm,align=center,inner sep=2.4pt},
+  band/.style={draw=navy!25,fill=navy!4,rounded corners=1mm,text width=16.0cm,align=center,inner sep=3pt},
+  arr/.style={-{Stealth[length=2.2mm]},line width=1.1pt,color=teal!80!black}
+]
+\node[end] (src) {\textbf{Sources}\\[1pt]IBM Quantum API\\ NOAA SWPC\\ (Kp, F10.7)};
+\node[end,right=0.28cm of src] (col) {\textbf{Collectors}\\[1pt]GitHub Actions\\ scheduled / manual\\ CLI upload};
+\node[stage,right=0.28cm of col] (brz) {\textbf{Bronze}\\[1pt]raw Delta tables\\ explicit schemas\\ source-file lineage};
+\node[stage,right=0.28cm of brz] (slv) {\textbf{Silver}\\[1pt]typed, validated\\ MERGE upserts\\ quarantine + audit};
+\node[stage,right=0.28cm of slv] (gld) {\textbf{Gold}\\[1pt]5 facts / 10 dims\\ daily aggregates\\ SHA-256 keys};
+\node[end,right=0.28cm of gld] (bi) {\textbf{Power BI}\\[1pt]import model\\ 12 pages\\ DAX measures};
+\draw[arr] (src) -- (col);
+\draw[arr] (col) -- (brz);
+\draw[arr] (brz) -- (slv);
+\draw[arr] (slv) -- (gld);
+\draw[arr] (gld) -- (bi);
+\path (src.south west) -- (bi.south east) coordinate[midway] (mid);
+\node[band,anchor=north] at ([yshift=-0.38cm]mid) {\textbf{Orchestration \& observability:} GitHub scheduled collection $\cdot$ Databricks job definitions (Bronze $\rightarrow$ Silver $\rightarrow$ Gold) $\cdot$ audit logs + quarantine path};
+\end{tikzpicture}
+\caption{Designed end-to-end architecture (redrawn from the Phase 3 Architecture \& FinOps report, 25 October 2026). Audit and quarantine paths are part of the design; deployed job dependencies and schedules are not verified by the snapshot.}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Main tables} & \textbf{Rows in snapshot} \\
+\midrule
+Bronze & \code{ibm\_calibration\_raw}; \code{noaa\_space\_weather\_raw} & 480,012; 3,641 \\
+Silver & \code{ibm\_qubit\_calibration}; \code{noaa\_environment}; \code{pipeline\_execution\_logs}; \code{quarantined\_records} & 480,012; 2,546; 26; 0 \\
+Gold facts & \code{fact\_qubit\_calibration}; \code{fact\_environment}; \code{fact\_backend\_daily}; \code{fact\_pipeline\_run}; \code{fact\_quarantine} & 480,012; 1,832; 665; 25; 0 \\
+Gold dimensions & 10 dimensions (3 backends, 468 qubits, 259 dates, 86,400 times, 2 observation types, \dots) & 10 tables \\
+BI layer & 12-page Power BI report: 4 core pages, 7 advanced analysis pages and About & 19 core relationships \\
+\bottomrule
+\end{tabularx}
+\caption{Layer inventory. Bronze, Silver and Gold IBM counts reconcile exactly; NOAA thins from 3,641 Bronze rows to 2,546 Silver rows and 1,832 Gold environment rows (live Kp is excluded by the canonical view).}
+\end{table}
+
+\textbf{What was delivered.} Source collectors and workflow definitions for IBM and NOAA; Bronze, Silver and Gold notebooks with explicit schemas, validation, quarantine logic and audit logging; a star / shallow-snowflake Gold model (5 facts, 10 dimensions, one snowflake through \code{dim\_qubit} $\rightarrow$ \code{dim\_backend}); Databricks job specifications for both sources; and a native Power BI project (PBIP) with a Databricks connection, editable DAX measures and a 12-page report. Key measures encode the definitions used throughout this report: the Kp band (\emph{storm} when daily maximum Kp $\geq$ 5; \emph{quiet} when $<$ 3); the Health Index, $100\times(0.4\,\text{T1 index}+0.3\,\text{T2 index}+0.3\,\text{readout index})$, where each index is normalised to the best backend; and lag correlations at 0, 1, 2, 3, 5 and 7 days.
+
+\textbf{Governance choices.} Bronze preserves raw strings; only validated values enter Silver. Unknown or invalid IBM fields are quarantined rather than auto-evolved, and logical keys are maintained by MERGE (Delta Lake does not enforce primary or foreign keys). There are no Hive date partitions; instead Gold runs \code{OPTIMIZE} with \code{ZORDER} on date and entity keys. Data is public machine telemetry and space-weather readings, and API tokens are held in secrets. Two design caveats carry into the findings: the quarantine path is implemented in code but has no retained records to evidence it, and the Gold audit metric is not a true MERGE count.
+
+% ===================== 4. DATA FOUNDATION =====================
+\section{Data foundation and governance}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{fig1_coverage_timeline.pdf}
+\caption{Coverage of the frozen snapshot. Top: calibration and environment observations by day. Bottom: backend-day coverage and the Kp gap after 25 September 2026. Generated by the independent recomputation from the direct exports.}
+\label{fig:coverage}
+\end{figure}
+
+\textbf{Calibration coverage.} IBM data spans 238 calendar days (24 February -- 19 October 2026) with 665 backend-days: 93.8\% coverage for fez (225 days), 90.0\% for kingston (216) and 93.3\% for marrakesh (224). All three backends report on 211 days; 18 days have one or two backends and 9 days have none. The sampling target is five snapshots per backend per day; the average is 4.56--4.68, the range is 1--7, and thin days (fewer than five snapshots) occur 41, 33 and 44 times for fez, kingston and marrakesh. The dashboard's 240-day filter adds two empty days (20--21 October), giving 665/720 $=$ 92.4\% backend-day coverage.
+
+\textbf{Space-weather coverage.} Canonical Kp covers 202 of 240 dashboard days (84.2\%): 5 days before the archive begins, 7 internal gaps, and 24 days after the archive ends on 25 September. Live Kp rows (714 rows on 12 and 19 October) are deliberately excluded by the canonical view. F10.7 covers 219 days (91.3\%), including 10 live days from 9 to 18 October. The dashboard environment cards reproduce exactly: average daily Kp 2.14, maximum 7.33, average F10.7 125.4 sfu, maximum 203.0 sfu, with 26 storm days, 87 quiet days and 89 unsettled days among the 202 Kp days.
+
+\textbf{Freshness and ingestion lag.} Calibration data ends on 19 October and Kp on 25 September, which is why the dashboard shows a Data Freshness card of 1,344 hours (about 56 days at capture) -- a staleness indicator, not a live latency. Three weekly NOAA Raw-to-Bronze loads (365 rows each; 1,095 rows total) were logged on 26 October and 9 November but are not in Silver, because Silver NOAA last ran on 21 October. IBM had no files waiting on those dates: the IBM collector was paused after 19 October.
+
+\textbf{Quality and audit.} \code{init\_error} is NULL in 100\% of calibration rows and \code{operational} is true in 100\%, so neither initialisation error nor operational reliability can be measured. Small null rates exist in T1 (0.03--0.64\%) and T2 (0.39--0.66\%); readout error has none. Quarantine tables are empty (Silver and Gold both 0 rows; \code{rows\_quarantined} $=$ 0 on every log), so ``bad data under control'' rests on code paths and tests rather than observed rejected records. Idempotency, however, is directly evidenced: a full Silver re-run on 12 October re-inserted exactly 0 IBM and 0 NOAA rows. Table~\ref{tab:coverage} summarises the checks.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Check} & \textbf{Result} & \textbf{Note} \\
+\midrule
+Dashboard window & 240 days (24 Feb -- 21 Oct) & IBM data ends 19 Oct (238 days); 2 empty days \\
+Backend-day coverage & 665 / 720 $=$ 92.4\% & fez 93.8\%, kingston 90.0\%, marrakesh 93.3\% \\
+Kp coverage & 202 / 240 $=$ 84.2\% & Archive ends 25 Sep; 38 missing days \\
+F10.7 coverage & 219 / 240 $=$ 91.3\% & Includes 10 live days (9--18 Oct) \\
+Storm / quiet / unsettled & 26 / 87 / 89 days & Daily maximum Kp $\geq$ 5 / $<$ 3 / otherwise \\
+Pending NOAA rows & 1,095 (3 files) & Bronze only; Silver last ran 21 Oct \\
+Calibration rows & 480,012 & Bronze, Silver and Gold identical \\
+Quarantine / failed runs & 0 rows / 0 runs & 26 Silver and 25 Gold logs, all SUCCESS \\
+\bottomrule
+\end{tabularx}
+\caption{Data foundation checks recomputed from the direct exports. All values reproduce the dashboard cards where one exists.}
+\label{tab:coverage}
+\end{table}
+
+\begin{takeaway}
+\textbf{What the data can and cannot support.} The snapshot supports descriptive statements about calibration levels, dispersion and trends for three backends over eight months and a comparison of 26 storm days with 84 quiet days that have calibration data. It cannot support statements about initialisation error, gate errors or operational failures (not measured); live or current monitoring (data are stale by about two months); qubit-day trends (the optional qubit-day export is truncated); or causal effects of space weather (observational design, small storm sample, and Kp stops on 25 September).
+\end{takeaway}
+
+% ===================== 5. DASHBOARD WALKTHROUGH =====================
+\section{Dashboard walkthrough}
+
+The Power BI report contains 12 pages: four core pages that map to BQ1--BQ4, seven advanced analysis pages added in v2, and an About page. The screenshots below are rendered from the 12-page PDF export and retain its filter window (24 February -- 21 October 2026). Each caption records whether the page is verified against the exports, exploratory, or affected by a display defect (close-ups in Appendix~C).
+
+\subsection{Health overview and executive summary}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{p06_exec.png}
+\caption{Executive Summary page (PDF export). Verified: Healthiest Backend (kingston), Most Storm-Sensitive and Most Variable T1 (marrakesh), T1 storm vs quiet (+2.2\%), pipeline success (100\%). Exploratory: the storm premium and strongest-lag cards; the independent recomputation shows neither is statistically robust (Section~6). The top navigation labels are truncated (defect C4).}
+\label{fig:exec}
+\end{figure}
+
+The Executive Summary condenses the report into six headline cards. The QPU Health Overview page (not shown) carries the operational cards: 480K calibration rows, 468 qubits measured, average T1 184.9 \mus, average T2 121.0 \mus, average readout error 2.66\% and Data Freshness 1,344 hours. The Backend Health Index ranks kingston at 100.0, marrakesh at 72.0 and fez at 68.2; the formula reproduces these values exactly from the exports. The index is a relative composite normalised to the best backend, not an external benchmark.
+
+\subsection{Reliability and coherence}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{p2_reliability.png}
+\caption{Backend \& Qubit Reliability page (PDF export). Verified: T1 standard deviation 83.0 \mus, T1 coefficient of variation 44.9\%, readout-error standard deviation 5.94\%. Descriptive: the qubit heat map and rankings; per-qubit mean T1 ranges from 14.6 to 266.3 \mus (fez), 49.3 to 338.6 \mus (kingston) and 6.8 to 328.9 \mus (marrakesh).}
+\label{fig:reliability}
+\end{figure}
+
+The reliability page shows that dispersion is large relative to the mean: the pooled T1 standard deviation is 83.03 \mus on an average of 184.98 \mus (CoV 44.9\%), and readout error spreads by 5.94 percentage points. The heat map and qubit table show that backend averages hide substantial qubit-level spread. The Coherence Physics page adds the T2/T1 ratio (0.65 overall; 0.73 fez, 0.66 kingston, 0.59 marrakesh) and the T2/T1 distribution. It also contains an empty ``Readout $\div$ Init Error'' card and an empty initialisation-versus-readout scatter -- both a direct consequence of \code{init\_error} being 100\% NULL, not a calculation error (defect C4; see also A6).
+
+\subsection{Space weather, storms and lags}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{p3_space_weather.png}
+\caption{Space Weather vs QPU Calibration page (PDF export). Verified: average Kp 2.14, maximum Kp 7.33, average F10.7 125.4 sfu, 26 storm days. Exploratory: correlation T1 vs Kp (0.02) and the scatter visual. The page pools backend-days and does not account for shared daily weather.}
+\label{fig:spaceweather}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{p07_storm.png}
+\caption{Storm Impact \& Event Study page (PDF export). Verified: 26 storm days vs 87 quiet days, 189.3 vs 185.2 \mus average T1, +2.2\% backend-day storm premium. Exploratory: the event-study visual (its labels are truncated, defect C4) and the storm-premium card; the daily-level estimate is +2.02\% with a confidence interval spanning zero (Section~6.2).}
+\label{fig:storm}
+\end{figure}
+
+The Space Weather page reports the environment cards and the pooled T1--Kp correlation of 0.02. The Storm Impact page contrasts 26 storm days with 87 quiet days (calendar days; 84 quiet days have calibration data) and reports 189.3 vs 185.2 \mus, a +2.2\% premium. The Lag \& Backend Sensitivity page (Appendix~C shows a cropped chart) reports a strongest lag of 7 days, strongest $|r|$ of 0.13 and same-day $r$ of 0.02; the Solar Regimes page reports $r(\mathrm{T1},\mathrm{F10.7})=0.00$. All of these analytical visuals are exploratory. Section~6 recomputes each with day-level uncertainty, multiple-testing correction and placebo checks.
+
+\subsection{Operations and coverage}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{p4_pipeline.png}
+\caption{Pipeline \& Data Quality page (PDF export). Verified: 18 runs within the 21 October filter, 100.0\% success, average run duration 15.7 s. Defects: Failed Runs and Quarantined Rows display ``(Blank)'', the last-run date is truncated, and the quarantine and failed-run visuals are empty because there are no such rows (C4).}
+\label{fig:pipeline}
+\end{figure}
+
+The Pipeline page reflects its 21 October filter end: it counts 18 runs, all successful, with an average logged duration of 15.7 s. The frozen exports contain 26 Silver logs and 25 Gold audit rows through 9 November, all successful and with zero quarantined rows. The blank cards and empty visuals are display defects: the underlying counts are zero, not missing. The Coverage \& Trust page reproduces the coverage cards in Table~\ref{tab:coverage}. The About \& Data Notes page maps each business question to its pages; the report nevertheless opens on About rather than Overview (defect C5).
+
+% ===================== 6. FINDINGS =====================
+\section{Evidence-based findings}
+
+\begin{methodbox}
+\textbf{Recomputation method.} The independent recomputation analysed the direct exports with \code{step3\_analysis.py} in \code{deliverables/analysis/} (seed 20261216). Descriptive averages are row-weighted across calibration rows unless stated. Inference uses the daily-level series (one value per day) so that the three backends sharing a day's weather are not treated as independent. Uncertainty uses a circular moving-block bootstrap (2,000 replicates, 7-day blocks); hypothesis tests use 10,000 permutations of whole days; lag correlations and storm contrasts are corrected with the Benjamini--Hochberg false-discovery rate (FDR) within each metric family. Trends are OLS slopes with block-bootstrap CIs; the event study compares each storm cluster with its own local non-storm baseline (days $-7$ to $-1$, at least three known non-storm days).
+\end{methodbox}
+
+\subsection{Calibration levels, dispersion and trends}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth]{fig2_calibration_series.pdf}
+\caption{Daily average T1 (top) and T2 (bottom) by backend, February--October 2026. Thin lines are daily values; bold lines are 7-day means; shaded bands mark storm days (daily maximum Kp $\geq$ 5). The sharp May dip is shared by all three backends; the storm bands do not line up systematically with it.}
+\label{fig:series}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Backend} & \textbf{Avg T1 (\mus)} & \textbf{Avg T2 (\mus)} & \textbf{Readout} & \textbf{T2/T1} & \textbf{Health Index} & \textbf{T1 trend (\mus/30 d)} \\
+\midrule
+ibm\_fez & 135.20 & 98.69 & 2.52\% & 0.73 & 68.2 & $-$2.13 [$-3.01$, $-0.98$] \\
+ibm\_kingston & 239.31 & 158.16 & 2.26\% & 0.66 & 100.0 & $-$3.01 [$-5.25$, $+0.23$] \\
+ibm\_marrakesh & 182.18 & 107.03 & 3.19\% & 0.59 & 72.0 & $-$6.01 [$-7.03$, $-5.28$] \\
+\midrule
+\textbf{Pooled} & \textbf{184.98} & \textbf{120.98} & \textbf{2.66\%} & \textbf{0.65} & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Calibration descriptives and T1 trends recomputed from Gold rows. Averages are row-weighted; trends are \mus\ per 30 days with 95\% block-bootstrap CIs in brackets. The Health Index is the dashboard's relative composite.}
+\label{tab:descriptives}
+\end{table}
+
+Overall T1 averages 184.98 \mus, T2 120.98 \mus and readout error 2.66\%, matching the dashboard cards to rounding. Kingston has the highest average T1 and T2 and the lowest readout error; marrakesh has the highest readout error and the steepest T1 decline. T1 trends are negative in all three backends, with fez and marrakesh CIs excluding zero; T2 trends are mixed (fez $-$0.99, kingston $+1.28$, marrakesh $-$4.82 \mus\ per 30 days), and marrakesh readout error rises by 0.12 percentage points per 30 days. These are descriptive slopes over eight months and cannot be attributed to any single cause. Figure~\ref{fig:series} shows that the largest feature is a sharp, synchronised dip in May, not the shaded storm days.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.80\textwidth]{fig6_qubit_distributions.pdf}
+\caption{Per-qubit distributions of mean T1, T2 and T2/T1 by backend (468 qubits). Backend averages mask wide qubit-level spread; two fez qubits have T2/T1 above 1.5 (maximum 6.8).}
+\label{fig:qubits}
+\end{figure}
+
+At qubit level the median mean T1 is 135.7 \mus\ (fez), 247.4 \mus\ (kingston) and 180.9 \mus\ (marrakesh), with ranges of 14.6--266.3, 49.3--338.6 and 6.8--328.9 \mus\ respectively (Figure~\ref{fig:qubits}). Two fez qubits have a per-qubit T2/T1 ratio above 1.5 (maximum 6.8), consistent with the dashboard's warning card for implausible ratios. Per-qubit T2/T1 medians are 0.81, 0.65 and 0.57.
+
+\subsection{Storm versus quiet days}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\textwidth]{fig3_storm_forest.pdf}
+\caption{Storm (daily maximum Kp $\geq$ 5) versus quiet (Kp $<$ 3) day contrasts with 95\% block-bootstrap CIs, per backend and pooled. T1 differences are small and every interval crosses zero. Positive values mean higher metric values on storm days.}
+\label{fig:forest}
+\end{figure}
+
+Across the 26 storm days and 84 quiet days with calibration data, pooled daily T1 is +2.02\% higher on storm days (188.89 vs 185.15 \mus; 95\% CI $-$2.19 to +6.29\%; permutation $p=0.336$; Hedges $g=0.215$). T2 is +0.82\% ($p=0.656$), readout error +2.41\% ($p=0.311$) and T2/T1 $-$0.90\% ($p=0.172$). Per-backend T1 contrasts are +1.26\% (fez, $p=0.582$), +0.98\% (kingston, $p=0.710$) and +3.82\% (marrakesh, $p=0.083$). None of the 16 tests survives BH-FDR correction; the only nominal $p<0.05$ result is a $-$3.44\% T2/T1 change for kingston ($p=0.028$, $q=0.44$). The dashboard's +2.2\% premium is reproduced under its backend-day definition (189.25 vs 185.18 \mus); the day-level estimate that respects shared weather is slightly smaller and not significant.
+
+\subsection{Lag associations}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{fig4_lag_correlations.pdf}
+\caption{Daily-level Pearson correlations between calibration metrics and daily average Kp at lags 0--7 days, per backend and pooled; shaded bands are 95\% block-bootstrap CIs. None of the 72 tests is significant after BH-FDR correction.}
+\label{fig:lags}
+\end{figure}
+
+Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; lags 0, 1, 2, 3, 5 and 7 days; $n\approx187$--198 daily pairs). None is FDR-significant. The strongest pooled T1 association is at lag 7: $r=0.125$ (95\% CI $-$0.041 to 0.284; $p=0.079$; $q=0.343$; Spearman 0.147). The strongest cell anywhere is marrakesh T1 at lag 1 ($r=0.174$, CI 0.014--0.334, $p=0.016$, $q=0.181$), and marrakesh T1 at lag 0 is $r=0.168$. F10.7 at lag 7 reaches $r=0.119$ ($p=0.088$). A placebo that shifts Kp by +30 days reaches $r=0.133$ ($p=0.066$), and a +60-day shift gives $r=-0.076$: the real ``signal'' is no larger than chance alignment with a displaced series. Lag-7 estimates rise to $r\approx0.17$--0.18 under alternative estimators (excluding thin-sampling days, snapshot weighting, using maximum Kp), with nominal $p<0.05$, but none survives FDR.
+
+\subsection{Event study}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{fig5_event_study.pdf}
+\caption{Event-study estimates around storm-cluster onsets: mean percentage change in pooled T1 relative to each cluster's local non-storm baseline ($-7$ to $-1$ days), with 95\% CIs. All intervals span zero; the apparent day~+1 bump is not distinguishable from noise.}
+\label{fig:event}
+\end{figure}
+
+The 26 storm days form 17 clusters, of which 16 have a valid local baseline. Relative to that baseline, pooled T1 changes by +0.38\% on day 0 (95\% CI $-$4.61 to +5.63\%), +2.38\% on day +1 (CI $-$2.56 to +7.91\%) and +2.64\% on day +7 (CI $-$3.40 to +8.83\%); pre-window offsets stay between $-$0.83\% and +0.40\%. T2 on day +1 is +2.57\% (CI $-$2.50 to +8.32\%). Sensitivity checks confirm the null: using all 26 storm days gives day 0 $-$0.23\% and day +1 +0.92\%; the dashboard-style overall-mean normalisation gives +2.34\% and +3.53\%, showing that normalisation choice alone can manufacture a premium. An alternative storm definition (daily mean Kp $\geq$ 4 vs $<$ 2; 9 vs 100 days) gives T1 +3.16\% ($p=0.292$).
+
+\Needspace{6\baselineskip}
+\subsection{Pipeline reliability}
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evidence} & \textbf{Result} \\
+\midrule
+Silver execution logs & 26 runs, 26 SUCCESS, 0 failures, 0 quarantined (Raw-to-Bronze 15; Bronze-to-Silver 8; Silver-to-Gold 3) \\
+Idempotent replay (12 Oct, 05:01) & 456,612 IBM rows in, 0 inserted; 1,822 NOAA rows in, 0 inserted \\
+Gold full rebuild (24 Oct) & 482,576 rows in, 482,527 inserted, 150 s (Silver log 149.4 s) \\
+Gold incremental (26 Oct) & input 3; logged 1,835 ``inserted'' = 1,832 candidate environment rows + 3 logs (artifact; \code{noaa\_rows\_aggregated}=0) \\
+Latest Gold run (9 Nov) & input 7; logged 1,839; present in Silver logs only -- missing from \code{fact\_pipeline\_run} (25 vs 26) \\
+Quarantine & 0 rows in Silver and Gold; \code{rows\_quarantined}=0 and \code{rows\_updated}=0 on every log \\
+\bottomrule
+\end{tabularx}
+\caption{Pipeline evidence from the frozen logs. Execution is reliable and idempotent; the audit metrics are not yet trustworthy as MERGE counts.}
+\label{tab:pipeline}
+\end{table}
+
+The pipeline is operationally reliable in the observed window: every one of the 26 Silver runs and 25 Gold audit rows is SUCCESS, incremental Silver loads inserted only new rows (7,488; 361; 15,912; 363), and the full replay inserted zero. Three caveats limit what the logs can prove. First, \code{rows\_updated} is zero everywhere and incremental Gold \code{rows\_inserted} includes candidate \code{fact\_environment} rows even when the parameters report zero aggregated NOAA rows, so the audit rows are not true MERGE counts. Second, the latest Gold run (9 November, 15:00) was written after the fact table was built and is therefore absent from \code{fact\_pipeline\_run}. Third, with no failed runs and no quarantined rows, failure handling and bad-data rejection are untested in production. Table~\ref{tab:glance} puts the dashboard headlines beside the recomputed results.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+\textbf{Question} & \textbf{Dashboard headline} & \textbf{Independent recomputation} & \textbf{Verdict} \\
+\midrule
+BQ1 trend & Avg T1 184.9 \mus; Health Index 100 / 72 / 68.2 & 184.98 \mus; T1 trends $-$2.13 to $-$6.01 \mus/30 d; Health Index exact & Verified descriptively \\
+BQ2 variability & SD 83.0 \mus; CoV 44.9\%; readout SD 5.94\% & 83.03 \mus; 44.9\%; 5.94\%; qubit medians 135.7--247.4 \mus & Verified descriptively \\
+BQ3 storm & +2.2\% (backend-day) & +2.20\% backend-day; +2.02\% daily (CI $-$2.19 to +6.29\%; $p=0.336$); 0/16 FDR & Reproduced, not significant \\
+BQ3 lags & Lag 7; strongest $|r|$ 0.13; same-day 0.02 & 0/72 FDR; lag 7 $r=0.125$ ($q=0.343$); placebo $r=0.133$ & Not validated \\
+BQ4 pipeline & 18 runs; 100\% success; 0 failures & 26 Silver / 25 Gold logs, 100\% success; audit artifacts; 0 quarantine rows & Reliable; audit caveats \\
+\bottomrule
+\end{tabularx}
+\caption{Findings at a glance: dashboard headline versus independent recomputation.}
+\label{tab:glance}
+\end{table}
+
+\begin{takeaway}
+\textbf{No credible space-weather association in this sample.} The strongest real lag ($r=0.125$) is no larger than a +30-day placebo ($r=0.133$); none of 72 lag tests or 16 storm tests survives FDR correction; and the apparent day~+1 event-study bump depends on the normalisation chosen. The analytical dashboard pages should be presented as exploratory, not as validated results. Conversely, the descriptive trends (especially marrakesh's decline) are real features of the observed data and merit monitoring once the pipeline is refreshed.
+\end{takeaway}
+
+% ===================== 7. OPERATIONS & FINOPS =====================
+\section{Operations and FinOps}
+
+\textbf{Observed runtimes.} Across the 25 Gold audit rows, logged stage duration averages 24.3 s (median 13 s; range 0--150 s). The dashboard's average of 15.7 s covers the 18 events within its 21 October filter; the full export adds the longer Gold runs. A full Gold rebuild takes 150 s; incremental Gold runs take 138 s (26 October) and 110 s (9 November, Silver log only). Bronze-to-Silver medians are 21--28 s and Raw-to-Bronze medians are 0--12 s. These are stage event durations, not end-to-end workflow wall-clock times, and they exclude cluster startup and orchestration overhead.
+
+\textbf{FinOps evidence.} No DBU consumption, cloud bill, cluster startup time, SQL warehouse runtime or storage charge was supplied. The optional usage export (\code{q10}) contains 89 rows from 6 September to 15 November 2026 across five SKUs, but the \code{unit} column is missing, so the quantities cannot be interpreted as DBU or as billed cost (Table~\ref{tab:usage}). Because of this, the dollar figures below are an illustrative scenario reused from the Phase 3 report, clearly separated from observed usage.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{10.6cm}rr@{}}
+\toprule
+\textbf{SKU (usage export)} & \textbf{Rows} & \textbf{Sum of \code{usage\_quantity}} \\
+\midrule
+\code{GENIE\_FREE\_USAGE} & 9 & 26.8952 \\
+\code{PREMIUM\_ALL\_PURPOSE\_SERVERLESS\_COMPUTE\_US\_EAST\_OHIO} & 10 & 27.8095 \\
+\code{PREMIUM\_DATABRICKS\_STORAGE\_US\_EAST\_OHIO} & 45 & 4.1459 \\
+\code{PREMIUM\_JOBS\_SERVERLESS\_COMPUTE\_US\_EAST\_OHIO} & 20 & 13.1923 \\
+\code{PREMIUM\_SERVERLESS\_SQL\_COMPUTE\_US\_EAST\_OHIO} & 5 & 15.3103 \\
+\bottomrule
+\end{tabular}
+\caption{Reported usage quantities by SKU (6 September -- 15 November 2026). Units are unconfirmed; totals are not a cost statement.}
+\label{tab:usage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\textbf{Assumed active compute per run} & \textbf{DBU per run (2 DBU/h)} & \textbf{Indicative DBU/year} & \textbf{Indicative USD/year} \\
+\midrule
+5 min & 0.167 & 1,460 & \$438 \\
+10 min & 0.333 & 2,920 & \$876 \\
+20 min & 0.667 & 5,840 & \$1,752 \\
+\bottomrule
+\end{tabular}
+\caption{Illustrative annualisation for an hourly pipeline (8,760 runs per year) at 2 billable DBU per active compute hour and a reference rate of \$0.30 per DBU-hour. Assumptions from the Phase 3 report; this is a DBU-charge-only scenario, not observed student-workspace billing. Excludes Azure VM and infrastructure, storage, networking, egress, Power BI licensing, startup and idle time.}
+\label{tab:finops}
+\end{table}
+
+\textbf{Automation status.} The snapshot does not evidence a deployed schedule: the job definitions exist, but the IBM collector has been paused since 19 October (no files waiting on later dates) and the job specification contains an empty existing cluster ID. Both documents must therefore avoid claiming scheduled, live monitoring. The immediate operational priority is to deploy the pipeline on configured compute and refresh the Gold layer.
+
+% ===================== 8. RECOMMENDATIONS =====================
+\FloatBarrier
+\section{Recommendations and roadmap}
+
+The recommendations are ordered by impact on trust in the numbers. Actions marked P1 are prerequisites for using the dashboard as a management instrument.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Priority} & \textbf{Action} & \textbf{Success check} \\
+\midrule
+P1 & Deploy and schedule the Bronze $\rightarrow$ Silver $\rightarrow$ Gold jobs on real compute; capture a true Spark UI DAG and task graph. & Fresh end-to-end run with logs from all three stages and saved DAG. \\
+P1 & Close the ingestion gap: run Silver on the three pending NOAA files (1,095 rows), resume the IBM collector and extend canonical Kp beyond 25 September. & Kp coverage above 95\% of the analysis window; no Bronze-only backlog. \\
+P1 & Fix the Gold environment join: build daily NOAA joins from the freshly computed \code{fact\_environment}, not the stored table. & New Kp/F10.7 values visible in the same Gold run. \\
+P1 & Instrument missing metrics and correct audit semantics: capture \code{init\_error}, gate errors and non-operational states; record real MERGE inserts/updates from Delta operation metrics. & Non-null \code{init\_error}; audit table reconciles with Delta history. \\
+P1 & Repair the Power BI report: blank cards, truncated navigation and axis labels, empty init-error visuals; open on Overview rather than About. & No ``(Blank)'' cards; visual QA checklist passes. \\
+\midrule
+P2 & Add row-level QA for T2 $>$ 2$\times$T1 and extreme T2/T1 qubits; document the rule in Silver. & Rule documented; outlier counts reproducible from Gold. \\
+P2 & Run a quarantine drill with known invalid records and retain evidence (rows, error reasons). & \code{fact\_quarantine} populated and reconciled. \\
+P2 & Re-export the full qubit-day table (\code{q09}); add the \code{unit} column to the usage export and track DBU cost via billing usage. & Complete exports; cost per ingested row reported from billing. \\
+P2 & Re-run the space-weather analysis on a longer Kp overlap with a pre-registered day-level model (block bootstrap, FDR, placebo). & Pre-registered analysis plan; results reported with CIs. \\
+\midrule
+P3 & Add live monitoring and alerts for coverage, freshness, null rates and calibration drift; extend to more backends and gate-error data. & Alerts firing on test conditions; drift dashboard in use. \\
+\bottomrule
+\end{tabularx}
+\caption{Recommendations. P1 actions should be completed before the dashboard is used for external or management reporting.}
+\label{tab:recs}
+\end{table}
+
+\textbf{Roadmap.} \emph{Next 14 days:} deploy and schedule the jobs, clear the NOAA backlog, fix the Gold join and audit metric, and repair the report. \emph{30--60 days:} qubit-level QA, quarantine drill, complete exports, billing-based cost tracking, and a longer-overlap re-analysis. \emph{90 days and beyond:} monitoring and alerts, drift detection, and broader backend and gate-error coverage. \emph{Expected outcome:} a dashboard that can be refreshed on a schedule and trusted for descriptive reporting, and an analytical layer that can move from exploratory to a defensible study of environmental effects.
+
+% ===================== 9. RISKS & LIMITATIONS =====================
+\Needspace{7\baselineskip}
+\section{Risks and limitations}
+
+\textbf{What this report does not claim.} It does not claim that space weather causes calibration changes, that observed associations are validated, that the pipeline runs on a deployed schedule, that monitoring is live, or that costs are billed amounts. It does not claim quarantined bad data has been demonstrated, qubit-day trends were analysed, or anything about Kp after 25 September 2026. Where dashboard and recomputation disagree, the recomputed result and its uncertainty take precedence.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}c>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Sev.} & \textbf{Limitation} & \textbf{Implication for decisions} \\
+\midrule
+H & Shared-weather pseudo-replication: backends share daily Kp; backend-days are not independent. & Inference uses day-level resampling; pooled dashboard correlations are descriptive only. \\
+H & Dashboard statistics are exploratory: no CIs, FDR or autocorrelation handling; the recomputation adds them. & 0/72 lag tests and 0/16 storm tests are FDR-significant; present analytical pages as exploratory. \\
+H & Observational design; small storm sample: 26 storm days in 17 clusters (16 with baseline). & No causal claims; seasonal, calibration and maintenance confounds are uncontrolled. \\
+M & \code{init\_error} is 100\% NULL and \code{operational} is always true. & Initialisation error and operational reliability cannot be measured. \\
+M & Quarantine unevidenced: 0 retained rows; earlier QA rows were removed. & Bad-data control is argued from code and tests, not observed rejections. \\
+M & Coverage gaps: Kp ends 25 Sep; 1,095 NOAA rows Bronze-only; IBM collection paused; freshness card 1,344 h. & No space-weather claim after 25 Sep; the report is not live monitoring. \\
+M & Audit artifacts: \code{rows\_updated}=0; incremental \code{rows\_inserted} counts candidate environment rows; latest Gold row missing (25 vs 26). & Audit counts cannot be used as true MERGE metrics. \\
+M & Dashboard display defects: blank cards, truncated labels, missing axis categories, empty init-error visuals; opens on About. & Repair before external distribution (Appendix~C). \\
+L & Two cards not recomputable from exports (row-level T2 $>$ 2$\times$T1 share; Data Freshness); \code{q09} truncated; \code{q10} lacks units. & Treated as dashboard-only or partial evidence; no qubit-day trend claims. \\
+\bottomrule
+\end{tabularx}
+\caption{Condensed risk and limitation register (H $=$ high, M $=$ medium, L $=$ low). The full register with IDs A1--D4 and C1--C8 is in \code{deliverables/known\_limitations.md}.}
+\label{tab:risks}
+\end{table}
+
+% ===================== APPENDICES =====================
+\appendix
+
+\section{Evidence index and reproduction}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evidence} & \textbf{Used for} \\
+\midrule
+\code{inbox/q00\_capture.csv} & Capture timestamp and Databricks user \\
+\code{inbox/q01\_*.csv} & Table/column inventory and row counts (23 tables/views) \\
+\code{inbox/q02\_daily\_backend.csv} & 665 backend-days; storm/quiet, lag and dashboard checks \\
+\code{inbox/q03\_*.csv}, \code{q04\_daily\_coverage.csv} & Backend summaries; snapshot spread; 238-day grid \\
+\code{inbox/q05\_*.csv}, \code{q06\_qubit\_summary.csv} & NOAA provenance; qubit means and extremes (468 qubits) \\
+\code{inbox/q07\_*.csv}, \code{q08\_env\_daily.csv} & 26 Silver logs, 25 Gold runs, 0 quarantine; daily Kp/F10.7 \\
+\code{inbox/q09\_*.csv}, \code{q10\_*.csv} & Partial: truncated qubit-day table; usage lacks units \\
+screenshots/ PDF and page PNGs & 12-page dashboard export and rendered pages \\
+\code{analysis/step3\_analysis.py}, \code{figures/*} & Recomputation: 6 figures, 10 tables, summary, run log \\
+\code{fact\_sheet.md}, \code{known\_limitations.md} & Sources of truth for numbers and limitations \\
+\bottomrule
+\end{tabularx}
+\caption{Evidence index. Every number in this report traces to one of these files.}
+\label{tab:evidence}
+\end{table}
+
+\textbf{Reproduction.} From the repository root run \code{python deliverables/analysis/step3\_analysis.py}. The script takes about 134 s and regenerates every figure, table, \code{step3\_summary.md} and \code{run\_log.txt} deterministically (seed 20261216; 2,000 bootstrap replicates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). It was run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1. The code snapshot is commit \code{dd51b48} on branch \code{chore/pause-ibm-schedule}; the document-only rule means no pipeline or dashboard code was modified.
+
+\section{Glossary}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning in this report} \\
+\midrule
+T1 & Energy relaxation time of a qubit, in microseconds (\mus); higher is generally better. \\
+T2 & Dephasing (coherence) time, in microseconds (\mus). \\
+Readout error & Probability of misclassifying a qubit state during measurement (0--1; reported as a percentage). \\
+Init error & Initialisation error; structurally NULL in this snapshot and therefore not measurable. \\
+Kp index & Planetary geomagnetic activity index; the snapshot uses 3-hourly archive values aggregated to daily maximum and mean. \\
+F10.7 & Solar radio flux at 10.7 cm, in solar flux units (sfu). \\
+Storm / quiet day & Storm: daily maximum Kp $\geq$ 5. Quiet: daily maximum Kp $<$ 3. Otherwise unsettled. \\
+Backend-day & One backend on one calendar day; the daily fact grain. Backend-days on the same day share weather. \\
+Medallion & Layered lakehouse design: Bronze (raw), Silver (validated), Gold (business-ready). \\
+Fact / dimension & Gold star-schema tables: measured events or daily aggregates (facts) and descriptive context (dimensions). \\
+Health Index & Relative dashboard composite, $100\times(0.4\,\text{T1 index}+0.3\,\text{T2 index}+0.3\,\text{readout index})$, each index normalised to the best backend. \\
+BH-FDR & Benjamini--Hochberg false-discovery-rate correction for multiple tests. \\
+Placebo & Kp shifted by +30 days so no causal pairing is expected; a check against chance alignment. \\
+\bottomrule
+\end{tabularx}
+\caption{Glossary of terms and methods.}
+\label{tab:glossary}
+\end{table}
+
+\section{Dashboard defect close-ups}
+
+Crops from the 12-page PDF export; defect IDs match \code{known\_limitations.md}. No exported number is affected.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.54\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_nav_truncation.png}
+\caption{Navigation labels truncated on every page (C4).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.33\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_coherence_blank_kpi.png}
+\caption{``Readout $\div$ Init Error'' blank (\code{init\_error} NULL; C4, A6).}
+\end{subfigure}\\[0.5mm]
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_lag_truncated_chart.png}
+\caption{Lag chart: truncated labels; no category axis (C4, C5).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.40\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_coherence_empty_scatter.png}
+\caption{Scatter empty: \code{init\_error} 100\% NULL (A6).}
+\end{subfigure}\\[0.5mm]
+\begin{subfigure}[t]{0.86\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_pipeline_blank_cards.png}
+\caption{Pipeline cards: ``(Blank)'' and truncated last-run date; counts are zero (C4).}
+\end{subfigure}
+\caption{Dashboard display defects, cropped from the PDF export.}
+\end{figure}
+
+\end{document}
