@@ -1,0 +1,23 @@
+section,variant,metric,series,value,value_pct_of_raw_quiet_mean,ci_low,ci_high,ci_low_pct,ci_high_pct,p,n_storm,n_quiet,unit,note
+storm_pooled,original,T1,pooled,3.73919,2.01956,-3.9328,11.2481,-2.12413,6.07519,0.331267,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,demeaned,T1,pooled,3.36125,1.81543,-2.93967,9.27344,-1.58774,5.00865,0.321768,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,zscore,T1,pooled,0.202309,,-0.138912,0.517485,,,0.278172,26,84,SD units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,original,T2,pooled,0.994203,0.822587,-3.22168,5.23596,-2.66557,4.33214,0.650235,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,demeaned,T2,pooled,0.350243,0.289785,-3.18336,3.69765,-2.63386,3.05937,0.854615,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,zscore,T2,pooled,0.046631,,-0.260298,0.336657,,,0.784022,26,84,SD units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,original,Readout,pooled,0.000631964,2.40526,-0.000560937,0.00180238,-2.13493,6.85986,0.329467,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,demeaned,Readout,pooled,0.000822392,3.13002,-0.000383597,0.00202469,-1.45997,7.70596,0.19968,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,zscore,Readout,pooled,0.0874322,,-0.126399,0.305802,,,0.445555,26,84,SD units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,original,T2/T1,pooled,-0.00595139,-0.901265,-0.0135911,0.00240903,-2.0582,0.364817,0.169383,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,demeaned,T2/T1,pooled,-0.00836882,-1.26735,-0.0155071,-0.000686611,-2.34836,-0.103979,0.0378962,26,84,native units,pooled daily series; % of raw pooled quiet mean
+storm_pooled,zscore,T2/T1,pooled,-0.223063,,-0.452186,0.0155623,,,0.070093,26,84,SD units,pooled daily series; % of raw pooled quiet mean
+backend_fe,fe,T1,backend-day,3.65198,1.97211,-5.24479,10.9886,-2.83225,5.93395,0.168489,73,243,native units,"OLS y ~ storm + backend FE (fez reference); CI day-level circular block bootstrap (b=7, 2000 reps)"
+backend_fe,fe,T2,backend-day,0.593473,0.491115,-4.17457,4.69162,-3.45457,3.88243,0.717843,73,243,native units,"OLS y ~ storm + backend FE (fez reference); CI day-level circular block bootstrap (b=7, 2000 reps)"
+backend_fe,fe,Readout,backend-day,0.000657361,2.50885,-0.000533054,0.00196008,-2.03442,7.48074,0.289422,73,243,native units,"OLS y ~ storm + backend FE (fez reference); CI day-level circular block bootstrap (b=7, 2000 reps)"
+backend_fe,fe,T2/T1,backend-day,-0.0076629,-1.16087,-0.015062,0.000563888,-2.28176,0.0854243,0.101174,73,243,native units,"OLS y ~ storm + backend FE (fez reference); CI day-level circular block bootstrap (b=7, 2000 reps)"
+lag7_pooled_T1,original,T1,pooled,0.125416,,,,,,0.0790813,,197,Pearson r,"lag 7 days, Kp levels"
+max_abs_r_72,original,T1,ibm_marrakesh,0.173833,,,,,,0.0156184,,193,|Pearson r|,strongest cell: T1 ibm_marrakesh lag 1
+lag7_pooled_T1,demeaned,T1,pooled,0.114837,,,,,,0.10808,,197,Pearson r,"lag 7 days, Kp levels"
+max_abs_r_72,demeaned,T1,ibm_marrakesh,0.173833,,,,,,0.0156184,,193,|Pearson r|,strongest cell: T1 ibm_marrakesh lag 1
+lag7_pooled_T1,zscore,T1,pooled,0.0985761,,,,,,0.168161,,197,Pearson r,"lag 7 days, Kp levels"
+max_abs_r_72,zscore,T1,ibm_marrakesh,0.173833,,,,,,0.0156184,,193,|Pearson r|,strongest cell: T1 ibm_marrakesh lag 1

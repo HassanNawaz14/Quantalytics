@@ -1,0 +1,9 @@
+scope,metric,found,window_start,window_end,n_days,shift,rss_gain
+pooled,T1,True,2026-05-15,2026-06-03,20,-27.601,13632.2
+ibm_fez,T1,True,2026-05-15,2026-05-27,13,-38.949,18292.2
+ibm_kingston,T1,True,2026-05-15,2026-06-03,20,-76.84,103642
+ibm_marrakesh,T1,False,,,,,
+pooled,T2,True,2026-05-15,2026-06-03,20,-15.889,4517.63
+ibm_fez,T2,True,2026-05-15,2026-05-27,13,-25.797,8023.94
+ibm_kingston,T2,True,2026-05-15,2026-06-03,20,-40.97,29463.7
+ibm_marrakesh,T2,False,,,,,

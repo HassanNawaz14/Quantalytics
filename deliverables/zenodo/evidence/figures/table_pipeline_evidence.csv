@@ -1,0 +1,14 @@
+run_id,finished_at,source,stage,dataset,mode,input_rows,rows_inserted,rows_updated,rows_quarantined,note
+fc3b6a11-2852-46d9-ad00-723035d83db9,2026-10-11 15:00,silver_logs,Bronze-to-Silver,ibm,full,456612,456612,0,0,inserted new rows
+fc3b6a11-2852-46d9-ad00-723035d83db9,2026-10-11 15:01,silver_logs,Bronze-to-Silver,noaa,full,1822,1822,0,0,inserted new rows
+4c69e32b-f699-4bbb-89ae-93e2cd4c40a2,2026-10-12 05:01,silver_logs,Bronze-to-Silver,ibm,full,456612,0,0,0,idempotent replay (inserted 0)
+4c69e32b-f699-4bbb-89ae-93e2cd4c40a2,2026-10-12 05:02,silver_logs,Bronze-to-Silver,noaa,full,1822,0,0,0,idempotent replay (inserted 0)
+527ec8f7-8f76-4e58-a168-065538620b20,2026-10-12 15:01,silver_logs,Bronze-to-Silver,ibm,full,464100,7488,0,0,inserted new rows
+527ec8f7-8f76-4e58-a168-065538620b20,2026-10-12 15:01,silver_logs,Bronze-to-Silver,noaa,full,2183,361,0,0,inserted new rows
+81871daf-4869-4f66-a507-2b4886adc750,2026-10-21 05:24,silver_logs,Bronze-to-Silver,ibm,full,480012,15912,0,0,inserted new rows
+81871daf-4869-4f66-a507-2b4886adc750,2026-10-21 05:24,silver_logs,Bronze-to-Silver,noaa,full,2546,363,0,0,inserted new rows
+07ac86e9-7407-42b0-adb9-26fc3132a8ba,2026-10-24 11:52,silver_logs,Silver-to-Gold,gold,full,482576,482527,0,0,gold run (silver log)
+4c18e260-a9bf-4c98-8225-233b2d109cf3,2026-10-26 15:03,silver_logs,Silver-to-Gold,gold,incremental,3,1835,0,0,audit artifact: rows_inserted includes candidate fact_environment rows (silver log)
+49d6e27c-908c-4cc3-9d7d-4938e5a44ef5,2026-11-09 15:02,silver_logs,Silver-to-Gold,gold,incremental,7,1839,0,0,latest run; its audit row is not yet in gold.fact_pipeline_run (25 vs 26)
+07ac86e9-7407-42b0-adb9-26fc3132a8ba,2026-10-24 11:52,gold_fact,Silver-to-Gold,gold,full,482576,482527,0,0,gold run (fact_pipeline_run mirror)
+4c18e260-a9bf-4c98-8225-233b2d109cf3,2026-10-26 15:03,gold_fact,Silver-to-Gold,gold,incremental,3,1835,0,0,audit artifact: rows_inserted includes candidate fact_environment rows (fact_pipeline_run)

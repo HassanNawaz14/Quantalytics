@@ -1,0 +1,4 @@
+backend_id,n_qubits,t1_qubit_mean,t1_qubit_sd,t1_qubit_min,t1_qubit_p25,t1_qubit_median,t1_qubit_p75,t1_qubit_max,t1_best_qubit,t1_worst_qubit,t2_qubit_median,readout_qubit_median,readout_qubit_p90,t2t1_qubit_median,t2t1_qubit_p25,t2t1_qubit_p75,init_error_null_pct_min,init_error_null_pct_max,operational_false_total
+ibm_fez,156,135.154,30.972,14.592,122.76,135.668,149.212,266.278,15,72,108.014,0.012951,0.055531,0.8088,0.4472,0.9854,100,100,0
+ibm_kingston,156,239.308,51.116,49.302,214.389,247.431,271.732,338.647,153,121,141.502,0.010294,0.038234,0.646,0.325,0.9231,100,100,0
+ibm_marrakesh,156,182.442,61.215,6.762,138.678,180.894,225.58,328.878,35,82,88.744,0.016758,0.050043,0.5687,0.361,0.8137,100,100,0

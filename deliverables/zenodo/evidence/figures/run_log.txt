@@ -1,0 +1,33 @@
+Quantalytics Step 3 run log
+timestamp: 2026-12-17 06:54:19
+python: 3.11.9 (Windows-10-10.0.19045-SP0)
+numpy 2.4.6 | pandas 3.0.6 | scipy 1.17.1
+seed: 20261216 | block bootstrap length: 7 d | bootstrap reps: 2000 | permutations: 10000
+runtime: 93.6 s
+
+input row counts:
+  q00: 1
+  q01_counts: 19
+  q02: 665
+  q03_summary: 3
+  q03_snap: 3
+  q03_hist: 21
+  q03_ibm_files: 5
+  q04: 238
+  q05_gold: 3
+  q05_silver: 4
+  q05_files: 6
+  q06: 468
+  q07_silver: 26
+  q07_gold: 25
+  q07_quarantine: 0
+  q08: 219
+  q10: 89
+
+notes:
+- moving-block bootstrap is circular over the 238-day grid (2026-02-24..2026-10-19)
+- lag pairing is complete-case per lag; missing Kp days drop pairs
+- storm/quiet permutation is day-level to respect shared weather across backends
+- BH-FDR families: metric x (4 series x 6 lags) for Pearson and Spearman separately
+- trend CIs use the same block bootstrap over the daily grid
+- figures: PDF (vector) + PNG 300 dpi

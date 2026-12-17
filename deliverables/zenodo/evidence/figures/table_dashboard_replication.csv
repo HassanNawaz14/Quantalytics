@@ -1,0 +1,37 @@
+metric,dashboard_value,recomputed_value,delta,estimator,match_status,evidence
+Calibration Rows,480000,480012,12,row count (q01/q03); dashboard displays 480K,match (rounded display),q01_row_counts / q03
+Avg T1 (µs),184.9,184.98,0.08,row-weighted pooled mean (q03),match (rounding),q03
+Avg T2 (µs),121,120.98,-0.02,row-weighted pooled mean (q03),match (rounding),q03
+Avg Readout Error,0.0266,0.0266,0,row-weighted pooled mean (q03),match (rounding),q03
+T1 Std Dev (µs),83,83.03,0.03,pooled population SD from per-backend n/mean/SD (q03),match,q03
+T1 Variability (CoV),0.449,0.449,0,SD/mean (q03),match,q03
+Readout Error Std Dev,0.0594,0.0594,0,pooled population SD (q03),match,q03
+T2/T1 ratio overall,0.65,0.65,0,ratio of row-weighted means,match,q03
+T2/T1 ratio ibm_fez,,0.73,,backend ratio of means,match (dashboard per-backend),q03
+T2/T1 ratio ibm_kingston,,0.66,,backend ratio of means,match (dashboard per-backend),q03
+T2/T1 ratio ibm_marrakesh,,0.59,,backend ratio of means,match (dashboard per-backend),q03
+Backend Health Index ibm_fez,,68.2,,PBIP formula (T1idx/T2idx/ROidx),match (dashboard per-backend),fact_backend_daily.tmdl
+Backend Health Index ibm_kingston,,100,,PBIP formula (T1idx/T2idx/ROidx),match (dashboard per-backend),fact_backend_daily.tmdl
+Backend Health Index ibm_marrakesh,,72,,PBIP formula (T1idx/T2idx/ROidx),match (dashboard per-backend),fact_backend_daily.tmdl
+T1 storm days (µs),189.3,189.25,-0.05,unweighted mean of backend-day avg T1,match,q02
+T1 quiet days (µs),185.2,185.18,-0.02,unweighted mean of backend-day avg T1,match,q02
+T1 Storm Impact %,2.2,2.2,0,relative difference,match,q02
+Corr T1 vs Kp (pooled backend-day),0.02,0.015,-0.005,Pearson over 574 backend-days,match,q02
+Strongest T1~Kp lag (days),7,7,0,daily-level Pearson; |r| max at lag 7,match,table_lag_correlations
+Strongest |r| T1~Kp,0.13,0.1254,-0.0046,daily-level Pearson at lag 7,match (rounding),table_lag_correlations
+Calendar Days,240,240,0,report filter 2/24/2026-10/21/2026,match,q04
+Backend-Days,665,665,0,fact_backend_daily rows,match,q01/q02
+Calibration Coverage %,0.924,0.924,0,665/(240*3),match,q04
+Kp Coverage %,0.842,0.842,0,202/240 report days,match,q08
+F10.7 Coverage %,0.913,0.912,-0.001,219/240 = 91.25% report days,match (rounding),q08
+Storm Days,26,26,0,daily max Kp >= 5,match,q08
+Quiet Days,87,87,0,daily max Kp < 3,match,q08
+Avg Kp,2.14,2.14,0,mean of daily Kp averages,match,q08
+Max Kp,7.33,7.33,0,max daily max Kp,match,q08
+Avg F10.7 (sfu),125.4,125.4,0,mean of daily F10.7,match (rounding),q08
+Max F10.7 (sfu),203,203,0,max daily F10.7,match,q08
+Pipeline Runs (filter end 21 Oct),18,18,0,fact_pipeline_run rows <= 2026-10-21,match,q07_gold_runs
+Pipeline Success %,1,1,0,success/total,match,q07_gold_runs
+Rows with T2 > 2x T1,0.004,,,requires row-level fact_qubit_calibration; not in exports,not recomputable,q02/q06 aggregate only
+Data Freshness (h),1344,,,wall-clock staleness at capture; not a data statistic,not recomputable,PDF p1
+Init error visuals / Readout ÷ Init Error,,,,init_error 100% NULL; measure structurally empty,confirmed empty,q03/q06
