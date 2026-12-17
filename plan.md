@@ -92,6 +92,10 @@ Step 1 (request pack → you run queries/capture screenshots) → Steps 2–3 (f
 - [x] Step 3 — Analysis + figures — complete 2026-12-17 (`deliverables/analysis/step3_analysis.py`; 6 figures + 10 result tables + `step3_summary.md` + `run_log.txt` in `deliverables/evidence/figures/`; dashboard replication 33/36 match, 2 not recomputable; 0/72 FDR-significant lag tests; storm-vs-quiet pooled T1 +2.02% (n.s.); fact sheet §7)
 - [x] Step 4 — Business report — complete 2026-12-17 (`deliverables/business_report/Quantalytics_Business_Report.tex` + 15-page PDF; TikZ architecture; 5 dashboard screenshots + Appendix C defect crops via `analysis/make_crops.py`; FinOps scenario table; numbers audited against fact sheet §7)
 - [x] Step 5 — IEEE research paper — complete 2026-12-17 (`deliverables/paper/Quantalytics_Research_Paper.tex` + `refs.bib` + 8-page PDF; IEEEtran conference two-column; 4 tables, 4 figures (`fig2`–`fig5`); 21 verified references; appendix with definitions, estimators and evidence map; numbers audited against `fact_sheet.md` §7 and evidence CSVs)
-- [ ] Step 6 — Review & package — NEXT
+- [x] Step 6 — Review & package — complete 2026-12-17 (all revision tasks executed, both PDFs rebuilt, changelog written, pushed to `main`)
+- [ ] **Next Session / Post-Submission Roadmap:**
+  1. **Zenodo DOI:** Upload the reproducibility package (`deliverables/zenodo/`) to Zenodo, obtain DOI, and insert it into paper §VIII and report Appendix A.
+  2. **Q09 Qubit-Level Re-export:** Re-export full snapshot-level calibration rows (`q09_full_snapshots.csv`) using Databricks SQL and run the higher-power qubit panel regression model.
+  3. **ArXiv Preparation & Submission Setup:** Package the IEEE research paper sources (`Quantalytics_Research_Paper.tex`, `refs.bib`, vector `.pdf` figures) into a clean tarball compliant with ArXiv LaTeX submission requirements (ensure `\bibliographystyle{IEEEtran}` and flattened inputs without subfolder references).
 
 **Outstanding user inputs:** `author_info.md` filled 2026-12-16 ✓; confirm Power BI capture time/last refresh in `deliverables/evidence/screenshots/notes.md` (non-blocking); optional full `q09_daily_qubit_means.csv` re-export and adding the `unit` column to `q10_databricks_usage.csv`.
