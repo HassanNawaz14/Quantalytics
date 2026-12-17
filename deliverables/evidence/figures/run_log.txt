@@ -1,9 +1,9 @@
 Quantalytics Step 3 run log
-timestamp: 2026-12-17 04:29:07
+timestamp: 2026-12-17 06:54:19
 python: 3.11.9 (Windows-10-10.0.19045-SP0)
 numpy 2.4.6 | pandas 3.0.6 | scipy 1.17.1
 seed: 20261216 | block bootstrap length: 7 d | bootstrap reps: 2000 | permutations: 10000
-runtime: 133.6 s
+runtime: 93.6 s
 
 input row counts:
   q00: 1
