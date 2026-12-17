@@ -73,9 +73,7 @@
 \renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height \headrulewidth\hfill}}
 \fancyhead[L]{\footnotesize\sffamily\color{navy}Quantalytics -- Business Report}
 \fancyhead[R]{\footnotesize\sffamily\color{greytext}Evidence snapshot 2026-12-16 \quad$\cdot$\quad v1.0}
-\fancyfoot[C]{\footnotesize\sffamily\color{greytext}Page \thepage\ of \pageref{LastPage}}
-\fancyfoot[L]{\footnotesize\sffamily\color{greytext}DS3001 -- DAV}
-\fancyfoot[R]{\footnotesize\sffamily\color{greytext}Document-only; no code changed}
+\fancyfoot[C]{\footnotesize\sffamily\color{greytext}DS3001 -- DAV \quad$\cdot$\quad Page \thepage\ of \pageref{LastPage}}
 
 \newtcolorbox{takeaway}{enhanced,breakable,colback=lightteal,colframe=teal,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.5mm,bottom=1.5mm,fontupper=\small}
 \newtcolorbox{caveat}{enhanced,breakable,colback=amberbg,colframe=amber,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.6mm,right=2.6mm,top=1.5mm,bottom=1.5mm,fontupper=\small}
@@ -217,7 +215,7 @@ BQ4 & Is the pipeline reliable and is bad data under control? & Pipeline \& Data
 \caption{Business questions, their dashboard pages and the strength of the evidence delivered in this snapshot.}
 \end{table}
 
-\textbf{Scope and period.} Three fixed-frequency 156-qubit backends; 480,012 calibration rows from 24 February to 19 October 2026; canonical Kp archive from 1 March to 25 September 2026 (202 days with data); F10.7 from 1 March to 18 October 2026 (219 days). The dashboard filter runs 24 February -- 21 October 2026 (240 calendar days) and therefore includes two empty days after the last calibration data. This is an observational, document-only study of an eight-month convenient sample; it is not a controlled experiment and makes no causal claims.
+\textbf{Scope and period.} Three fixed-frequency 156-qubit backends; 480,012 calibration rows from 24 February to 19 October 2026; canonical Kp archive from 1 March to 25 September 2026 (202 days with data); F10.7 from 1 March to 18 October 2026 (219 days). The dashboard filter runs 24 February -- 21 October 2026 (240 calendar days) and therefore includes two empty days after the last calibration data. This is an observational analysis of an eight-month convenient sample; it is not a controlled experiment and makes no causal claims.
 
 % ===================== 3. SOLUTION OVERVIEW =====================
 \section{Solution overview}
@@ -283,7 +281,7 @@ BI layer & 12-page Power BI report: 4 core pages, 7 advanced analysis pages and 
 
 \textbf{Calibration coverage.} IBM data spans 238 calendar days (24 February -- 19 October 2026) with 665 backend-days: 93.8\% coverage for fez (225 days), 90.0\% for kingston (216) and 93.3\% for marrakesh (224). All three backends report on 211 days; 18 days have one or two backends and 9 days have none. The sampling target is five snapshots per backend per day; the average is 4.56--4.68, the range is 1--7, and thin days (fewer than five snapshots) occur 41, 33 and 44 times for fez, kingston and marrakesh. The dashboard's 240-day filter adds two empty days (20--21 October), giving 665/720 $=$ 92.4\% backend-day coverage.
 
-\textbf{Space-weather coverage.} Canonical Kp covers 202 of 240 dashboard days (84.2\%): 5 days before the archive begins, 7 internal gaps, and 24 days after the archive ends on 25 September. Live Kp rows (714 rows on 12 and 19 October) are deliberately excluded by the canonical view. F10.7 covers 219 days (91.3\%), including 10 live days from 9 to 18 October. The dashboard environment cards reproduce exactly: average daily Kp 2.14, maximum 7.33, average F10.7 125.4 sfu, maximum 203.0 sfu, with 26 storm days, 87 quiet days and 89 unsettled days among the 202 Kp days.
+\textbf{Space-weather coverage.} Canonical Kp covers 202 of 240 dashboard days (84.2\%): 5 days before the archive begins, 7 internal gaps, and 26 days after the archive ends on 25 September (26 September--21 October inclusive; 38 missing days in total). Live Kp rows (714 rows on 12 and 19 October) are deliberately excluded by the canonical view. F10.7 covers 219 days (91.3\%), including 10 live days from 9 to 18 October. The dashboard environment cards reproduce exactly: average daily Kp 2.14, maximum 7.33, average F10.7 125.4 sfu, maximum 203.0 sfu, with 26 storm days, 87 quiet days and 89 unsettled days among the 202 Kp days.
 
 \textbf{Freshness and ingestion lag.} Calibration data ends on 19 October and Kp on 25 September, which is why the dashboard shows a Data Freshness card of 1,344 hours (about 56 days at capture) -- a staleness indicator, not a live latency. Three weekly NOAA Raw-to-Bronze loads (365 rows each; 1,095 rows total) were logged on 26 October and 9 November but are not in Silver, because Silver NOAA last ran on 21 October. IBM had no files waiting on those dates: the IBM collector was paused after 19 October.
 
@@ -408,7 +406,7 @@ Overall T1 averages 184.98 \mus, T2 120.98 \mus and readout error 2.66\%, matchi
 \label{fig:qubits}
 \end{figure}
 
-At qubit level the median mean T1 is 135.7 \mus\ (fez), 247.4 \mus\ (kingston) and 180.9 \mus\ (marrakesh), with ranges of 14.6--266.3, 49.3--338.6 and 6.8--328.9 \mus\ respectively (Figure~\ref{fig:qubits}). Two fez qubits have a per-qubit T2/T1 ratio above 1.5 (maximum 6.8), consistent with the dashboard's warning card for implausible ratios. Per-qubit T2/T1 medians are 0.81, 0.65 and 0.57.
+At qubit level the median mean T1 is 135.7 \mus\ (fez), 247.4 \mus\ (kingston) and 180.9 \mus\ (marrakesh), with ranges of 14.6--266.3, 49.3--338.6 and 6.8--328.9 \mus\ respectively (Figure~\ref{fig:qubits}). Two fez qubits have per-qubit mean T2/T1 above 1.5 (maximum 6.8). This is a qubit-level quantity and is not comparable to the dashboard's row-level share of T2 $>$ 2T1 (0.4\%), which cannot be recomputed from the exports. Per-qubit T2/T1 medians are 0.81, 0.65 and 0.57.
 
 \subsection{Storm versus quiet days}
 \begin{figure}[htbp]
@@ -428,7 +426,7 @@ Across the 26 storm days and 84 quiet days with calibration data, pooled daily T
 \label{fig:lags}
 \end{figure}
 
-Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; lags 0, 1, 2, 3, 5 and 7 days; $n\approx187$--198 daily pairs). None is FDR-significant. The strongest pooled T1 association is at lag 7: $r=0.125$ (95\% CI $-$0.041 to 0.284; $p=0.079$; $q=0.343$; Spearman 0.147). The strongest cell anywhere is marrakesh T1 at lag 1 ($r=0.174$, CI 0.014--0.334, $p=0.016$, $q=0.181$), and marrakesh T1 at lag 0 is $r=0.168$. F10.7 at lag 7 reaches $r=0.119$ ($p=0.088$). A placebo that shifts Kp by +30 days reaches $r=0.133$ ($p=0.066$), and a +60-day shift gives $r=-0.076$: the real ``signal'' is no larger than chance alignment with a displaced series. Lag-7 estimates rise to $r\approx0.17$--0.18 under alternative estimators (excluding thin-sampling days, snapshot weighting, using maximum Kp), with nominal $p<0.05$, but none survives FDR.
+Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; lags 0, 1, 2, 3, 5 and 7 days; $n=185$--198 daily pairs). None is FDR-significant. The strongest pooled T1 association is at lag 7: $r=0.125$ (95\% CI $-$0.041 to 0.284; $p=0.079$; $q=0.343$; Spearman 0.147). The strongest cell anywhere is marrakesh T1 at lag 1 ($r=0.174$, CI 0.014--0.334, $p=0.016$, $q=0.181$), and marrakesh T1 at lag 0 is $r=0.168$. F10.7 at lag 7 reaches $r=0.119$ ($p=0.088$). A placebo that shifts Kp by +30 days reaches $r=0.133$ ($p=0.066$), and a +60-day shift gives $r=-0.076$: the real ``signal'' is no larger than chance alignment with a displaced series. Lag-7 estimates rise to $r\approx0.17$--0.18 under alternative estimators (excluding thin-sampling days, snapshot weighting, using maximum Kp), with nominal $p<0.05$, but none survives FDR.
 
 \subsection{Event study}
 \begin{figure}[htbp]
@@ -438,7 +436,7 @@ Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; 
 \label{fig:event}
 \end{figure}
 
-The 26 storm days form 17 clusters, of which 16 have a valid local baseline. Relative to that baseline, pooled T1 changes by +0.38\% on day 0 (95\% CI $-$4.61 to +5.63\%), +2.38\% on day +1 (CI $-$2.56 to +7.91\%) and +2.64\% on day +7 (CI $-$3.40 to +8.83\%); pre-window offsets stay between $-$0.83\% and +0.40\%. T2 on day +1 is +2.57\% (CI $-$2.50 to +8.32\%). Sensitivity checks confirm the null: using all 26 storm days gives day 0 $-$0.23\% and day +1 +0.92\%; the dashboard-style overall-mean normalisation gives +2.34\% and +3.53\%, showing that normalisation choice alone can manufacture a premium. An alternative storm definition (daily mean Kp $\geq$ 4 vs $<$ 2; 9 vs 100 days) gives T1 +3.16\% ($p=0.292$).
+The 26 storm days form 17 clusters, of which 16 have a valid local baseline. Relative to that baseline, pooled T1 changes by +0.38\% on day 0 (95\% CI $-$4.61 to +5.63\%), +2.38\% on day +1 (CI $-$2.56 to +7.91\%) and +2.64\% on day +7 (CI $-$3.40 to +8.83\%); Offsets in days $-7$ to $-1$ are zero-centred by construction because they define the baseline. T2 on day +1 is +2.57\% (CI $-$2.50 to +8.32\%). Sensitivity checks confirm the null: using all 26 storm days gives day 0 $-$0.23\% and day +1 +0.92\%; the dashboard-style overall-mean normalisation gives +2.34\% and +3.53\%, showing that normalisation choice alone can manufacture a premium. An alternative storm definition (daily mean Kp $\geq$ 4 vs $<$ 2; 9 vs 100 days) gives T1 +3.16\% ($p=0.292$).
 
 \Needspace{6\baselineskip}
 \subsection{Pipeline reliability}
@@ -451,7 +449,7 @@ The 26 storm days form 17 clusters, of which 16 have a valid local baseline. Rel
 \midrule
 Silver execution logs & 26 runs, 26 SUCCESS, 0 failures, 0 quarantined (Raw-to-Bronze 15; Bronze-to-Silver 8; Silver-to-Gold 3) \\
 Idempotent replay (12 Oct, 05:01) & 456,612 IBM rows in, 0 inserted; 1,822 NOAA rows in, 0 inserted \\
-Gold full rebuild (24 Oct) & 482,576 rows in, 482,527 inserted, 150 s (Silver log 149.4 s) \\
+Gold full rebuild (24 Oct) & 482,576 rows in, 482,527 inserted, 150 s (Silver log 149.4 s); 49 fewer out than in = 2,546 NOAA rows $\to$ 1,832 environment ($-$714) plus 665 backend-day rows aggregated from the same IBM input ($+$665) \\
 Gold incremental (26 Oct) & input 3; logged 1,835 ``inserted'' = 1,832 candidate environment rows + 3 logs (artifact; \code{noaa\_rows\_aggregated}=0) \\
 Latest Gold run (9 Nov) & input 7; logged 1,839; present in Silver logs only -- missing from \code{fact\_pipeline\_run} (25 vs 26) \\
 Quarantine & 0 rows in Silver and Gold; \code{rows\_quarantined}=0 and \code{rows\_updated}=0 on every log \\
@@ -522,7 +520,7 @@ BQ4 pipeline & 18 runs; 100\% success; 0 failures & 26 Silver / 25 Gold logs, 10
 20 min & 0.667 & 5,840 & \$1,752 \\
 \bottomrule
 \end{tabular}
-\caption{Illustrative annualisation for an hourly pipeline (8,760 runs per year) at 2 billable DBU per active compute hour and a reference rate of \$0.30 per DBU-hour. Assumptions from the Phase 3 report; this is a DBU-charge-only scenario, not observed student-workspace billing. Excludes Azure VM and infrastructure, storage, networking, egress, Power BI licensing, startup and idle time.}
+\caption{Illustrative annualisation for an hourly pipeline (8,760 runs per year) at 2 billable DBU per active compute hour and a reference rate of \$0.30 per DBU. Assumptions from the Phase 3 report; this is a DBU-charge-only scenario, not observed student-workspace billing. Excludes Azure VM and infrastructure, storage, networking, egress, Power BI licensing, startup and idle time.}
 \label{tab:finops}
 \end{table}
 
@@ -617,7 +615,7 @@ screenshots/ PDF and page PNGs & 12-page dashboard export and rendered pages \\
 \label{tab:evidence}
 \end{table}
 
-\textbf{Reproduction.} From the repository root run \code{python deliverables/analysis/step3\_analysis.py}. The script takes about 134 s and regenerates every figure, table, \code{step3\_summary.md} and \code{run\_log.txt} deterministically (seed 20261216; 2,000 bootstrap replicates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). It was run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1. The code snapshot is commit \code{dd51b48} on branch \code{chore/pause-ibm-schedule}; the document-only rule means no pipeline or dashboard code was modified.
+\textbf{Reproduction.} From the repository root run \code{python deliverables/analysis/step3\_analysis.py} and \code{python deliverables/analysis/step4\_analysis.py}. The scripts regenerate every figure and table deterministically (seed 20261216; 2,000 bootstrap replicates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). They were run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1 (pinned in \code{analysis/requirements.lock}; container recipe in \code{analysis/Dockerfile}); the frozen snapshot package is in \code{deliverables/zenodo/}. The code snapshot is commit \code{dd51b48} on branch \code{chore/pause-ibm-schedule}. The analysis is reproducible from the frozen exports and scripts; the live pipeline is not currently scheduled (the IBM collector was paused after 19 October and the job specification has an empty existing cluster ID).
 
 \section{Glossary}
 

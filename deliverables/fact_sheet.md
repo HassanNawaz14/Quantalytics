@@ -94,10 +94,11 @@ Per-backend summary (`q03_backend_summary.csv`, `q03_snapshot_dist.csv`):
 
 - IBM coverage grid (`q04_daily_coverage.csv`): 2026-02-24 → 2026-10-19 = **238 calendar days**; 211 days with 3 backends reporting, 18 days with 1–2 backends, 9 days with 0 backends; **665 backend-days** total.
 - Dashboard Coverage page uses **240 calendar days** (its filter runs 2/24/2026–10/21/2026, including 2 empty days after the last data), giving 665 / 720 = **92.4%** backend-day coverage and per-backend 93.8% / 90.0% / 93.3% (`93.75%`, `90.0%`, `93.33%`).
-- **Kp (Gold canonical, archive only)**: 202 days with data, 2026-03-01 → 2026-09-25, 1,613 rows (201 days × 8 observations + 1 day × 5). Missing 36 of 238 calendar days:
+- **Kp (Gold canonical, archive only)**: 202 days with data, 2026-03-01 → 2026-09-25, 1,613 rows (201 days × 8 observations + 1 day × 5). Missing 36 of 238 calibration-grid days and **38 of 240 dashboard-window days**:
   - 5 days before the archive starts: 2026-02-24 … 2026-02-28;
   - 7 missing days inside the archive: 2026-05-04, 2026-06-14, 2026-07-16, 2026-08-12, 2026-08-16, 2026-08-17, 2026-08-25;
-  - 24 days after the cutoff: 2026-09-26 → 2026-10-19.
+  - 24 days after the cutoff on the 238-day calibration grid: 2026-09-26 → 2026-10-19;
+  - **26 days after 25 September on the 240-day dashboard window: 2026-09-26 → 2026-10-21** (verified: 5 + 7 + 26 = 38 = 240 − 202; the extra 2 days are 20–21 October).
   - Dashboard Kp coverage 202 / 240 = **84.2%**.
 - **F10.7 (Gold)**: 219 days with data, 2026-03-01 → 2026-10-18 (archive 209 days 2026-03-01 → 2026-09-25 + live 10 days 2026-10-09 → 2026-10-18). Missing 19 of 238 days: 2026-02-24 → 2026-02-28 (5), 2026-09-26 → 2026-10-08 (13), 2026-10-19 (1). Dashboard F10.7 coverage 219 / 240 = **91.3%**.
 - **Live NOAA split in Silver** (`q05_env_silver_coverage.csv`): live Kp = 714 rows on 2 days (2026-10-12, 2026-10-19), minute-level feed, **not in Gold**; live F10.7 = 10 rows on 10 days, **included in Gold** `fact_environment` via the daily view's archive-first ranking.
@@ -119,7 +120,7 @@ Key runs:
 | 2026-10-12 05:01 | Silver full re-run | IBM 456,612 → inserted 0; NOAA 1,822 → inserted 0 (idempotent replay) |
 | 2026-10-12 15:00 | Silver full after new incrementals | IBM 464,100 → inserted 7,488; NOAA 2,183 → inserted 361 |
 | 2026-10-21 05:23 | Silver full after new incrementals | IBM 480,012 → inserted 15,912; NOAA 2,546 → inserted 363 |
-| 2026-10-24 11:50 | Gold **full** (150 s) | input 482,576; inserted 482,527 = 480,012 + 1,832 + 665 + 18 + 0 |
+| 2026-10-24 11:50 | Gold **full** (150 s) | input 482,576; inserted 482,527 = 480,012 + 1,832 + 665 + 18 (audit rows existing at that time) + 0. The 49-row difference is derived rows, not loss: 2,546 NOAA Silver rows project to 1,832 environment rows (−714), while 665 backend-day rows are aggregated from the same 480,012 IBM input rows (+665); net −49 |
 | 2026-10-26 15:01 | Gold incremental (window 10-22→10-26, 138 s) | input 3 (logs only); inserted 1,835 = 1,832 env + 3 logs; params say `fact_environment: 1832`, `noaa_rows_aggregated: 0`, `fact_backend_daily: 0` |
 | 2026-11-09 15:00 | Gold incremental (window 10-24→11-09, 110 s) | in Silver logs only: input 7; inserted 1,839 = 1,832 env + 7 logs; not yet in Gold `fact_pipeline_run` |
 
@@ -204,13 +205,13 @@ PDF render observations: each page carries the "Power BI Desktop" window title; 
 **7.2 RQ1 — calibration evolution (`table_descriptives.csv`, `table_monthly_means.csv`, `table_qubit_summary.csv`, `fig2`, `fig6`).**
 - Per-backend row-weighted means as in §2. Per-qubit median T1: fez 135.7 µs, kingston 247.4 µs, marrakesh 180.9 µs; per-qubit median T2/T1: 0.81 / 0.65 / 0.57.
 - T1 linear trend (µs per 30 d, 95% block-bootstrap CI): fez **−2.13** (−3.01 to −0.98), kingston **−3.01** (−5.25 to +0.23), marrakesh **−6.01** (−7.03 to −5.28). T2 trend: fez −0.99, kingston +1.28, marrakesh −4.82 µs/30 d. Readout trend: marrakesh +0.0012/30 d, kingston −0.0006/30 d. Descriptive only (no attribution).
-- Qubit spread (per-qubit mean T1, min–max): fez 14.6–266.3 µs, kingston 49.3–338.6 µs, marrakesh 6.8–328.9 µs. Two fez qubits have per-qubit T2/T1 > 1.5 (max 6.8).
+- Qubit spread (per-qubit mean T1, min–max): fez 14.6–266.3 µs, kingston 49.3–338.6 µs, marrakesh 6.8–328.9 µs. Two fez qubits have per-qubit mean T2/T1 > 1.5 (max 6.8); this is a qubit-level quantity and is not comparable to the dashboard's row-level share of T2 > 2×T1 (0.4%), which cannot be recomputed from the exports.
 
 **7.3 RQ3 — storm (daily max Kp ≥ 5) vs quiet (< 3), daily-level estimator (`table_storm_vs_quiet.csv`, `fig3`).** 26 storm vs 84 quiet days with backend data (87 quiet calendar days). Pooled daily T1 **+2.02%** (95% CI −2.19 to +6.29%, permutation p=0.336, Hedges g=0.215); T2 +0.82% (p=0.656); readout +2.41% (p=0.311); T2/T1 −0.90% (p=0.172). Per-backend T1: fez +1.26% (p=0.582), kingston +0.98% (p=0.710), marrakesh +3.82% (p=0.083). **No test survives BH-FDR (0/16)**; only nominal: kingston T2/T1 −3.44% (p=0.028, q=0.44). Dashboard backend-day definition: +2.20% (189.25 vs 185.18 µs).
 
-**7.4 RQ2 — lag associations (`table_lag_correlations.csv`, `fig4`).** 72 tests (T1/T2/readout × 3 backends + pooled × lags 0/1/2/3/5/7), complete-case daily pairs (n ≈ 187–198). **0/72 correlations are FDR-significant.** Strongest pooled T1: lag 7 **r=0.125** (95% CI −0.041 to 0.284, p=0.079, q=0.343; Spearman 0.147). Strongest cell anywhere: marrakesh T1 lag 1 r=0.174 (CI 0.014–0.334, p=0.016, q=0.181). F10.7 exposure lag 7 r=0.119 (p=0.088).
+**7.4 RQ2 — lag associations (`table_lag_correlations.csv`, `fig4`).** 72 tests (T1/T2/readout × 3 backends + pooled × lags 0/1/2/3/5/7), complete-case daily pairs (n = 185–198; min 185 at lag 0/1, max 198 at lag 0/3). **0/72 correlations are FDR-significant.** Strongest pooled T1: lag 7 **r=0.125** (95% CI −0.041 to 0.284, p=0.079, q=0.343; Spearman 0.147). Strongest cell anywhere: marrakesh T1 lag 1 r=0.174 (CI 0.014–0.334, p=0.016, q=0.181). F10.7 exposure lag 7 r=0.119 (p=0.088).
 
-**7.5 Event study (`table_event_study.csv`, `fig5`).** 26 storm days in 17 clusters; 16 clusters have a valid baseline (≥3 known non-storm days in −7…−1; the 03-03 cluster precedes the Kp archive). Pooled T1 vs local baseline: day 0 **+0.38%** (95% CI −4.61 to +5.63), day +1 **+2.38%** (CI −2.56 to +7.91), day +7 +2.64%; pre-window −7…−1 within −0.83% to +0.40%. T2 day +1 +2.57% (CI −2.50 to +8.32). All-storm-days sensitivity: T1 day 0 −0.23%, day +1 +0.92%. Dashboard-style (overall-mean) normalisation: T1 +2.34% day 0, +3.53% day +1.
+**7.5 Event study (`table_event_study.csv`, `fig5`).** 26 storm days in 17 clusters; 16 clusters have a valid baseline (≥3 known non-storm days in −7…−1; the 03-03 cluster precedes the Kp archive). Pooled T1 vs local baseline: day 0 **+0.38%** (95% CI −4.61 to +5.63), day +1 **+2.38%** (CI −2.56 to +7.91), day +7 +2.64%; offsets in days −7…−1 are zero-centred by construction because they define the baseline. T2 day +1 +2.57% (CI −2.50 to +8.32). All-storm-days sensitivity: T1 day 0 −0.23%, day +1 +0.92%. Dashboard-style (overall-mean) normalisation: T1 +2.34% day 0, +3.53% day +1.
 
 **7.6 Robustness (`table_robustness.csv`).** Alternate storm definition (daily mean Kp ≥ 4 vs < 2; 9 vs 100 days): T1 +3.16% (p=0.292). Contiguous gap-free window 03-01→05-03: lag 0 r=−0.027, lag 7 r=+0.142 (n=56). Lag-7 estimates are sensitive to estimator: excluding days with <5 snapshots r=0.168 (p=0.022); snapshot-weighted T1 r=0.181 (p=0.011); daily max Kp exposure r=0.169 (p=0.018). **Placebo (Kp shifted +30 d) reaches r=0.133 (p=0.066), comparable to the strongest real lag (0.125).** No placebo/sensitivity result survives FDR.
 
