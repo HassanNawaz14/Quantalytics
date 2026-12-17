@@ -20,7 +20,6 @@
 \author{
 \IEEEauthorblockN{Hafiz M. Hassan and Muhammad Aayan Ahmad}
 \IEEEauthorblockA{Department of Data Science, FAST NUCES Lahore, Pakistan\\
-Supervisor: Mr. Amir Iqbal\\
 Email: hafizhassan142003@gmail.com, l242612@lhr.nu.edu.pk}
 }
 
@@ -113,10 +112,10 @@ The 12-page Power BI report was exported as PDF and its text layer checked again
 For replication we use row-weighted pooled means matching the dashboard: $T_1 = 184.98\,\mu$s, $T_2 = 120.98\,\mu$s, readout error $2.66\%$, $T_1$ SD $83.03\,\mu$s, coefficient of variation $44.9\%$, and $T_2/T_1 = 0.65$. For inference we use day-level estimators---the unweighted mean of daily backend means, pooled across backends for a given day---because backend-day rows share weather and are not independent. Trends are ordinary least-squares slopes of daily backend means, reported per 30 days with 95\% block-bootstrap CIs. Effect sizes use Hedges' $g$.
 
 \subsection{Storm Contrast}
-Storm days are defined by daily maximum Kp $\geq 5$ (26 days) and quiet days by daily maximum Kp $< 3$ (87 calendar days, 84 with backend data); the remaining 89 Kp days are unsettled. We report the storm-minus-quiet difference as a percentage of the quiet mean for $T_1$, $T_2$, readout error and $T_2/T_1$, pooled and per backend. $p$-values come from 10,000 whole-day permutations (preserving shared weather); 95\% CIs come from 2,000 circular 7-day block-bootstrap replicates \cite{kunsch1989,politis1992}, with sensitivity to block lengths 3, 7 and 14 days and to stationary resampling (Sec.~V); BH-FDR is applied within the 16-test family (4 metrics $\times$ 4 series).
+Storm days are defined by daily maximum Kp $\geq 5$ (26 days) and quiet days by daily maximum Kp $< 3$ (87 calendar days, 84 with backend data); the remaining 89 Kp days are unsettled. We report the storm-minus-quiet difference as a percentage of the quiet mean for $T_1$, $T_2$, readout error and $T_2/T_1$, pooled and per backend. $p$-values come from 10,000 whole-day permutations (preserving shared weather); 95\% CIs come from 2,000 circular 7-day block-bootstrap replicates \cite{kunsch1989,politis1992}, with sensitivity to block lengths 3, 7 and 14 days. The circular-shift $p$-value ($p_{\text{circ}}$) evaluates the null by shifting the storm/quiet label vector along the calendar over all circular shifts while preserving temporal clustering. BH-FDR is applied within the 16-test family (4 metrics $\times$ 4 series).
 
 \subsection{Lag Associations}
-Daily Kp is paired with daily metrics at lags 0, 1, 2, 3, 5 and 7 days using complete cases ($n = 185$--198). We report Pearson $r$ with block-bootstrap CIs and Spearman $\rho$ as a rank sensitivity check. The family spans 3 metrics $\times$ 4 series $\times$ 6 lags $=$ 72 tests, controlled by BH-FDR; F10.7 is tested at lag 7 as an alternate exposure.
+Daily Kp is paired with daily metrics at lags 0, 1, 2, 3, 5 and 7 days using complete cases ($n = 185$--198). We report Pearson $r$ with block-bootstrap CIs and Spearman $\rho$ as a rank sensitivity check. For each of the 72 cells, a circular-shift null distribution of $r$ (shifting Kp along the calendar grid, preserving NaNs, recomputing complete-case $r$) yields $p_{\text{circ}}$. The family spans 3 metrics $\times$ 4 series $\times$ 6 lags $=$ 72 tests, controlled by BH-FDR; F10.7 is tested at lag 7 as an alternate exposure.
 
 \subsection{Event Windows}
 The 26 storm days form 17 clusters of consecutive storm days; 16 clusters have a valid local baseline (at least three known non-storm days in days $-7$ to $-1$; the 3 March cluster precedes the Kp archive). For offsets $-7$ to $+7$ we compute each event day's relative change versus its cluster's local baseline, averaged across events with bootstrap CIs. Sensitivity analyses use all storm days individually and the dashboard-style overall-mean normalisation.
@@ -128,7 +127,7 @@ We test an alternate storm definition (daily mean Kp $\geq 4$ vs.\ $< 2$; 9 vs.\
 Run counts, durations, input/inserted/updated/quarantined rows are recomputed from the Silver log (26 rows) and the Gold pipeline-run fact (25 rows). Idempotency is assessed from full re-run and incremental insertion counts; audit fidelity is assessed by reconciling logged inserts against actual dimension and fact changes.
 
 \subsection{Reproducibility}
-All recomputations are produced by one deterministic script (\code{step3\_analysis.py}, seed 20261216, 2,000 bootstrap replicates, 10,000 permutations) with Python 3.11.9, pandas 3.0.6, NumPy 2.4.6, SciPy 1.17.1 and Matplotlib 3.11.1; result tables and vector figures are written to \code{evidence/figures/}.
+All recomputations are produced by two deterministic scripts (\code{step3\_analysis.py} and \code{step4\_analysis.py}, seed 20261216, 2,000 bootstrap replicates, 10,000 permutations) together with \code{analysis/requirements.lock} and \code{analysis/Dockerfile} under Python 3.11.9, pandas 3.0.6, NumPy 2.4.6, SciPy 1.17.1 and Matplotlib 3.11.1; result tables and vector figures are written to \code{evidence/figures/}.
 
 \section{Results}
 
@@ -272,7 +271,7 @@ The analysis is reproducible from the code snapshot (\texttt{dd51b48}), the froz
 
 \section{Conclusion and Future Work}
 
-We presented Quantalytics, a reproducible medallion warehouse and independent reanalysis of 480,012 superconducting-qubit calibration records paired with Kp and F10.7 series. The warehouse and dashboard replicate 33 of 36 dashboard measures, and the pipeline exhibits 26 successful runs with demonstrated idempotent replays. After accounting for serial dependence, shared weather, multiple testing and placebo pairing, the sample shows no credible daily-scale space-weather association: 0 of 16 storm contrasts and 0 of 72 lag correlations survive FDR control, and the strongest real lag is matched by a 30-day placebo shift. Forecasts of calibration quality from geomagnetic indices are therefore not supported by this sample. Future work should extend the window and backend count, add local magnetometers and radiation monitors, use hierarchical models and sub-daily lag structures, collect gate-error and initialisation-error metrics, and pre-register hypotheses before testing them.
+We presented Quantalytics, an auditable medallion warehouse and a reproducible independent reanalysis of 480,012 superconducting-qubit calibration records paired with Kp and F10.7 series. The warehouse and dashboard replicate 33 of 36 dashboard measures, and the pipeline exhibits 26 successful runs with demonstrated idempotent replays. After accounting for serial dependence, shared weather, multiple testing and placebo pairing, the sample shows no credible daily-scale space-weather association: 0 of 16 storm contrasts and 0 of 72 lag correlations survive FDR control, and the strongest real lag is matched by a 30-day placebo shift. Forecasts of calibration quality from geomagnetic indices are therefore not supported by this sample. Future work should extend the window and backend count, add local magnetometers and radiation monitors, use hierarchical models and sub-daily lag structures, collect gate-error and initialisation-error metrics, and pre-register hypotheses before testing them.
 
 \appendix
 
