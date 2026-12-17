@@ -39,13 +39,12 @@ Superconducting quantum processors based on the transmon \cite{koch2007} are a l
 
 Answering this question requires more than a correlation coefficient. Calibration data arrive as repeated snapshots, environmental series have gaps, backends on a given day share the same weather, and many metric--lag combinations are examined. Na\"ive pooled correlations suffer from pseudo-replication, serial correlation inflates significance, and selection among dozens of tests invites false positives. A credible analysis therefore needs a traceable pipeline, explicit estimators, uncertainty intervals, multiple-testing control and transparency about what the data cannot support.
 
-This paper reports Quantalytics, a document-only study of a frozen snapshot of an end-to-end medallion warehouse built on Databricks Delta Lake \cite{armbrust2020} with a dimensional Gold model \cite{kimball2013} and a 12-page Power BI dashboard. Our contributions are:
+This paper reports Quantalytics, an independent analysis of a frozen snapshot of an end-to-end medallion warehouse built on Databricks Delta Lake \cite{armbrust2020} with a dimensional Gold model \cite{kimball2013} and a 12-page Power BI dashboard. Our contributions are:
 \begin{enumerate}
-\item A reproducible medallion architecture ingesting 480,012 IBM Quantum calibration records \cite{ibmquantum} for 468 qubits on three backends and NOAA space-weather series \cite{noaaswpc,kpdata}, with validation, quarantine paths, star-schema Gold tables and a 12-page dashboard.
-\item A replication audit: 33 of 36 dashboard measures reproduce exactly or within displayed rounding; two are not recomputable from aggregate exports and one is structurally empty.
-\item An independent statistical reanalysis using day-level estimators, 7-day circular block-bootstrap CIs \cite{kunsch1989,politis1992} with block-length sensitivity \cite{politis2004,patton2009} and a stationary-bootstrap check \cite{politis1994}, whole-day permutation tests, Benjamini--Hochberg FDR control \cite{benjamini1995}, Hedges' $g$ \cite{hedges1981}, local-baseline event windows \cite{mackinlay1997} and placebo shifts.
-\item A pipeline reliability audit documenting 26 successful Silver runs, zero retained quarantine rows, demonstrated idempotent replays and audit-count artifacts that limit naive reliability claims.
-\item An explicit negative finding: no credible evidence of a daily-scale space-weather association in this sample.
+\item An independent statistical reanalysis establishing an explicit negative finding: no credible evidence of a daily-scale space-weather association, using day-level estimators, circular block-bootstrap CIs \cite{kunsch1989,politis1992}, permutation tests, BH-FDR control \cite{benjamini1995}, event windows and placebo shifts.
+\item A replication audit: 33 of 36 dashboard measures reproduce exactly or within displayed rounding; two are not recomputable and one is structurally empty.
+\item An auditable medallion architecture ingesting 480,012 IBM Quantum calibration records \cite{ibmquantum} for 468 qubits and NOAA space-weather series \cite{noaaswpc,kpdata}, with star-schema Gold tables and a 12-page dashboard.
+\item A pipeline reliability audit documenting 26 successful Silver runs, zero retained quarantine rows, idempotent replays and audit-count artifacts that limit naive reliability claims.
 \end{enumerate}
 
 \section{Background and Related Work}
@@ -169,22 +168,22 @@ Table~\ref{tab:storm} and Fig.~\ref{fig:forest} present the daily-level storm co
 
 \begin{table}[!t]
 \centering
-\caption{Storm (daily max Kp $\geq 5$) versus quiet (daily max Kp $< 3$) contrasts at the daily level. $\Delta$ is the storm--quiet difference as a percentage of the quiet mean; CI: 95\% circular 7-day moving-block bootstrap; $p$: 10,000 whole-day permutations; $q$: Benjamini--Hochberg adjusted $p$ (16-test family).}
+\caption{Storm (daily max Kp $\geq 5$) versus quiet (daily max Kp $< 3$) contrasts at the daily level. $\Delta$ is the storm--quiet difference as a percentage of the quiet mean; CI: 95\% circular 7-day moving-block bootstrap; $p$: 10,000 whole-day permutations; $p_{\text{circ}}$: circular-shift null $p$; $q$: Benjamini--Hochberg adjusted $p$ (16-test family).}
 \label{tab:storm}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
 \toprule
-Metric & Series & $\Delta$ (\%) & 95\% CI (\%) & $p$ & $g$ & $q$ \\
+Metric & Series & $\Delta$ (\%) & 95\% CI (\%) & $p$ & $p_{\text{circ}}$ & $g$ & $q$ \\
 \midrule
-$T_1$ & pooled & $+2.02$ & [$-2.19$, $+6.29$] & 0.336 & 0.215 & 0.569 \\
-$T_1$ & fez & $+1.26$ & [$-2.89$, $+5.35$] & 0.582 & 0.122 & 0.716 \\
-$T_1$ & kingston & $+0.98$ & [$-3.69$, $+5.36$] & 0.710 & 0.088 & 0.757 \\
-$T_1$ & marrakesh & $+3.82$ & [$-0.03$, $+7.44$] & 0.083 & 0.404 & 0.442 \\
-$T_2$ & pooled & $+0.82$ & [$-2.65$, $+4.37$] & 0.656 & 0.100 & 0.750 \\
-Readout & pooled & $+2.41$ & [$-1.83$, $+6.73$] & 0.311 & 0.222 & 0.569 \\
-$T_2/T_1$ & pooled & $-0.90$ & [$-2.10$, $+0.36$] & 0.172 & $-0.310$ & 0.552 \\
-$T_2/T_1$ & kingston & $-3.44$ & [$-6.08$, $-0.58$] & 0.028 & $-0.515$ & 0.442 \\
+$T_1$ & pooled & $+2.02$ & [$-2.19$, $+6.29$] & 0.336 & 0.374 & 0.215 & 0.569 \\
+$T_1$ & fez & $+1.26$ & [$-2.89$, $+5.35$] & 0.582 & 0.609 & 0.122 & 0.716 \\
+$T_1$ & kingston & $+0.98$ & [$-3.69$, $+5.36$] & 0.710 & 0.609 & 0.088 & 0.757 \\
+$T_1$ & marrakesh & $+3.82$ & [$-0.03$, $+7.44$] & 0.083 & 0.286 & 0.404 & 0.442 \\
+$T_2$ & pooled & $+0.82$ & [$-2.65$, $+4.37$] & 0.656 & 0.714 & 0.100 & 0.750 \\
+Readout & pooled & $+2.41$ & [$-1.83$, $+6.73$] & 0.311 & 0.534 & 0.222 & 0.569 \\
+$T_2/T_1$ & pooled & $-0.90$ & [$-2.10$, $+0.36$] & 0.172 & 0.193 & $-0.310$ & 0.552 \\
+$T_2/T_1$ & kingston & $-3.44$ & [$-6.08$, $-0.58$] & 0.028 & 0.063 & $-0.515$ & 0.442 \\
 \bottomrule
 \end{tabular}
 \end{table}
