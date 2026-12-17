@@ -189,6 +189,8 @@ PDF render observations: each page carries the "Power BI Desktop" window title; 
 | `screenshots/notes.md` | ⚠ partially pre-filled | capture details and defects noted; Power BI capture time/last refresh still "to confirm" (non-blocking) |
 | `inbox/author_info.md` | ✓ filled 2026-12-16 | authors, affiliation, emails, course/instructor; page targets confirmed; Phase 3 FinOps scenario reuse approved |
 | `analysis/step3_analysis.py` | ✓ | Step 3 script (deterministic, seed 20261216); rerun produces all figures/tables in ~2 min |
+| `analysis/make_crops.py` | ✓ | deterministic crop boxes for six dashboard defect close-ups (report Appendix C) |
+| `figures/crop_*.png` | ✓ | six defect crops: nav truncation, blank KPI, lag chart, empty scatter, pipeline cards, pipeline visuals |
 | `figures/fig1_coverage_timeline.{pdf,png}` … `fig6_qubit_distributions.{pdf,png}` | ✓ | 6 figures, vector PDF + 300 dpi PNG |
 | `figures/table_*.csv` | ✓ | 10 result tables (descriptives, monthly, qubits, storm-vs-quiet, lags, event study, robustness, pipeline audit, pipeline evidence, dashboard replication) |
 | `figures/step3_summary.md`, `figures/run_log.txt` | ✓ | auto-generated headline summary, seed/reps/runtime log |
