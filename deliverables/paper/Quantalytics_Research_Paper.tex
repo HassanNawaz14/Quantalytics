@@ -15,18 +15,19 @@
 
 \begin{document}
 
-\title{Quantalytics: A Reproducible Medallion Warehouse and Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration}
+\title{Quantalytics: An Auditable Medallion Warehouse and Reproducible Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration}
 
 \author{
 \IEEEauthorblockN{Hafiz M. Hassan and Muhammad Aayan Ahmad}
 \IEEEauthorblockA{Department of Data Science, FAST NUCES Lahore, Pakistan\\
+Supervisor: Mr. Amir Iqbal\\
 Email: hafizhassan142003@gmail.com, l242612@lhr.nu.edu.pk}
 }
 
 \maketitle
 
 \begin{abstract}
-Superconducting-quantum-processor calibration metrics drift over hours to months, and recent experiments link coherence fluctuations to microscopic noise and ionizing radiation. Whether coarse environmental indices such as geomagnetic activity carry detectable signal in daily calibration quality is an open, practically relevant question for quantum-computing operations. This paper reports Quantalytics, a reproducible Bronze--Silver--Gold medallion warehouse on Databricks Delta Lake that ingests IBM Quantum calibration snapshots and NOAA space-weather data. The frozen snapshot contains 480,012 qubit-calibration records for 468 qubits on three 156-qubit backends (24 February--19 October 2026), together with Kp and F10.7 series. We replicate 33 of 36 dashboard measures, audit the pipeline (26 runs, 100\% success, zero retained quarantine rows, idempotent replays), and independently reanalyse the space-weather hypotheses using day-level estimators, moving-block bootstrap confidence intervals, whole-day permutation tests, Benjamini--Hochberg FDR control, local-baseline event windows and placebo shifts. T1 trends are negative for all three backends ($-2.1$ to $-6.0\,\mu$s per 30 days; 95\% CIs exclude zero for two of three). Storm days (daily maximum Kp $\geq 5$) show a pooled T1 increase of $+2.0\%$ (95\% CI $-2.2$ to $+6.3\%$, $p=0.34$) and 0 of 16 tests survive FDR control; 0 of 72 lag correlations are FDR-significant, and shifting Kp by a placebo of $+30$ days yields a correlation ($r=0.13$) comparable to the strongest real lag ($r=0.13$). We conclude that the sample provides no credible evidence of a daily-scale space-weather association and that exploratory dashboard statistics should not be presented as validated findings.
+Superconducting-quantum-processor calibration metrics drift over hours to months, and recent experiments link coherence fluctuations to microscopic noise and ionizing radiation. Whether coarse environmental indices such as geomagnetic activity carry detectable signal in daily calibration quality is an open, practically relevant question for quantum-computing operations. This paper reports Quantalytics, an auditable Bronze--Silver--Gold medallion warehouse on Databricks Delta Lake that ingests IBM Quantum calibration snapshots and NOAA space-weather data, and provides a reproducible reanalysis from a frozen snapshot. The frozen snapshot contains 480,012 qubit-calibration records for 468 qubits on three 156-qubit backends (24 February--19 October 2026), together with Kp and F10.7 series. We replicate 33 of 36 dashboard measures, audit the pipeline (26 runs, 100\% success, zero retained quarantine rows, idempotent replays), and independently reanalyse the space-weather hypotheses using day-level estimators, moving-block bootstrap confidence intervals, whole-day permutation tests, Benjamini--Hochberg FDR control, local-baseline event windows and placebo shifts. T1 trends are negative for all three backends ($-2.1$ to $-6.0\,\mu$s per 30 days; 95\% CIs exclude zero for two of three). Storm days (daily maximum Kp $\geq 5$) show a pooled T1 increase of $+2.0\%$ (95\% CI $-2.2$ to $+6.3\%$, $p=0.34$) and 0 of 16 tests survive FDR control; 0 of 72 lag correlations are FDR-significant, and shifting Kp by a placebo of $+30$ days yields a correlation ($r=0.13$) comparable to the strongest real lag ($r=0.13$). We conclude that the sample provides no credible evidence of a daily-scale space-weather association and that exploratory dashboard statistics should not be presented as validated findings.
 \end{abstract}
 
 \begin{IEEEkeywords}
