@@ -23,11 +23,12 @@ deliverables/
   known_limitations.md          # defect & data-quality register (Step 2)
   analysis/
     step3_analysis.py           # deterministic Step 3 script (seed 20261216; ~2 min run)
+    make_crops.py               # deterministic dashboard defect crops for report Appendix C
   evidence/
     data_requests.md            # SQL pack + screenshot checklist (Step 1 — ready)
     inbox/                      # your CSV exports + errors.md + author_info.md
     screenshots/                # your PNGs + notes.md
-    figures/                    # Step 3 figures (fig1–fig6, PDF+PNG), tables, step3_summary.md, run_log.txt
+    figures/                    # Step 3 figures (fig1–fig6, PDF+PNG), tables, summary, run log, Step 4 crops
   business_report/              # LaTeX source + Quantalytics_Business_Report.pdf
   paper/                        # IEEEtran source + refs.bib + Quantalytics_Research_Paper.pdf
 ```
@@ -38,8 +39,8 @@ deliverables/
 - [x] **Step 1 complete:** request pack + user exports (Q00–Q10 CSVs; 12-page Power BI PDF export; page PNGs rendered from the PDF in `evidence/screenshots/`).
 - [x] **Step 2 complete:** `fact_sheet.md` (verified counts, coverage, pipeline audit, dashboard cross-check, evidence index) and `known_limitations.md` (H/M/L defect & limitation register).
 - [x] **Step 3 complete (2026-12-17):** `analysis/step3_analysis.py` regenerates 6 figures, 10 result tables, `step3_summary.md` and `run_log.txt` in `evidence/figures/`; dashboard replication 33/36 match, 2 not recomputable; `fact_sheet.md` §7 records all recomputed results.
-- [ ] Step 4 — Business report — **next session**
-- [ ] Step 5 — IEEE paper
+- [x] **Step 4 complete (2026-12-17):** `business_report/Quantalytics_Business_Report.tex` + 15-page PDF (cover, document control, executive summary, solution overview, data foundation, dashboard walkthrough, evidence-based findings, FinOps, recommendations, limitations, evidence index, glossary, defect-crop appendix); six defect crops in `evidence/figures/crop_*.png` via `analysis/make_crops.py`.
+- [ ] Step 5 — IEEE paper — **next session**
 - [ ] Step 6 — Review & package
 
 ## Headline findings from the snapshot
@@ -55,4 +56,4 @@ deliverables/
 
 1. Confirm Power BI capture time / last refresh in `evidence/screenshots/notes.md` (partially pre-filled; non-blocking).
 2. Optional: re-export `q09_daily_qubit_means.csv` using **Download full results** and add the missing `unit` column in the Q10 usage query.
-3. Next session: draft the business report (Step 4) and IEEE paper (Step 5) from `fact_sheet.md` + `known_limitations.md`, using `evidence/figures/` and `evidence/screenshots/`.
+3. Next session: draft the IEEE paper (Step 5) from `fact_sheet.md` + `known_limitations.md`, using `evidence/figures/` and `evidence/screenshots/`.
