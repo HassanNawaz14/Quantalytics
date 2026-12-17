@@ -1,0 +1,63 @@
+variant,analysis,metric,series,estimate,ci_low,ci_high,p,n,unit,native_estimate,native_ci_low,native_ci_high,note
+original,trend_per_30d,T1,ibm_fez,-2.1346,-3.0117,-0.9817,,225,native units per 30 days,-2.1346,-3.0117,-0.9817,step3 primary
+original,trend_per_30d,T2,ibm_fez,-0.989,-1.4947,-0.2441,,225,native units per 30 days,-0.989,-1.4947,-0.2441,step3 primary
+original,trend_per_30d,Readout,ibm_fez,-0.0011,-0.002,0.0001,,225,native units per 30 days,-0.0011,-0.002,0.0001,step3 primary
+original,trend_per_30d,T1,ibm_kingston,-3.012,-5.2533,0.2291,,216,native units per 30 days,-3.012,-5.2533,0.2291,step3 primary
+original,trend_per_30d,T2,ibm_kingston,1.2755,0.0041,3.1281,,216,native units per 30 days,1.2755,0.0041,3.1281,step3 primary
+original,trend_per_30d,Readout,ibm_kingston,-0.0006,-0.0011,-0.0002,,216,native units per 30 days,-0.0006,-0.0011,-0.0002,step3 primary
+original,trend_per_30d,T1,ibm_marrakesh,-6.0119,-7.0251,-5.2755,,224,native units per 30 days,-6.0119,-7.0251,-5.2755,step3 primary
+original,trend_per_30d,T2,ibm_marrakesh,-4.818,-5.7539,-4.1846,,224,native units per 30 days,-4.818,-5.7539,-4.1846,step3 primary
+original,trend_per_30d,Readout,ibm_marrakesh,0.0012,0.0007,0.0017,,224,native units per 30 days,0.0012,0.0007,0.0017,step3 primary
+level_shift_dummy,trend_per_30d,T1,ibm_fez,-2.53401,-3.23641,-2.0142,,225,native units per 30 days,-2.53401,-3.23641,-2.0142,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,T2,ibm_fez,-1.27406,-1.64131,-1.00232,,225,native units per 30 days,-1.27406,-1.64131,-1.00232,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,Readout,ibm_fez,-0.00100689,-0.00190606,0.000184075,,225,native units per 30 days,-0.00100689,-0.00190606,0.000184075,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,T1,ibm_kingston,-4.88242,-6.51206,-3.40151,,216,native units per 30 days,-4.88242,-6.51206,-3.40151,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,T2,ibm_kingston,0.278217,-0.536067,1.20436,,216,native units per 30 days,0.278217,-0.536067,1.20436,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,Readout,ibm_kingston,-0.000639189,-0.00113095,-0.000132941,,216,native units per 30 days,-0.000639189,-0.00113095,-0.000132941,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,T1,ibm_marrakesh,-5.85321,-6.85272,-5.12915,,224,native units per 30 days,-5.85321,-6.85272,-5.12915,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,T2,ibm_marrakesh,-4.71667,-5.64077,-4.12124,,224,native units per 30 days,-4.71667,-5.64077,-4.12124,level-shift dummy 2026-05-15..2026-06-03
+level_shift_dummy,trend_per_30d,Readout,ibm_marrakesh,0.0012444,0.000833408,0.0017138,,224,native units per 30 days,0.0012444,0.000833408,0.0017138,level-shift dummy 2026-05-15..2026-06-03
+exclude_window,trend_per_30d,T1,ibm_fez,-2.59774,-3.28234,-2.06969,,205,native units per 30 days,-2.59774,-3.28234,-2.06969,variant=exclude_window
+exclude_window,trend_per_30d,T2,ibm_fez,-1.31184,-1.68168,-1.03719,,205,native units per 30 days,-1.31184,-1.68168,-1.03719,variant=exclude_window
+exclude_window,trend_per_30d,Readout,ibm_fez,-0.00100195,-0.00190097,0.000190324,,205,native units per 30 days,-0.00100195,-0.00190097,0.000190324,variant=exclude_window
+exclude_window,trend_per_30d,T1,ibm_kingston,-4.88665,-6.52253,-3.40816,,196,native units per 30 days,-4.88665,-6.52253,-3.40816,variant=exclude_window
+exclude_window,trend_per_30d,T2,ibm_kingston,0.279303,-0.53416,1.20774,,196,native units per 30 days,0.279303,-0.53416,1.20774,variant=exclude_window
+exclude_window,trend_per_30d,Readout,ibm_kingston,-0.00063184,-0.00112051,-0.000126027,,196,native units per 30 days,-0.00063184,-0.00112051,-0.000126027,variant=exclude_window
+exclude_window,trend_per_30d,T1,ibm_marrakesh,-5.8524,-6.85532,-5.12608,,204,native units per 30 days,-5.8524,-6.85532,-5.12608,variant=exclude_window
+exclude_window,trend_per_30d,T2,ibm_marrakesh,-4.71706,-5.64211,-4.1222,,204,native units per 30 days,-4.71706,-5.64211,-4.1222,variant=exclude_window
+exclude_window,trend_per_30d,Readout,ibm_marrakesh,0.00124729,0.000837478,0.0017149,,204,native units per 30 days,0.00124729,0.000837478,0.0017149,variant=exclude_window
+detrended,trend_per_30d,T1,ibm_fez,0.368735,-0.322098,1.40092,,225,native units per 30 days,0.368735,-0.322098,1.40092,variant=detrended
+detrended,trend_per_30d,T2,ibm_fez,0.253897,-0.162915,0.949411,,225,native units per 30 days,0.253897,-0.162915,0.949411,variant=detrended
+detrended,trend_per_30d,Readout,ibm_fez,0.000526832,-6.41116e-05,0.00159825,,225,native units per 30 days,0.000526832,-6.41116e-05,0.00159825,variant=detrended
+detrended,trend_per_30d,T1,ibm_kingston,0.262961,-0.478417,0.992843,,214,native units per 30 days,0.262961,-0.478417,0.992843,variant=detrended
+detrended,trend_per_30d,T2,ibm_kingston,0.211342,-0.420186,0.774115,,214,native units per 30 days,0.211342,-0.420186,0.774115,variant=detrended
+detrended,trend_per_30d,Readout,ibm_kingston,6.5656e-05,-7.19469e-05,0.000202337,,214,native units per 30 days,6.5656e-05,-7.19469e-05,0.000202337,variant=detrended
+detrended,trend_per_30d,T1,ibm_marrakesh,-0.0184609,-0.455428,0.375018,,223,native units per 30 days,-0.0184609,-0.455428,0.375018,variant=detrended
+detrended,trend_per_30d,T2,ibm_marrakesh,-0.144827,-0.451638,0.156358,,223,native units per 30 days,-0.144827,-0.451638,0.156358,variant=detrended
+detrended,trend_per_30d,Readout,ibm_marrakesh,0.000261713,1.13059e-05,0.000504959,,223,native units per 30 days,0.000261713,1.13059e-05,0.000504959,variant=detrended
+demeaned,trend_per_30d,T1,ibm_fez,-2.13458,-2.98737,-0.986909,,225,native units per 30 days,-2.13458,-2.98737,-0.986909,variant=demeaned
+demeaned,trend_per_30d,T2,ibm_fez,-0.989018,-1.48673,-0.213923,,225,native units per 30 days,-0.989018,-1.48673,-0.213923,variant=demeaned
+demeaned,trend_per_30d,Readout,ibm_fez,-0.00109963,-0.0020218,6.20927e-05,,225,native units per 30 days,-0.00109963,-0.0020218,6.20927e-05,variant=demeaned
+demeaned,trend_per_30d,T1,ibm_kingston,-3.01203,-5.19363,0.265499,,216,native units per 30 days,-3.01203,-5.19363,0.265499,variant=demeaned
+demeaned,trend_per_30d,T2,ibm_kingston,1.27548,0.0211535,3.24928,,216,native units per 30 days,1.27548,0.0211535,3.24928,variant=demeaned
+demeaned,trend_per_30d,Readout,ibm_kingston,-0.000640584,-0.00110269,-0.000156051,,216,native units per 30 days,-0.000640584,-0.00110269,-0.000156051,variant=demeaned
+demeaned,trend_per_30d,T1,ibm_marrakesh,-6.01191,-7.02261,-5.33277,,224,native units per 30 days,-6.01191,-7.02261,-5.33277,variant=demeaned
+demeaned,trend_per_30d,T2,ibm_marrakesh,-4.81796,-5.78394,-4.19504,,224,native units per 30 days,-4.81796,-5.78394,-4.19504,variant=demeaned
+demeaned,trend_per_30d,Readout,ibm_marrakesh,0.00120151,0.000784917,0.00164772,,224,native units per 30 days,0.00120151,0.000784917,0.00164772,variant=demeaned
+original,storm_contrast_pooled_T1,T1,pooled,2.01956,-2.23563,6.36031,0.335366,110,% of raw pooled quiet mean,3.73919,-4.13925,11.776,26 storm / 84 quiet days
+exclude_window,storm_contrast_pooled_T1,T1,pooled,1.86291,-2.2909,5.89395,0.354365,101,% of raw pooled quiet mean,3.44915,-4.24158,10.9126,24 storm / 77 quiet days
+detrended,storm_contrast_pooled_T1,T1,pooled,-1.0466,-2.81634,0.546543,0.224878,110,% of raw pooled quiet mean,-1.93776,-5.21441,1.01192,26 storm / 84 quiet days
+first_diff,storm_contrast_pooled_T1,T1,pooled,-1.78573,-3.80391,-0.197419,0.0347965,107,% of raw pooled quiet mean per day,-3.30626,-7.04289,-0.365519,26 storm / 81 quiet days
+demeaned,storm_contrast_pooled_T1,T1,pooled,1.81543,-1.47033,4.93911,0.323468,110,% of raw pooled quiet mean,3.36125,-2.7223,9.14469,26 storm / 84 quiet days
+original,lag7_pooled_T1,T1,pooled,0.125416,,,0.0790813,197,Pearson r,0.125416,,,variant=original
+original,max_abs_r_72,T1,ibm_marrakesh,0.173833,,,,72,|Pearson r|,0.173833,,,strongest cell: T1 ibm_marrakesh lag 1 (r=0.1738)
+exclude_window,lag7_pooled_T1,T1,pooled,0.147233,,,0.0505128,177,Pearson r,0.147233,,,variant=exclude_window
+exclude_window,max_abs_r_72,T1,ibm_fez,0.179384,,,,72,|Pearson r|,0.179384,,,strongest cell: T1 ibm_fez lag 5 (r=0.1794)
+detrended,lag7_pooled_T1,T1,pooled,-0.0668772,,,0.350439,197,Pearson r,-0.0668772,,,variant=detrended
+detrended,max_abs_r_72,Readout,ibm_fez,0.161169,,,,72,|Pearson r|,0.161169,,,strongest cell: Readout ibm_fez lag 7 (r=-0.1612)
+first_diff,lag7_pooled_T1,T1,pooled,-0.0599208,,,0.407793,193,Pearson r,-0.0599208,,,variant=first_diff
+first_diff,max_abs_r_72,T1,ibm_kingston,0.180371,,,,72,|Pearson r|,0.180371,,,strongest cell: T1 ibm_kingston lag 0 (r=-0.1804)
+demeaned,lag7_pooled_T1,T1,pooled,0.114837,,,0.10808,197,Pearson r,0.114837,,,variant=demeaned
+demeaned,max_abs_r_72,T1,ibm_marrakesh,0.173833,,,,72,|Pearson r|,0.173833,,,strongest cell: T1 ibm_marrakesh lag 1 (r=0.1738)
+zscore,lag7_pooled_T1,T1,pooled,0.0985761,,,0.168161,197,Pearson r,0.0985761,,,variant=zscore
+zscore,max_abs_r_72,T1,ibm_marrakesh,0.173833,,,,72,|Pearson r|,0.173833,,,strongest cell: T1 ibm_marrakesh lag 1 (r=0.1738)
