@@ -375,7 +375,7 @@ The Pipeline page reflects its 21 October filter end: it counts 18 runs, all suc
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.84\textwidth]{fig2_calibration_series.pdf}
-\caption{Daily average T1 (top) and T2 (bottom) by backend, February--October 2026. Thin lines are daily values; bold lines are 7-day means; shaded bands mark storm days (daily maximum Kp $\geq$ 5). The sharp May dip is shared by all three backends; the storm bands do not line up systematically with it.}
+\caption{Daily average T1 (top) and T2 (bottom) by backend, February--October 2026. Thin lines are daily values; bold lines are 7-day means; shaded bands mark storm days (daily maximum Kp $\geq$ 5). The sharp May dip is shared by fez and kingston (marrakesh remains nearly flat); the storm bands do not line up systematically with it.}
 \label{fig:series}
 \end{figure}
 
@@ -397,7 +397,7 @@ ibm\_marrakesh & 182.18 & 107.03 & 3.19\% & 0.59 & 72.0 & $-$6.01 [$-7.03$, $-5.
 \label{tab:descriptives}
 \end{table}
 
-Overall T1 averages 184.98 \mus, T2 120.98 \mus and readout error 2.66\%, matching the dashboard cards to rounding. Kingston has the highest average T1 and T2 and the lowest readout error; marrakesh has the highest readout error and the steepest T1 decline. T1 trends are negative in all three backends, with fez and marrakesh CIs excluding zero; T2 trends are mixed (fez $-$0.99, kingston $+1.28$, marrakesh $-$4.82 \mus\ per 30 days), and marrakesh readout error rises by 0.12 percentage points per 30 days. These are descriptive slopes over eight months and cannot be attributed to any single cause. Figure~\ref{fig:series} shows that the largest feature is a sharp, synchronised common-mode dip across all three backends (fez, kingston, marrakesh) from 15 May to 3 June 2026 (fez T1 dropping by $-18.8\%$, kingston by $-34.1\%$, marrakesh by $-2.5\%$), rather than the shaded storm days.
+Overall T1 averages 184.98 \mus, T2 120.98 \mus and readout error 2.66\%, matching the dashboard cards to rounding. Kingston has the highest average T1 and T2 and the lowest readout error; marrakesh has the highest readout error and the steepest T1 decline. T1 trends are negative in all three backends, with fez and marrakesh CIs excluding zero; T2 trends are mixed (fez $-$0.99, kingston $+1.28$, marrakesh $-$4.82 \mus\ per 30 days), and marrakesh readout error rises by 0.12 percentage points per 30 days. These are descriptive slopes over eight months and cannot be attributed to any single cause. Figure~\ref{fig:series} shows that the largest feature is a sharp, synchronised common-mode dip in May (15 May--3 June 2026) across fez and kingston (fez window mean dropping by $-18.8\%$, kingston by $-34.1\%$), whereas marrakesh barely moved ($-2.5\%$), rather than the shaded storm days.
 
 \begin{figure}[htbp]
 \centering
@@ -575,7 +575,7 @@ P3 & Add live monitoring and alerts for coverage, freshness, null rates and cali
 H & Shared-weather pseudo-replication: backends share daily Kp; backend-days are not independent. & Inference uses day-level resampling; pooled dashboard correlations are descriptive only. \\
 H & Dashboard statistics are exploratory: no CIs, FDR or autocorrelation handling; the recomputation adds them. & 0/72 lag tests and 0/16 storm tests are FDR-significant; present analytical pages as exploratory. \\
 H & Observational design; small storm sample: 26 storm days in 17 clusters (16 with baseline). & No causal claims; seasonal, calibration and maintenance confounds are uncontrolled. \\
-M & Common-mode shift in May (15 May--3 June 2026): simultaneous drop across all three backends (fez, kingston, marrakesh) distorts trends and lag correlations. & Test handling variants (detrending, window exclusion); lag-7 correlation is sensitive. \\
+M & Common-mode shift in May (15 May--3 June 2026): simultaneous drop across fez and kingston (fez window mean dropping by $-18.8\%$, kingston by $-34.1\%$) distorts trends and lag correlations. & Test handling variants (detrending, window exclusion); lag-7 correlation is sensitive. \\
 M & Autocorrelation-aware null tests \& placebo distributions: 0/16 storm and 0/72 lag tests survive FDR; $p_{\text{max}} = 0.849$. & Observed associations are indistinguishable from placebo and serial correlation. \\
 M & \code{init\_error} is 100\% NULL and \code{operational} is always true. & Initialisation error and operational reliability cannot be measured. \\
 M & Quarantine unevidenced: 0 retained rows; earlier QA rows were removed. & Bad-data control is argued from code and tests, not observed rejections. \\
@@ -652,6 +652,40 @@ Placebo & Kp shifted by +30 days so no causal pairing is expected; a check again
 \label{tab:glossary}
 \end{table}
 
+\section{Dashboard defect close-ups (Appendix C)}
+
+Crops from the 12-page PDF export; defect IDs match \code{known\_limitations.md}. No exported number is affected.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.54\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_nav_truncation.png}
+\caption{Navigation labels truncated on every page (C4).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.33\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_coherence_blank_kpi.png}
+\caption{``Readout $\div$ Init Error'' blank (\code{init\_error} NULL; C4, A6).}
+\end{subfigure}\\[0.5mm]
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_lag_truncated_chart.png}
+\caption{Lag chart: truncated labels; no category axis (C4, C5).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.40\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_coherence_empty_scatter.png}
+\caption{Scatter empty: \code{init\_error} 100\% NULL (A6).}
+\end{subfigure}\\[0.5mm]
+\begin{subfigure}[t]{0.86\textwidth}
+\centering
+\includegraphics[width=\linewidth]{crop_pipeline_blank_cards.png}
+\caption{Pipeline cards: ``(Blank)'' and truncated last-run date; counts are zero (C4).}
+\end{subfigure}
+\caption{Dashboard display defects, cropped from the PDF export.}
+\end{figure}
+
 \section{Full statistical tables (Appendix D)}
 
 \subsection{Full storm-contrast table (16 tests)}
@@ -685,39 +719,5 @@ $T_2/T_1$ & ibm\_marrakesh & $+0.78$ & [$-1.90$, $+3.28$] & 0.544 & 0.689 & 0.12
 \caption{Full 16-test storm versus quiet contrasts (Appendix D).}
 \label{tab:app_storm}
 \end{table}
-
-\section{Dashboard defect close-ups}
-
-Crops from the 12-page PDF export; defect IDs match \code{known\_limitations.md}. No exported number is affected.
-
-\begin{figure}[H]
-\centering
-\begin{subfigure}[t]{0.54\textwidth}
-\centering
-\includegraphics[width=\linewidth]{crop_nav_truncation.png}
-\caption{Navigation labels truncated on every page (C4).}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.33\textwidth}
-\centering
-\includegraphics[width=\linewidth]{crop_coherence_blank_kpi.png}
-\caption{``Readout $\div$ Init Error'' blank (\code{init\_error} NULL; C4, A6).}
-\end{subfigure}\\[0.5mm]
-\begin{subfigure}[t]{0.36\textwidth}
-\centering
-\includegraphics[width=\linewidth]{crop_lag_truncated_chart.png}
-\caption{Lag chart: truncated labels; no category axis (C4, C5).}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.40\textwidth}
-\centering
-\includegraphics[width=\linewidth]{crop_coherence_empty_scatter.png}
-\caption{Scatter empty: \code{init\_error} 100\% NULL (A6).}
-\end{subfigure}\\[0.5mm]
-\begin{subfigure}[t]{0.86\textwidth}
-\centering
-\includegraphics[width=\linewidth]{crop_pipeline_blank_cards.png}
-\caption{Pipeline cards: ``(Blank)'' and truncated last-run date; counts are zero (C4).}
-\end{subfigure}
-\caption{Dashboard display defects, cropped from the PDF export.}
-\end{figure}
 
 \end{document}
