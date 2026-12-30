@@ -126,12 +126,12 @@ All values are already generated in `deliverables/evidence/figures/step4_summary
 
 ### 3. Blocking: arXiv package + data availability
 - [x] arXiv source package built in `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz`: flattened `\graphicspath{{figures/}}`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures. Clean extraction compiled to 11 pp with no undefined references (2026-12-30).
-- [ ] Add actual repository URL/DOI (currently only "the project repository"). **Blocked on raw-data/repo decision and Zenodo DOI.**
+- [x] Added actual repository URL `\url{https://github.com/HassanNawaz14/Quantalytics}` to paper §VIII and report reproduction section; rebuilt both PDFs and arXiv package (2026-12-30). DOI still pending Zenodo upload.
 - [ ] Decide arXiv categories/endorsement (new submitters may need endorsement). **User action.**
 
 ### 4. Important public-release check
 - [x] Purged raw IBM exports (`data/Full_Load.rar`, `data/Incremental_*.csv`, `data/Latest_State.csv`, `data/sample/Sample_Full_Load.csv`, `data/sample/Sample_Incremental_Load.csv`) from all local branch history with `git filter-repo`, added them to `.gitignore`, force-pushed all 4 branches to origin, and updated code-snapshot references from `dd51b48` to rewritten commit `8913357` (2026-12-30).
-- [ ] **Caveat:** GitHub keeps closed-PR refs `refs/pull/1/head` and `refs/pull/2/head`, which still point to old commits containing the raw files (verified via `git ls-tree`; GitHub API refuses deletion: `refs/pull/* is read-only`). Repo is still public (~52 MB, PR refs retained). Need user decision: make repo private, delete/recreate repo, or ask GitHub Support to purge PR refs before linking repo URL. **Do not link public repo URL until resolved.**
+- [ ] **Residual exposure accepted by user (2026-12-30):** GitHub keeps closed-PR refs `refs/pull/1/head` and `refs/pull/2/head`, which still point to old commits containing the raw files (verified via `git ls-tree`; GitHub API refuses deletion: `refs/pull/* is read-only`). User instructed: leave repo as is and link it in the paper/report (URL now added). Raw files remaining reachable via PR refs: `data/Full_Load.rar`, `data/Incremental_20260925T093001Z_to_20260930T200523Z.csv`, `data/Latest_State.csv`, `data/sample/Sample_Full_Load.csv`, `data/sample/Sample_Incremental_Load.csv`.
 
 ### 5. Cleanup / optional
 - [x] Clean untracked `.aux/.log/.bbl/.out/.toc` build artifacts and add LaTeX artifacts to `.gitignore` (2026-12-30).
