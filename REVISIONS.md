@@ -1,6 +1,6 @@
 # Quantalytics: Remaining Revisions (Round 2)
 
-> **Status 2026-12-30:** Source propagation and QA are complete except R7.8 Zenodo DOI (blocked on upload), R7.6/B5 Q09 export (blocked on Databricks re-export), and R7.7 optional paper restructure (pipeline audit remains in body; paper 11 pp). See `plan.md` "Publication Readiness Audit" for the current open blockers (Zenodo DOI, arXiv categories, public-repo raw-data decision).
+> **Status 2026-12-30:** Source propagation and QA are complete; Zenodo DOI published at https://doi.org/10.5281/zenodo.25792432 and inserted into both documents (R7.8 DONE). Remaining: R7.6/B5 Q09 export (blocked on Databricks re-export), R7.7 optional paper restructure (pipeline audit remains in body; paper 11 pp), and arXiv submission categories/endorsement. GitHub closed-PR refs retain old raw-file commits by user decision.
 
 Follows `QUANTALYTICS_REVISION_TASKS.md` (round 1). Round 1 items A1–A9, C2, C6 and the Table III `p_circ` column are DONE and verified. Everything below is still open. Same ground rules as round 1: edit sources not PDFs, do not touch pipeline/dashboard code, keep seed `20261216`, propagate every changed number to paper, report, `fact_sheet.md`, `known_limitations.md` and `evidence/figures/*`, report results honestly (if a new analysis changes a conclusion, change the narrative).
 
@@ -84,8 +84,8 @@ Follows `QUANTALYTICS_REVISION_TASKS.md` (round 1). Round 1 items A1–A9, C2, C
 - Do this after all new content is in, to keep within the IEEE page budget.
 - Contributions list already leads with the reanalysis (done). Now shorten §III.C–D and §V.G to one compact paragraph each (26/26 success, idempotent replay, 33/36 replicated, 0 quarantine rows) and move **Table IV, the audit-artifact paragraph, the 1,095 pending NOAA rows, the Gold count reconciliation (482,527 and the 49-row explanation) and the dashboard rendering defects** to a new "Appendix: Pipeline audit details". Keep every cross-reference and table number valid.
 
-### R7.8 Zenodo DOI (C4): leave
-- Do **not** add a DOI until the author supplies it. Verify `deliverables/zenodo/` has `ZENODO_README.md` and `.zenodo.json`; if IBM raw rows are not redistributable under IBM terms, the package should contain derived daily tables only.
+### R7.8 Zenodo DOI (C4): DONE
+- Published package: https://doi.org/10.5281/zenodo.25792432; DOI added to paper §VIII, report reproduction section, and `ZENODO_README.md`. Package contains derived daily tables only.
 
 ---
 

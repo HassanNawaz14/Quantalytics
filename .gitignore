@@ -25,3 +25,5 @@ data/sample/Sample_Incremental_Load.csv
 *.toc
 *.bbl
 !deliverables/arxiv/Quantalytics_Research_Paper.bbl
+
+deliverables/zenodo.zip

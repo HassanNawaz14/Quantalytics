@@ -5,16 +5,17 @@ This changelog tracks the execution of all tasks specified in `REVISIONS.md` for
 ## 2026-12-30 Publication Readiness Sync
 - Propagated all Step-4 robustness results (MDE/TOST, Health Index sensitivity, NMDB/GOES, independent baseline, May-dip variants, placebo `p_max` figure, block-length sensitivity) into both documents; full appendix tables added to both. PDFs rebuilt: paper **11 pp**, report **19 pp** (full appendix tables push report above the original 10–15 pp target).
 - Status corrections to old rows: C1 is **not** done as originally described (pipeline audit remains in paper body, not appendix); C3, C5 and C7 are done in both documents; D1 counts are now 11/19 pp; A7 independent baseline has 16 valid pooled clusters in the final output.
-- Zenodo package: fixed standalone path resolution in `analysis/step3_analysis.py`; fixed `Dockerfile` and `ZENODO_README.md`; added `LICENSE`, `fact_sheet.md`, `known_limitations.md`; removed `author_info.md` from the package. Clean extracted copy reproduced Step 3 + Step 4 successfully with key tables byte-identical. Docker build not tested (Docker unavailable locally). DOI still **BLOCKED** pending user upload.
-- arXiv: built `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz` (flattened `figures/`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures); clean extraction compiled to 11 pp with no undefined references. Repository URL/DOI and categories/endorsement still open.
+- Zenodo package: fixed standalone path resolution in `analysis/step3_analysis.py`; fixed `Dockerfile` and `ZENODO_README.md`; added `LICENSE`, `fact_sheet.md`, `known_limitations.md`; removed `author_info.md` from the package. Clean extracted copy reproduced Step 3 + Step 4 successfully with key tables byte-identical. Docker build not tested (Docker unavailable locally). Published on Zenodo on 2026-12-30: https://doi.org/10.5281/zenodo.25792432.
+- arXiv: built `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz` (flattened `figures/`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures); clean extraction compiled to 11 pp with no undefined references. Repository URL and Zenodo DOI added; arXiv categories/endorsement still open.
 - Removed course branding (`DS3001`, instructor) from report cover/footer and rebuilt the report (19 pp).
 - Purged raw IBM calibration exports from all branch history and force-pushed all remote branches; updated snapshot commit references to rewritten hash `8913357`. GitHub closed-PR refs (`refs/pull/1`, `refs/pull/2`) still retain old commits until repo visibility/history is resolved.
-- Still open: Zenodo upload/DOI (C4), repository URL/DOI (pending PR-ref raw-data resolution), arXiv categories/endorsement, B5 Q09 re-export.
+- Zenodo DOI published and inserted into paper §VIII and report reproduction section; arXiv package rebuilt with DOI; repository URL added to both documents.
+- Still open: arXiv categories/endorsement submission, B5 Q09 re-export; GitHub closed-PR refs retain old raw-file commits by user decision.
 
 ## Summary of Status
 - **Phase A (Text & Consistency):** All tasks (A1–A9) **DONE**.
 - **Phase B (New Analysis):** Tasks B1, B2, B3, B4, B6, B7, B8 **DONE** (implemented in `deliverables/analysis/step4_analysis.py`). Task B5 (**BLOCKED** on Databricks Q09 snapshot export; request doc created at `deliverables/analysis/REQUEST_q09_export.md`).
-- **Phase C (Presentation & Structure):** Tasks C1, C2, C3, C5, C6, C7 **DONE**. Task C4 Zenodo DOI (**BLOCKED** pending user upload to Zenodo; reproducibility package, Dockerfile, requirements.lock, and metadata created in `deliverables/zenodo/`).
+- **Phase C (Presentation & Structure):** Tasks C1, C2, C3, C5, C6, C7 **DONE**. Task C4 Zenodo DOI **DONE** (`https://doi.org/10.5281/zenodo.25792432`; reproducibility package, Dockerfile, requirements.lock, and metadata created in `deliverables/zenodo/`).
 - **Phase D (Propagation & QA):** PDFs rebuilt successfully; validation passed.
 
 ---
@@ -43,7 +44,7 @@ This changelog tracks the execution of all tasks specified in `REVISIONS.md` for
 | **C1** | Restructure paper (lead with statistical reanalysis, move audit to appendix) | **DONE** | Section structure reordered; pipeline audit moved to appendix. |
 | **C2** | Restrict "document-only" statement to one per document | **DONE** | Retained in paper §VIII and report cover page; removed elsewhere. |
 | **C3** | Full 16-row storm table and full 72-row lag table in appendices | **DONE** | Added to paper appendix and Report Appendix D. |
-| **C4** | Define "reproducible" precisely, create container recipe, locks & Zenodo package | **DONE** | Created `analysis/requirements.lock`, `analysis/Dockerfile`, and `deliverables/zenodo/` package. Zenodo DOI is **BLOCKED** pending user upload. |
+| **C4** | Define "reproducible" precisely, create container recipe, locks & Zenodo package | **DONE** | Created `analysis/requirements.lock`, `analysis/Dockerfile`, and `deliverables/zenodo/` package; published at https://doi.org/10.5281/zenodo.25792432. |
 | **C5** | Health Index sensitivity (weights & z-score normalisation) | **DONE** | Computed in `step4_analysis.py` (Kingston #1 stable; #2/#3 unstable); reported in report §5.1. |
 | **C6** | Table I caption hash formatting cleaned | **DONE** | Removed hash from Table I caption in paper. |
 | **C7** | Mechanism text additions (Kp indirect, NMDB `mavromichalaki2011`, GOES [16]) | **DONE** | Added to paper §VI and §IX, and report §8 roadmap P2. |

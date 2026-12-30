@@ -94,7 +94,7 @@ Step 1 (request pack → you run queries/capture screenshots) → Steps 2–3 (f
 - [x] Step 5 — IEEE research paper — complete 2026-12-17 (`deliverables/paper/Quantalytics_Research_Paper.tex` + `refs.bib` + 8-page PDF; IEEEtran conference two-column; 4 tables, 4 figures (`fig2`–`fig5`); 21 verified references; appendix with definitions, estimators and evidence map; numbers audited against `fact_sheet.md` §7 and evidence CSVs)
 - [x] Step 6 — Review & package — complete 2026-12-17 (all revision tasks executed, both PDFs rebuilt, changelog written, pushed to `main`)
 - [ ] **Next Session / Post-Submission Roadmap:**
-  1. **Zenodo DOI:** Upload the reproducibility package (`deliverables/zenodo/`) to Zenodo, obtain DOI, and insert it into paper §VIII and report Appendix A.
+  1. **Zenodo DOI:** DONE (2026-12-30): published at https://doi.org/10.5281/zenodo.25792432 and inserted into paper §VIII and report reproduction section.
   2. **Q09 Qubit-Level Re-export:** Re-export full snapshot-level calibration rows (`q09_full_snapshots.csv`) using Databricks SQL and run the higher-power qubit panel regression model.
   3. **ArXiv Preparation & Submission Setup:** Package the IEEE research paper sources (`Quantalytics_Research_Paper.tex`, `refs.bib`, vector `.pdf` figures) into a clean tarball compliant with ArXiv LaTeX submission requirements (ensure `\bibliographystyle{IEEEtran}` and flattened inputs without subfolder references).
 
@@ -122,11 +122,11 @@ All values are already generated in `deliverables/evidence/figures/step4_summary
 - [x] `Dockerfile` and `ZENODO_README.md` now use package-relative paths; Docker build not run locally (Docker unavailable), but standalone local reproduction passed.
 - [x] README title matches the paper title; MIT `LICENSE` added; `author_info.md` removed from package; `fact_sheet.md` and `known_limitations.md` added.
 - [x] Paper §VIII reworded to distinguish the Zenodo archive (exports/fact sheet/limitations/tables/scripts/Dockerfile) from the repository evidence pack (dashboard PDF/renders/full evidence).
-- [ ] Upload package to Zenodo, mint DOI, insert DOI into paper §VIII, report Appendix A and Zenodo README. **Blocked on user upload/account.**
+- [x] Package published on Zenodo: DOI `https://doi.org/10.5281/zenodo.25792432`; DOI inserted into paper §VIII, report reproduction section, `ZENODO_README.md`; PDFs and arXiv package rebuilt (2026-12-30).
 
 ### 3. Blocking: arXiv package + data availability
 - [x] arXiv source package built in `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz`: flattened `\graphicspath{{figures/}}`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures. Clean extraction compiled to 11 pp with no undefined references (2026-12-30).
-- [x] Added actual repository URL `\url{https://github.com/HassanNawaz14/Quantalytics}` to paper §VIII and report reproduction section; rebuilt both PDFs and arXiv package (2026-12-30). DOI still pending Zenodo upload.
+- [x] Added actual repository URL `\url{https://github.com/HassanNawaz14/Quantalytics}` and Zenodo DOI `https://doi.org/10.5281/zenodo.25792432` to paper §VIII and report reproduction section; rebuilt both PDFs and arXiv package (2026-12-30).
 - [ ] Decide arXiv categories/endorsement (new submitters may need endorsement). **User action.**
 
 ### 4. Important public-release check
