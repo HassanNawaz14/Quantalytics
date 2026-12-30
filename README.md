@@ -1,9 +1,25 @@
 # Quantalytics
 
-**Data Analysis and Visualisation — Semester Project**
-**Phase 2: Apache Spark Bronze and Silver Lakehouse Pipeline**
+[![Research preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25804174.svg)](https://doi.org/10.5281/zenodo.25804174)
+[![Reproducibility package DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25792432.svg)](https://doi.org/10.5281/zenodo.25792432)
 
-Quantalytics studies the reliability of IBM quantum processors (QPUs) over time and compares their calibration measurements with NOAA space-weather observations. Phase 2 builds the Bronze and Silver layers on **Databricks, PySpark and Delta Lake** (Medallion architecture):
+**Independent research project** by Hafiz M. Hassan and Muhammad Aayan Ahmad (Department of Data Science, FAST NUCES Lahore), studying whether daily space-weather activity is associated with superconducting-qubit calibration quality on IBM Quantum processors.
+
+## Research outputs
+
+| Output | Link |
+| --- | --- |
+| Research paper (preprint) | [PDF](deliverables/paper/Quantalytics_Research_Paper.pdf) · [DOI 10.5281/zenodo.25804174](https://doi.org/10.5281/zenodo.25804174) |
+| Business report | [PDF](deliverables/business_report/Quantalytics_Business_Report.pdf) |
+| Reproducibility package (code + derived data) | [Zenodo](https://doi.org/10.5281/zenodo.25792432) · [`deliverables/zenodo/`](deliverables/zenodo/) |
+| arXiv source package | [`deliverables/Quantalytics_arXiv.tar.gz`](deliverables/Quantalytics_arXiv.tar.gz) |
+| Evidence, methods and limitations | [`deliverables/README.md`](deliverables/README.md) · [`deliverables/fact_sheet.md`](deliverables/fact_sheet.md) · [`deliverables/known_limitations.md`](deliverables/known_limitations.md) |
+
+**Headline result:** Using 480,012 calibration records from 468 qubits on three IBM 156-qubit backends, we find no credible evidence of a daily-scale association between space-weather indices and calibration quality after block-bootstrap uncertainty quantification and FDR control (0/16 storm tests and 0/72 lag correlations survive). T1 declines over the snapshot for all three backends. We also reproduce 33/36 dashboard measures and document the pipeline audit.
+
+## Phase 2 — Databricks Bronze and Silver lakehouse
+
+The repository also documents the underlying **Data Analysis and Visualisation — Semester Project, Phase 2: Apache Spark Bronze and Silver Lakehouse Pipeline** on **Databricks, PySpark and Delta Lake** (Medallion architecture):
 
 ```
 IBM Quantum API ─┐                                   ┌─ Bronze (raw, STRING) ─┐
