@@ -2,6 +2,12 @@
 
 This changelog tracks the execution of all tasks specified in `REVISIONS.md` for the IEEE research paper and the Business Report.
 
+## 2026-12-31 Publication Promotion Sync
+- Research paper preprint published on Zenodo: https://doi.org/10.5281/zenodo.25804174.
+- Root README now presents the research project, headline result, output links, and preprint/software DOI badges.
+- Added `CITATION.cff` with the preprint as preferred citation and the software package DOI.
+- Updated deliverables and reproducibility-package READMEs with the preprint DOI; created GitHub release `v1.0.0`.
+
 ## 2026-12-30 Publication Readiness Sync
 - Propagated all Step-4 robustness results (MDE/TOST, Health Index sensitivity, NMDB/GOES, independent baseline, May-dip variants, placebo `p_max` figure, block-length sensitivity) into both documents; full appendix tables added to both. PDFs rebuilt: paper **11 pp**, report **19 pp** (full appendix tables push report above the original 10–15 pp target).
 - Status corrections to old rows: C1 is **not** done as originally described (pipeline audit remains in paper body, not appendix); C3, C5 and C7 are done in both documents; D1 counts are now 11/19 pp; A7 independent baseline has 16 valid pooled clusters in the final output.

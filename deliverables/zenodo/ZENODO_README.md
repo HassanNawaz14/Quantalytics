@@ -48,4 +48,7 @@ Run all commands from the package root (the directory containing this README and
 - **NOAA Space Weather**: Planetary Kp and F10.7 series are public data from NOAA SWPC and the GFZ German Research Centre for Geosciences.
 
 ## Citation and DOI
-Please cite this archive and the accompanying IEEE research paper and business report. DOI: https://doi.org/10.5281/zenodo.25792432
+Please cite the research paper preprint and this reproducibility archive, and reference the business report where relevant:
+
+- Research paper preprint: https://doi.org/10.5281/zenodo.25804174
+- Reproducibility package (this archive): https://doi.org/10.5281/zenodo.25792432

@@ -58,10 +58,12 @@ deliverables/
 2. Optional: re-export `q09_daily_qubit_means.csv` using **Download full results** and add the missing `unit` column in the Q10 usage query.
 3. Step 6: cross-document consistency check and final packaging (both PDFs are now complete: business report 19 pp, IEEE paper 11 pp as of 2026-12-30).
 
-## Publication packaging status (2026-12-30)
+## Publication packaging status (2026-12-31)
 
 - `paper/Quantalytics_Research_Paper.tex` and `business_report/Quantalytics_Business_Report.tex` now include all Step-4 results and full appendix tables (`appendix_tables.tex` in each folder); both PDFs rebuilt with no undefined references.
 - `zenodo/` is a standalone reproducibility package: run `pip install -r analysis/requirements.lock`, then `python analysis/step3_analysis.py` and `python analysis/step4_analysis.py --variant all` from the package root. Clean extraction was tested and reproduced the key tables; Docker was not available locally.
 - `arxiv/` plus `../Quantalytics_arXiv.tar.gz` are the flattened arXiv source package (11 pp on clean compile).
-- Zenodo DOI published: https://doi.org/10.5281/zenodo.25792432 (inserted into paper/report; repository URL linked).
+- Research paper preprint published on Zenodo: https://doi.org/10.5281/zenodo.25804174.
+- Software/reproducibility package published on Zenodo: https://doi.org/10.5281/zenodo.25792432 (inserted into paper/report; repository URL linked).
+- Repository front page now links the paper DOI, software DOI, PDFs, evidence index, and `CITATION.cff`; GitHub release `v1.0.0` packages the release.
 - Remaining items: submit to arXiv (choose categories/endorsement); optional B5 Q09 re-export; GitHub closed-PR refs retain old raw-file commits by user decision.
