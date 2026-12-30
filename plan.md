@@ -118,24 +118,24 @@ All values are already generated in `deliverables/evidence/figures/step4_summary
 - [x] Rebuild PDFs (2026-12-30): paper 11 pp (only a benign 3.7 pt `\vbox` warning), report 19 pp (0 overfull/undefined warnings; above 10–15 pp target because appendix tables are full).
 
 ### 2. Blocking: fix and publish Zenodo package + DOI
-- [ ] `deliverables/zenodo/analysis/step3_analysis.py:53` resolves paths via `parents[2]`, expecting `deliverables/evidence/...`; archive layout is `analysis/` + `evidence/`, so runs fail after extraction.
-- [ ] `deliverables/zenodo/Dockerfile:4-8` and `ZENODO_README.md:23-28` use repo-only `deliverables/...` paths; fix for archive layout and test from a clean extracted copy.
-- [ ] `ZENODO_README.md:3` still uses old "Reproducible Medallion Warehouse" title; add `LICENSE` (MIT declared in `.zenodo.json`, no file); exclude `author_info.md` course/instructor info if appropriate.
-- [ ] Paper §VIII says evidence includes dashboard PDF/renders but Zenodo lacks screenshots and `fact_sheet.md`; add them or reword.
-- [ ] Upload package, mint DOI, insert into paper §VIII, report Appendix A, Zenodo README.
+- [x] `step3_analysis.py` now resolves `evidence/` relative to the package root (archive `analysis/`+`evidence/` or repo `deliverables/zenodo/`); clean extracted copy ran Step 3 and Step 4 successfully and reproduced all key tables identically (2026-12-30).
+- [x] `Dockerfile` and `ZENODO_README.md` now use package-relative paths; Docker build not run locally (Docker unavailable), but standalone local reproduction passed.
+- [x] README title matches the paper title; MIT `LICENSE` added; `author_info.md` removed from package; `fact_sheet.md` and `known_limitations.md` added.
+- [x] Paper §VIII reworded to distinguish the Zenodo archive (exports/fact sheet/limitations/tables/scripts/Dockerfile) from the repository evidence pack (dashboard PDF/renders/full evidence).
+- [ ] Upload package to Zenodo, mint DOI, insert DOI into paper §VIII, report Appendix A and Zenodo README. **Blocked on user upload/account.**
 
 ### 3. Blocking: arXiv package + data availability
-- [ ] Flatten `\graphicspath{{../evidence/figures/}}` (`Quantalytics_Research_Paper.tex:11`) to `figures/`; include `.bbl`/`.bib` + vector figures; compile clean tarball.
-- [ ] Add actual repository URL/DOI (currently only "the project repository").
-- [ ] Decide arXiv categories/endorsement (new submitters may need endorsement).
+- [x] arXiv source package built in `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz`: flattened `\graphicspath{{figures/}}`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures. Clean extraction compiled to 11 pp with no undefined references (2026-12-30).
+- [ ] Add actual repository URL/DOI (currently only "the project repository"). **Blocked on raw-data/repo decision and Zenodo DOI.**
+- [ ] Decide arXiv categories/endorsement (new submitters may need endorsement). **User action.**
 
 ### 4. Important public-release check
-- [ ] Public GitHub repo tracks raw IBM exports (`data/Full_Load.rar`, `data/Incremental_20260925T093001Z_to_20260930T200523Z.csv`) while Zenodo says raw IBM rows are not redistributable. Make repo private, remove from history, or confirm terms before linking it in the paper.
+- [ ] Public GitHub repo tracks raw IBM exports (`data/Full_Load.rar`, `data/Incremental_20260925T093001Z_to_20260930T200523Z.csv`) while Zenodo says raw IBM rows are not redistributable. Make repo private, remove from history, or confirm terms before linking it in the paper. **Still open; do not publish repo URL until resolved.**
 
 ### 5. Cleanup / optional
-- [ ] Clean untracked `.aux/.log/.bbl/.out/.toc` files and add LaTeX artifacts to `.gitignore`.
-- [ ] Sync `CHANGELOG.md`, `plan.md`, `deliverables/README.md`, `REVISIONS.md` statuses; record R-IDs.
-- [ ] Decide whether report cover keeps course/instructor line for public release.
+- [x] Clean untracked `.aux/.log/.bbl/.out/.toc` build artifacts and add LaTeX artifacts to `.gitignore` (2026-12-30).
+- [x] Sync `CHANGELOG.md`, `plan.md`, `deliverables/README.md`, `REVISIONS.md` statuses (2026-12-30).
+- [ ] Decide whether report footer/cover keeps course code `DS3001` for public release (instructor name already removed).
 - [ ] Optional/non-blocking: full Q09 re-export (Databricks; disclosed limitation), Q10 `unit` column, confirm Power BI capture time.
 
 **Recommended order:** 1) propagate Step-4 results into paper/report + rebuild → 2) fix/test Zenodo → 3) upload + DOI → 4) arXiv tarball + data-availability/repo wording.

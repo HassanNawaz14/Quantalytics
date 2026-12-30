@@ -1,5 +1,7 @@
 # Quantalytics: Remaining Revisions (Round 2)
 
+> **Status 2026-12-30:** Source propagation and QA are complete except R7.8 Zenodo DOI (blocked on upload), R7.6/B5 Q09 export (blocked on Databricks re-export), and R7.7 optional paper restructure (pipeline audit remains in body; paper 11 pp). See `plan.md` "Publication Readiness Audit" for the current open blockers (Zenodo DOI, arXiv categories, public-repo raw-data decision).
+
 Follows `QUANTALYTICS_REVISION_TASKS.md` (round 1). Round 1 items A1–A9, C2, C6 and the Table III `p_circ` column are DONE and verified. Everything below is still open. Same ground rules as round 1: edit sources not PDFs, do not touch pipeline/dashboard code, keep seed `20261216`, propagate every changed number to paper, report, `fact_sheet.md`, `known_limitations.md` and `evidence/figures/*`, report results honestly (if a new analysis changes a conclusion, change the narrative).
 
 ---

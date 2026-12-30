@@ -2,6 +2,13 @@
 
 This changelog tracks the execution of all tasks specified in `REVISIONS.md` for the IEEE research paper and the Business Report.
 
+## 2026-12-30 Publication Readiness Sync
+- Propagated all Step-4 robustness results (MDE/TOST, Health Index sensitivity, NMDB/GOES, independent baseline, May-dip variants, placebo `p_max` figure, block-length sensitivity) into both documents; full appendix tables added to both. PDFs rebuilt: paper **11 pp**, report **19 pp** (full appendix tables push report above the original 10–15 pp target).
+- Status corrections to old rows: C1 is **not** done as originally described (pipeline audit remains in paper body, not appendix); C3, C5 and C7 are done in both documents; D1 counts are now 11/19 pp; A7 independent baseline has 16 valid pooled clusters in the final output.
+- Zenodo package: fixed standalone path resolution in `analysis/step3_analysis.py`; fixed `Dockerfile` and `ZENODO_README.md`; added `LICENSE`, `fact_sheet.md`, `known_limitations.md`; removed `author_info.md` from the package. Clean extracted copy reproduced Step 3 + Step 4 successfully with key tables byte-identical. Docker build not tested (Docker unavailable locally). DOI still **BLOCKED** pending user upload.
+- arXiv: built `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz` (flattened `figures/`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures); clean extraction compiled to 11 pp with no undefined references. Repository URL/DOI and categories/endorsement still open.
+- Still open: Zenodo upload/DOI (C4), repository URL/DOI, raw IBM exports in the public GitHub repo, arXiv categories/endorsement, report footer course code decision, B5 Q09 re-export.
+
 ## Summary of Status
 - **Phase A (Text & Consistency):** All tasks (A1–A9) **DONE**.
 - **Phase B (New Analysis):** Tasks B1, B2, B3, B4, B6, B7, B8 **DONE** (implemented in `deliverables/analysis/step4_analysis.py`). Task B5 (**BLOCKED** on Databricks Q09 snapshot export; request doc created at `deliverables/analysis/REQUEST_q09_export.md`).

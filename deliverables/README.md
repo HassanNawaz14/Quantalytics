@@ -56,4 +56,11 @@ deliverables/
 
 1. Confirm Power BI capture time / last refresh in `evidence/screenshots/notes.md` (partially pre-filled; non-blocking).
 2. Optional: re-export `q09_daily_qubit_means.csv` using **Download full results** and add the missing `unit` column in the Q10 usage query.
-3. Step 6: cross-document consistency check and final packaging (both PDFs are now complete: business report 15 pp, IEEE paper 8 pp).
+3. Step 6: cross-document consistency check and final packaging (both PDFs are now complete: business report 19 pp, IEEE paper 11 pp as of 2026-12-30).
+
+## Publication packaging status (2026-12-30)
+
+- `paper/Quantalytics_Research_Paper.tex` and `business_report/Quantalytics_Business_Report.tex` now include all Step-4 results and full appendix tables (`appendix_tables.tex` in each folder); both PDFs rebuilt with no undefined references.
+- `zenodo/` is a standalone reproducibility package: run `pip install -r analysis/requirements.lock`, then `python analysis/step3_analysis.py` and `python analysis/step4_analysis.py --variant all` from the package root. Clean extraction was tested and reproduced the key tables; Docker was not available locally.
+- `arxiv/` plus `../Quantalytics_arXiv.tar.gz` are the flattened arXiv source package (11 pp on clean compile).
+- Remaining blockers: upload `zenodo/` to Zenodo and supply DOI; decide how to handle raw IBM exports tracked in the public repo before linking the repository URL; choose arXiv categories/endorsement.

@@ -9,3 +9,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# LaTeX build artifacts
+*.aux
+*.blg
+*.log
+*.out
+*.toc
+*.bbl
+!deliverables/arxiv/Quantalytics_Research_Paper.bbl
