@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite the research paper preprint and the reproducibility package."
+title: "Quantalytics: An Auditable Medallion Warehouse and Reproducible Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration"
+type: software
+authors:
+  - family-names: Hassan
+    given-names: Hafiz M.
+  - family-names: Ahmad
+    given-names: Muhammad Aayan
+version: 1.0.0
+date-released: "2026-12-31"
+license: MIT
+repository-code: "https://github.com/HassanNawaz14/Quantalytics"
+doi: 10.5281/zenodo.25792432
+keywords:
+  - superconducting qubits
+  - calibration data
+  - data warehouse
+  - medallion architecture
+  - space weather
+  - reproducibility
+preferred-citation:
+  type: article
+  title: "Quantalytics: An Auditable Medallion Warehouse and Reproducible Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration"
+  authors:
+    - family-names: Hassan
+      given-names: Hafiz M.
+    - family-names: Ahmad
+      given-names: Muhammad Aayan
+  year: 2026
+  journal: Zenodo
+  doi: 10.5281/zenodo.25804174
+  url: "https://doi.org/10.5281/zenodo.25804174"
