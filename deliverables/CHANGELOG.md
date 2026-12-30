@@ -7,7 +7,9 @@ This changelog tracks the execution of all tasks specified in `REVISIONS.md` for
 - Status corrections to old rows: C1 is **not** done as originally described (pipeline audit remains in paper body, not appendix); C3, C5 and C7 are done in both documents; D1 counts are now 11/19 pp; A7 independent baseline has 16 valid pooled clusters in the final output.
 - Zenodo package: fixed standalone path resolution in `analysis/step3_analysis.py`; fixed `Dockerfile` and `ZENODO_README.md`; added `LICENSE`, `fact_sheet.md`, `known_limitations.md`; removed `author_info.md` from the package. Clean extracted copy reproduced Step 3 + Step 4 successfully with key tables byte-identical. Docker build not tested (Docker unavailable locally). DOI still **BLOCKED** pending user upload.
 - arXiv: built `deliverables/arxiv/` and `deliverables/Quantalytics_arXiv.tar.gz` (flattened `figures/`, `appendix_tables.tex`, `refs.bib`, `.bbl`, `IEEEtran.cls`, 5 used vector figures); clean extraction compiled to 11 pp with no undefined references. Repository URL/DOI and categories/endorsement still open.
-- Still open: Zenodo upload/DOI (C4), repository URL/DOI, raw IBM exports in the public GitHub repo, arXiv categories/endorsement, report footer course code decision, B5 Q09 re-export.
+- Removed course branding (`DS3001`, instructor) from report cover/footer and rebuilt the report (19 pp).
+- Purged raw IBM calibration exports from all branch history and force-pushed all remote branches; updated snapshot commit references to rewritten hash `8913357`. GitHub closed-PR refs (`refs/pull/1`, `refs/pull/2`) still retain old commits until repo visibility/history is resolved.
+- Still open: Zenodo upload/DOI (C4), repository URL/DOI (pending PR-ref raw-data resolution), arXiv categories/endorsement, B5 Q09 re-export.
 
 ## Summary of Status
 - **Phase A (Text & Consistency):** All tasks (A1–A9) **DONE**.

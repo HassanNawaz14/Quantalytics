@@ -8,7 +8,7 @@
 |---|---|---|
 | Captured at (UTC) | `2026-12-16T00:19:41.639Z` | `inbox/q00_capture.csv` |
 | Captured by (Databricks user) | `l242610@lhr.nu.edu.pk` | `inbox/q00_capture.csv` |
-| Code snapshot | `dd51b48` (`chore/pause-ibm-schedule`) | repo |
+| Code snapshot | `8913357` (`chore/pause-ibm-schedule`) | repo |
 | Power BI export | `screenshots/Quantalytics_Report_PDF.pdf` (12 pages) | user export |
 | Page PNGs (rendered from the PDF) | `screenshots/p1_overview.png` … `p5_about.png` (1992×1152) | rendered |
 | Report date filter shown in PDF | 2/24/2026 – 10/21/2026 | PDF pages 1–11 |

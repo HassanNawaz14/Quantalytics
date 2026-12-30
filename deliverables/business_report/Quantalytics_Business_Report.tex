@@ -120,7 +120,7 @@
 \begin{tcolorbox}[enhanced,colback=lightteal,colframe=teal,boxrule=0pt,leftrule=2.5pt,arc=0.8mm,left=2.8mm,right=2.8mm,top=2mm,bottom=2mm]
 {\small\sffamily\bfseries\color{navy} EVIDENCE SNAPSHOT}\par\vspace{1mm}
 {\footnotesize
-Data captured 16 December 2026, 00:19 UTC \quad$\cdot$\quad Code commit \code{dd51b48} (\code{chore/pause-ibm-schedule})\\
+Data captured 16 December 2026, 00:19 UTC \quad$\cdot$\quad Code commit \code{8913357} (\code{chore/pause-ibm-schedule})\\
 IBM calibration window 24 Feb -- 19 Oct 2026 \quad$\cdot$\quad NOAA Kp window 1 Mar -- 25 Sep 2026 \quad$\cdot$\quad 480,012 calibration rows\\
 Recomputation: \code{deliverables/analysis/step3\_analysis.py}, seed 20261216 \quad$\cdot$\quad 10 result tables, 6 figures\par\vspace{1mm}
 \textbf{Document-only:} no pipeline, warehouse or dashboard code was changed to produce this report.}
@@ -143,7 +143,7 @@ Recomputation: \code{deliverables/analysis/step3\_analysis.py}, seed 20261216 \q
 \begin{tabularx}{\linewidth}{@{}>{\bfseries\color{greytext}}l@{\hspace{4mm}}X@{}}
 Document & Quantalytics Business Report, version 1.0 \\
 Date and audience & 17 December 2026; course assessors and project stakeholders \\
-Evidence snapshot & \code{2026-12-16T00:19:41Z}; code commit \code{dd51b48} \\
+Evidence snapshot & \code{2026-12-16T00:19:41Z}; code commit \code{8913357} \\
 Primary sources & 11 direct Databricks exports (Q00--Q10) and the 12-page Power BI PDF export \\
 Recomputation & \code{analysis/step3\_analysis.py} (seed 20261216; bootstrap 2,000; permutations 10,000) \\
 Companion document & IEEE two-column research paper \\
@@ -626,7 +626,7 @@ screenshots/ PDF and page PNGs & 12-page dashboard export and rendered pages \\
 \code{python deliverables/analysis/step3\_analysis.py}\\
 \code{python deliverables/analysis/step4\_analysis.py}
 \end{quote}
-The scripts regenerate every figure and table deterministically (seed 20261216; 2,000 bootstrap replicates in Step 3 and 5,000 for Step-4 variant/effect-bound estimates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). They were run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1 (pinned in \code{analysis/requirements.lock}; container recipe in \code{Dockerfile} at the package root); the frozen snapshot package is in \code{deliverables/zenodo/}. The code snapshot is commit \code{dd51b48} on branch \code{chore/pause-ibm-schedule}. The analysis is reproducible from the frozen exports and scripts; the live pipeline is not currently scheduled (the IBM collector was paused after 19 October and the job specification has an empty existing cluster ID).
+The scripts regenerate every figure and table deterministically (seed 20261216; 2,000 bootstrap replicates in Step 3 and 5,000 for Step-4 variant/effect-bound estimates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). They were run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1 (pinned in \code{analysis/requirements.lock}; container recipe in \code{Dockerfile} at the package root); the frozen snapshot package is in \code{deliverables/zenodo/}. The code snapshot is commit \code{8913357} on branch \code{chore/pause-ibm-schedule}. The analysis is reproducible from the frozen exports and scripts; the live pipeline is not currently scheduled (the IBM collector was paused after 19 October and the job specification has an empty existing cluster ID).
 
 \section{Glossary}
 

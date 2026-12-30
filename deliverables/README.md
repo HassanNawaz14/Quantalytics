@@ -10,7 +10,7 @@ The existing `Phase3/Quantalytics_Phase3_Architecture_FinOps_Report_2026-10-25.p
 ## Ground rules
 
 - **Document-only:** no changes to Gold/PBIP/ingestion or existing docs. Confirmed defects are documented as limitations (`known_limitations.md`, written in Step 2).
-- **Frozen snapshot:** code at commit `dd51b48` (`chore/pause-ibm-schedule`); data as-of date from the captured exports/screenshots.
+- **Frozen snapshot:** code at commit `8913357` (`chore/pause-ibm-schedule`); data as-of date from the captured exports/screenshots.
 - **Traceable numbers:** every figure in both documents traces to `fact_sheet.md` and an evidence file in `evidence/`.
 - **Toolchain:** MiKTeX (pdflatex/IEEEtran/latexmk); Python 3.11 (pandas, numpy, scipy, matplotlib, pypdf).
 

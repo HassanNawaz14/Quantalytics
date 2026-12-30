@@ -1,6 +1,6 @@
 # Quantalytics — Plan: Business Report + IEEE Research Paper
 
-**Status:** Active (saved 2026-12-16). The previous Phase 3 remediation roadmap is preserved in git history (commit `dd51b48`).
+**Status:** Active (saved 2026-12-16). The previous Phase 3 remediation roadmap is preserved in git history (commit `8913357`).
 **Deliverables:** (1) stakeholder-facing business report (PDF); (2) IEEE two-column research paper (PDF). The existing 13-page Phase 3 architecture/FinOps PDF remains as the technical appendix.
 **Approach:** Document-only, evidence-backed. No changes to Gold/PBIP/ingestion/existing docs; all confirmed defects are disclosed in `deliverables/known_limitations.md` and in both documents.
 
@@ -9,7 +9,7 @@
 - Two new documents: a **new** stakeholder-facing business report and an **IEEE-style research paper** built from a frozen evidence snapshot.
 - **No code fixes.** Known defects are documented as limitations, with evidence.
 - **Evidence is collected by the user** from Databricks and Power BI; analysis and writing are done here from the exported CSVs/screenshots.
-- **Frozen snapshot:** code at `dd51b48` (`chore/pause-ibm-schedule`); data as-of date recorded from the exports and screenshots.
+- **Frozen snapshot:** code at `8913357` (`chore/pause-ibm-schedule`); data as-of date recorded from the exports and screenshots.
 - **Page targets (confirm if different):** business report ~10–15 pages; IEEE paper ~6–8 pages, two-column.
 - No invented market, cost, or citation numbers. Missing FinOps actuals are shown as clearly labelled scenario estimates (referencing the Phase 3 PDF).
 
@@ -23,7 +23,7 @@
 
 ```
 deliverables/
-  README.md                     # index, snapshot date, commit pinned (dd51b48), how to reproduce
+  README.md                     # index, snapshot date, commit pinned (8913357), how to reproduce
   fact_sheet.md                 # single source of truth: every number + its evidence source (Step 2)
   known_limitations.md          # consolidated defect/data-quality register used by both documents (Step 2)
   analysis/
@@ -68,7 +68,7 @@ Cross-check exports against repo/Phase 3 PDF numbers; flag discrepancies before 
 ## Step 4 — New business report (PDF)
 
 Stakeholder-facing, ~10–15 pp:
-cover + document control (snapshot date, commit `dd51b48`, caveat box); executive summary; business context & objectives (BQ1–BQ4); solution overview (architecture diagram, Medallion, sources, dashboard); data foundation & governance (coverage, sampling, gaps, validation/quarantine/lineage); dashboard walkthrough by theme with real screenshots (pages that render correctly; defective visuals only in the limitations appendix); evidence-based findings with "what the data does/doesn't show"; FinOps & operations (actuals if provided, else labelled scenario estimates; automation status stated honestly); recommendations & roadmap (close NOAA gap, deploy/manage jobs, add init_error/gate metrics, fix Gold env logic, PBIP visual fixes); risks & limitations register; appendices (artefacts, evidence index, reproduction, glossary).
+cover + document control (snapshot date, commit `8913357`, caveat box); executive summary; business context & objectives (BQ1–BQ4); solution overview (architecture diagram, Medallion, sources, dashboard); data foundation & governance (coverage, sampling, gaps, validation/quarantine/lineage); dashboard walkthrough by theme with real screenshots (pages that render correctly; defective visuals only in the limitations appendix); evidence-based findings with "what the data does/doesn't show"; FinOps & operations (actuals if provided, else labelled scenario estimates; automation status stated honestly); recommendations & roadmap (close NOAA gap, deploy/manage jobs, add init_error/gate metrics, fix Gold env logic, PBIP visual fixes); risks & limitations register; appendices (artefacts, evidence index, reproduction, glossary).
 
 ## Step 5 — IEEE research paper (PDF)
 
@@ -130,7 +130,8 @@ All values are already generated in `deliverables/evidence/figures/step4_summary
 - [ ] Decide arXiv categories/endorsement (new submitters may need endorsement). **User action.**
 
 ### 4. Important public-release check
-- [ ] Public GitHub repo tracks raw IBM exports (`data/Full_Load.rar`, `data/Incremental_20260925T093001Z_to_20260930T200523Z.csv`) while Zenodo says raw IBM rows are not redistributable. Make repo private, remove from history, or confirm terms before linking it in the paper. **Still open; do not publish repo URL until resolved.**
+- [x] Purged raw IBM exports (`data/Full_Load.rar`, `data/Incremental_*.csv`, `data/Latest_State.csv`, `data/sample/Sample_Full_Load.csv`, `data/sample/Sample_Incremental_Load.csv`) from all local branch history with `git filter-repo`, added them to `.gitignore`, force-pushed all 4 branches to origin, and updated code-snapshot references from `dd51b48` to rewritten commit `8913357` (2026-12-30).
+- [ ] **Caveat:** GitHub keeps closed-PR refs `refs/pull/1/head` and `refs/pull/2/head`, which still point to old commits containing the raw files (verified via `git ls-tree`; GitHub API refuses deletion: `refs/pull/* is read-only`). Repo is still public (~52 MB, PR refs retained). Need user decision: make repo private, delete/recreate repo, or ask GitHub Support to purge PR refs before linking repo URL. **Do not link public repo URL until resolved.**
 
 ### 5. Cleanup / optional
 - [x] Clean untracked `.aux/.log/.bbl/.out/.toc` build artifacts and add LaTeX artifacts to `.gitignore` (2026-12-30).
