@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Quantalytics Step 4 - robustness, dip handling, effect bounds and Health Index sensitivity.
 
-Inputs  : deliverables/evidence/inbox/*.csv (frozen snapshot 2026-12-16)
-          deliverables/evidence/figures/table_*.csv (Step 3 primary tables)
-Outputs : deliverables/evidence/figures/step4_* tables/figures, step4_summary.md,
+Inputs  : evidence/inbox/*.csv (frozen snapshot 2026-12-16)
+          evidence/figures/table_*.csv (Step 3 primary tables)
+Outputs : evidence/figures/step4_* tables/figures, step4_summary.md,
           step4_run_log.txt
 
 Design notes

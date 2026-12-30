@@ -22,5 +22,5 @@
     "space weather",
     "reproducibility"
   ],
-  "notes": "Code commit dd51b48. Raw IBM quantum calibration rows excluded per platform terms; conformed derived aggregates and scripts included."
+  "notes": "Analysis code snapshot dd51b48, with standalone path-resolution fixes for this archive. Raw IBM quantum calibration rows excluded per platform terms; conformed derived aggregates and scripts included."
 }

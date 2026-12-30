@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Quantalytics Step 3 - independent statistical analysis and figures.
 
-Inputs  : deliverables/evidence/inbox/*.csv (frozen snapshot 2026-12-16)
-Outputs : deliverables/evidence/figures/*.csv, *.pdf, *.png, step3_summary.md, run_log.txt
+Inputs  : evidence/inbox/*.csv (frozen snapshot 2026-12-16)
+Outputs : evidence/figures/*.csv, *.pdf, *.png, step3_summary.md, run_log.txt
 
 Design notes
 ------------
@@ -50,9 +50,15 @@ START = pd.Timestamp("2026-02-24")
 END = pd.Timestamp("2026-10-19")
 GRID = pd.date_range(START, END, freq="D")  # 238 calendar days
 
-ROOT = Path(__file__).resolve().parents[2]
-INBOX = ROOT / "deliverables" / "evidence" / "inbox"
-OUT = ROOT / "deliverables" / "evidence" / "figures"
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+if (PACKAGE_ROOT / "evidence").is_dir():
+    EVIDENCE = PACKAGE_ROOT / "evidence"
+elif (PACKAGE_ROOT.parent / "evidence").is_dir():
+    EVIDENCE = PACKAGE_ROOT.parent / "evidence"
+else:
+    EVIDENCE = PACKAGE_ROOT.parent / "deliverables" / "evidence"
+INBOX = EVIDENCE / "inbox"
+OUT = EVIDENCE / "figures"
 
 COLORS = {
     "ibm_fez": "#0072B2",

@@ -1,6 +1,6 @@
 # Quantalytics: Zenodo Reproducibility Package
 
-This package contains the derived data tables, figure outputs, analysis scripts, and container definition for the study **"Quantalytics: A Reproducible Medallion Warehouse and Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration"**.
+This package contains the derived data tables, figure outputs, analysis scripts, and container definition for the study **"Quantalytics: An Auditable Medallion Warehouse and Reproducible Evidence-Based Reanalysis of Space-Weather Associations with Superconducting-Qubit Calibration"**.
 
 ## Contents
 
@@ -14,26 +14,31 @@ This package contains the derived data tables, figure outputs, analysis scripts,
    - `inbox/`: Conformed and aggregated database exports (`q00` through `q10`, excluding raw IBM API snapshot rows subject to IBM platform terms).
    - `figures/`: All 10 result tables (`table_*.csv`), auto-generated summaries (`step3_summary.md`, `step4_summary.md`), run logs, and vector/raster figure files (`fig1` through `fig6`, `step4_*`).
 
+3. **Reference documents**: `fact_sheet.md`, `known_limitations.md`, and `LICENSE` (MIT).
+
 ## Reproducing the Analysis
+
+Run all commands from the package root (the directory containing this README and the `analysis/` and `evidence/` folders).
 
 ### Option A: Local Python Environment
 1. Ensure Python 3.11.9 is installed.
 2. Install pinned dependencies:
    ```bash
-   pip install -r deliverables/zenodo/analysis/requirements.lock
+   pip install -r analysis/requirements.lock
    ```
-3. Run Step 3 then Step 4 from the repository root:
+3. Run Step 3 then Step 4. Outputs are written to `evidence/figures/` and overwrite the packaged copies:
    ```bash
-   python deliverables/zenodo/analysis/step3_analysis.py
-   python deliverables/zenodo/analysis/step4_analysis.py --variant all
+   python analysis/step3_analysis.py
+   python analysis/step4_analysis.py --variant all
    ```
+   The scripts resolve inputs and outputs relative to the package root, so they work after extraction and inside the repository (`deliverables/zenodo/`).
 
 ### Option B: Docker Container
-1. Build the container from the repository root:
+1. Build the container from the package root:
    ```bash
-   docker build -f deliverables/zenodo/Dockerfile -t quantalytics .
+   docker build -t quantalytics .
    ```
-2. Run the container:
+2. Build-time reproducibility check: the image runs Step 3 and Step 4 during the build, so a successful build indicates the scripts execute. To regenerate interactively:
    ```bash
    docker run --rm quantalytics
    ```
