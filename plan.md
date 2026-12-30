@@ -135,7 +135,7 @@ All values are already generated in `deliverables/evidence/figures/step4_summary
 ### 5. Cleanup / optional
 - [x] Clean untracked `.aux/.log/.bbl/.out/.toc` build artifacts and add LaTeX artifacts to `.gitignore` (2026-12-30).
 - [x] Sync `CHANGELOG.md`, `plan.md`, `deliverables/README.md`, `REVISIONS.md` statuses (2026-12-30).
-- [ ] Decide whether report footer/cover keeps course code `DS3001` for public release (instructor name already removed).
+- [x] Removed report footer course code `DS3001` and cover course/instructor block for public release; report rebuilt (19 pp, 2026-12-30).
 - [ ] Optional/non-blocking: full Q09 re-export (Databricks; disclosed limitation), Q10 `unit` column, confirm Power BI capture time.
 
 **Recommended order:** 1) propagate Step-4 results into paper/report + rebuild → 2) fix/test Zenodo → 3) upload + DOI → 4) arXiv tarball + data-availability/repo wording.
