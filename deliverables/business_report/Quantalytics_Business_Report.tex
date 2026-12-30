@@ -325,7 +325,7 @@ The Power BI report contains 12 pages: four core pages that map to BQ1--BQ4, sev
 \label{fig:exec}
 \end{figure}
 
-The Executive Summary condenses the report into six headline cards. The QPU Health Overview page (not shown) carries the operational cards: 480K calibration rows, 468 qubits measured, average T1 184.9 \mus, average T2 121.0 \mus, average readout error 2.66\% and Data Freshness 1,344 hours. The Backend Health Index ranks kingston at 100.0, marrakesh at 72.0 and fez at 68.2; the formula reproduces these values exactly from the exports. The index is a relative composite normalised to the best backend, not an external benchmark.
+The Executive Summary condenses the report into six headline cards. The QPU Health Overview page (not shown) carries the operational cards: 480K calibration rows, 468 qubits measured, average T1 184.9 \mus, average T2 121.0 \mus, average readout error 2.66\% and Data Freshness 1,344 hours. The Backend Health Index ranks kingston at 100.0, marrakesh at 72.0 and fez at 68.2; the formula reproduces these values exactly from the exports. The index is a relative composite normalised to the best backend, not an external benchmark. Sensitivity to alternative weights and $z$-score normalisation is reported in Appendix Table~\ref{tab:app_health}: kingston remains first under every scheme, while the second and third ranks swap under readout-heavy weights.
 
 \subsection{Reliability and coherence}
 \begin{figure}[htbp]
@@ -397,7 +397,7 @@ ibm\_marrakesh & 182.18 & 107.03 & 3.19\% & 0.59 & 72.0 & $-$6.01 [$-7.03$, $-5.
 \label{tab:descriptives}
 \end{table}
 
-Overall T1 averages 184.98 \mus, T2 120.98 \mus and readout error 2.66\%, matching the dashboard cards to rounding. Kingston has the highest average T1 and T2 and the lowest readout error; marrakesh has the highest readout error and the steepest T1 decline. T1 trends are negative in all three backends, with fez and marrakesh CIs excluding zero; T2 trends are mixed (fez $-$0.99, kingston $+1.28$, marrakesh $-$4.82 \mus\ per 30 days), and marrakesh readout error rises by 0.12 percentage points per 30 days. These are descriptive slopes over eight months and cannot be attributed to any single cause. Figure~\ref{fig:series} shows that the largest feature is a sharp, synchronised common-mode dip in May (15 May--3 June 2026) across fez and kingston (fez window mean dropping by $-18.8\%$, kingston by $-34.1\%$), whereas marrakesh barely moved ($-2.5\%$), rather than the shaded storm days.
+Overall T1 averages 184.98 \mus, T2 120.98 \mus and readout error 2.66\%, matching the dashboard cards to rounding. Kingston has the highest average T1 and T2 and the lowest readout error; marrakesh has the highest readout error and the steepest T1 decline. T1 trends are negative in all three backends, with fez and marrakesh CIs excluding zero; T2 trends are mixed (fez $-$0.99, kingston $+1.28$, marrakesh $-$4.82 \mus\ per 30 days), and marrakesh readout error rises by 0.12 percentage points per 30 days. These are descriptive slopes over eight months and cannot be attributed to any single cause. Figure~\ref{fig:series} shows that the largest feature is a sharp, synchronised common-mode dip in May (15 May--3 June 2026) across fez and kingston (fez window mean dropping by $-18.8\%$, kingston by $-34.1\%$), whereas marrakesh barely moved ($-2.5\%$), rather than the shaded storm days. The dip's cause is not established; excluding the window, adding a level-shift dummy, detrending or first-differencing leaves the pooled storm result non-significant and moves the lag-7 correlation between $-0.07$ and $+0.15$ (Appendix Table~\ref{tab:app_variants}).
 
 \begin{figure}[htbp]
 \centering
@@ -416,7 +416,7 @@ At qubit level the median mean T1 is 135.7 \mus\ (fez), 247.4 \mus\ (kingston) a
 \label{fig:forest}
 \end{figure}
 
-Across the 26 storm days and 84 quiet days with calibration data, pooled daily T1 is +2.02\% higher on storm days (188.89 vs 185.15 \mus; 95\% CI $-$2.19 to +6.29\%; permutation $p=0.336$; Hedges $g=0.215$). T2 is +0.82\% ($p=0.656$), readout error +2.41\% ($p=0.311$) and T2/T1 $-$0.90\% ($p=0.172$). Per-backend T1 contrasts are +1.26\% (fez, $p=0.582$), +0.98\% (kingston, $p=0.710$) and +3.82\% (marrakesh, $p=0.083$). None of the 16 tests survives BH-FDR correction; the only nominal $p<0.05$ result is a $-$3.44\% T2/T1 change for kingston ($p=0.028$, $q=0.44$). The dashboard's +2.2\% premium is reproduced under its backend-day definition (189.25 vs 185.18 \mus); the day-level estimate that respects shared weather is slightly smaller and not significant.
+Across the 26 storm days and 84 quiet days with calibration data, pooled daily T1 is +2.02\% higher on storm days (188.89 vs 185.15 \mus; 95\% CI $-$2.19 to +6.29\%; permutation $p=0.336$; Hedges $g=0.215$). T2 is +0.82\% ($p=0.656$), readout error +2.41\% ($p=0.311$) and T2/T1 $-$0.90\% ($p=0.172$). Per-backend T1 contrasts are +1.26\% (fez, $p=0.582$), +0.98\% (kingston, $p=0.710$) and +3.82\% (marrakesh, $p=0.083$). None of the 16 tests survives BH-FDR correction; the only nominal $p<0.05$ result is a $-$3.44\% T2/T1 change for kingston ($p=0.028$, $q=0.44$). The dashboard's +2.2\% premium is reproduced under its backend-day definition (189.25 vs 185.18 \mus); the day-level estimate that respects shared weather is slightly smaller and not significant. The pooled $T_1$ minimum detectable effect is 6.1\% (80\% power, $\alpha=0.05$); TOST equivalence versus $\pm5\%$ is not established, while equivalence versus $\pm10\%$ is (Appendix Table~\ref{tab:app_bounds}). Results are unchanged across block lengths 3, 7 and 14, the stationary bootstrap and automatic Politis--White block lengths (Appendix Table~\ref{tab:app_block}).
 
 \subsection{Lag associations}
 \begin{figure}[htbp]
@@ -426,7 +426,14 @@ Across the 26 storm days and 84 quiet days with calibration data, pooled daily T
 \label{fig:lags}
 \end{figure}
 
-Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; lags 0, 1, 2, 3, 5 and 7 days; $n=185$--198 daily pairs). None is FDR-significant. The strongest pooled T1 association is at lag 7: $r=0.125$ (95\% CI $-$0.041 to 0.284; $p=0.079$; $q=0.343$; Spearman 0.147). The strongest cell anywhere is marrakesh T1 at lag 1 ($r=0.174$, CI 0.014--0.334, $p=0.016$, $q=0.181$), and marrakesh T1 at lag 0 is $r=0.168$. F10.7 at lag 7 reaches $r=0.119$ ($p=0.088$). Across the max-statistic placebo distribution of $\max |r|$ over 211 circular shifts ($|s| \ge 14$), the observed maximum ($r=0.174$) yields $p_{\text{max}} = 0.849$. A placebo that shifts Kp by +30 days reaches $r=0.133$ ($p=0.066$), and a +60-day shift gives $r=-0.076$: the real ``signal'' is no larger than chance alignment with a displaced series. Lag-7 estimates rise to $r\approx0.17$--0.18 under alternative estimators (excluding thin-sampling days, snapshot weighting, using maximum Kp), with nominal $p<0.05$, but none survives FDR.
+Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; lags 0, 1, 2, 3, 5 and 7 days; $n=185$--198 daily pairs). None is FDR-significant. The strongest pooled T1 association is at lag 7: $r=0.125$ (95\% CI $-$0.041 to 0.284; $p=0.079$; $q=0.343$; Spearman 0.147). The strongest cell anywhere is marrakesh T1 at lag 1 ($r=0.174$, CI 0.014--0.334, $p=0.016$, $q=0.181$), and marrakesh T1 at lag 0 is $r=0.168$. F10.7 at lag 7 reaches $r=0.119$ ($p=0.088$). Across the max-statistic placebo distribution of $\max |r|$ over 211 circular shifts ($|s| \ge 14$), the observed maximum ($r=0.174$) yields $p_{\text{max}} = 0.849$. A placebo that shifts Kp by +30 days reaches $r=0.133$ ($p=0.066$), and a +60-day shift gives $r=-0.076$: the real ``signal'' is no larger than chance alignment with a displaced series. Lag-7 estimates rise to $r\approx0.17$--0.18 under alternative estimators (excluding thin-sampling days, snapshot weighting, using maximum Kp), with nominal $p<0.05$, but none survives FDR. Under the circular-shift null the strongest cell has $p_{\text{circ}}=0.080$ ($q_{\text{circ}}=0.875$) and no cell survives (0/72). Figure~\ref{fig:placebo} shows the max-statistic placebo distribution; Appendix Table~\ref{tab:app_lag_full} lists all 72 tests and Appendix Table~\ref{tab:app_variants} gives the May-dip handling variants.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{step4_placebo_max_distribution.pdf}
+\caption{Max-statistic placebo distribution of $\max|r|$ over the 72 lag cells for 211 circular Kp shifts ($|s|\ge14$). The observed maximum is 0.174 ($p_{\max}=0.849$).}
+\label{fig:placebo}
+\end{figure}
 
 \subsection{Event study}
 \begin{figure}[htbp]
@@ -436,7 +443,7 @@ Seventy-two lag tests were run (T1, T2 and readout; three backends plus pooled; 
 \label{fig:event}
 \end{figure}
 
-The 26 storm days form 17 clusters, of which 16 have a valid local baseline. Relative to that baseline, pooled T1 changes by +0.38\% on day 0 (95\% CI $-$4.61 to +5.63\%), +2.38\% on day +1 (CI $-$2.56 to +7.91\%) and +2.64\% on day +7 (CI $-$3.40 to +8.83\%); Offsets in days $-7$ to $-1$ are zero-centred by construction because they define the baseline. T2 on day +1 is +2.57\% (CI $-$2.50 to +8.32\%). Sensitivity checks confirm the null: using all 26 storm days gives day 0 $-$0.23\% and day +1 +0.92\%; the dashboard-style overall-mean normalisation gives +2.34\% and +3.53\%, showing that normalisation choice alone can manufacture a premium. An alternative storm definition (daily mean Kp $\geq$ 4 vs $<$ 2; 9 vs 100 days) gives T1 +3.16\% ($p=0.292$).
+The 26 storm days form 17 clusters, of which 16 have a valid local baseline. Relative to that baseline, pooled T1 changes by +0.38\% on day 0 (95\% CI $-$4.61 to +5.63\%), +2.38\% on day +1 (CI $-$2.56 to +7.91\%) and +2.64\% on day +7 (CI $-$3.40 to +8.83\%); Offsets in days $-7$ to $-1$ are zero-centred by construction because they define the baseline. T2 on day +1 is +2.57\% (CI $-$2.50 to +8.32\%). Sensitivity checks confirm the null: using all 26 storm days gives day 0 $-$0.23\% and day +1 +0.92\%; the dashboard-style overall-mean normalisation gives +2.34\% and +3.53\%, showing that normalisation choice alone can manufacture a premium. An alternative storm definition (daily mean Kp $\geq$ 4 vs $<$ 2; 9 vs 100 days) gives T1 +3.16\% ($p=0.292$). An independent pre-trend baseline ($-21$ to $-8$ days) yields 16 valid pooled clusters with T1 day 0 of +3.41\% (CI $-$2.88 to +9.78\%) and day +1 of +5.39\% (CI $-$0.76 to +11.61\%); two June baselines overlap the May dip, and excluding dip days reduces the offsets.
 
 \Needspace{6\baselineskip}
 \subsection{Pipeline reliability}
@@ -548,7 +555,7 @@ P1 & Repair the Power BI report: blank cards, truncated navigation and axis labe
 P2 & Add row-level QA for T2 $>$ 2$\times$T1 and extreme T2/T1 qubits; document the rule in Silver. & Rule documented; outlier counts reproducible from Gold. \\
 P2 & Run a quarantine drill with known invalid records and retain evidence (rows, error reasons). & \code{fact\_quarantine} populated and reconciled. \\
 P2 & Re-export the full qubit-day table (\code{q09}); add the \code{unit} column to the usage export and track DBU cost via billing usage. & Complete exports; cost per ingested row reported from billing. \\
-P2 & Re-run the space-weather analysis on a longer Kp overlap with a pre-registered day-level model (block bootstrap, FDR, placebo). & Pre-registered analysis plan; results reported with CIs. \\
+P2 & Re-run the space-weather analysis on a longer Kp overlap with a pre-registered day-level model (block bootstrap, FDR, placebo), adding neutron-monitor counts (NMDB), GOES proton flux and a snapshot-level qubit panel. & Pre-registered analysis plan; results reported with CIs. \\
 \midrule
 P3 & Add live monitoring and alerts for coverage, freshness, null rates and calibration drift; extend to more backends and gate-error data. & Alerts firing on test conditions; drift dashboard in use. \\
 \bottomrule
@@ -563,7 +570,7 @@ P3 & Add live monitoring and alerts for coverage, freshness, null rates and cali
 \Needspace{7\baselineskip}
 \section{Risks and limitations}
 
-\textbf{What this report does not claim.} It does not claim that space weather causes calibration changes, that observed associations are validated, that the pipeline runs on a deployed schedule, that monitoring is live, or that costs are billed amounts. It does not claim quarantined bad data has been demonstrated, qubit-day trends were analysed, or anything about Kp after 25 September 2026. Where dashboard and recomputation disagree, the recomputed result and its uncertainty take precedence.
+\textbf{What this report does not claim.} It does not claim that space weather causes calibration changes, that observed associations are validated, that the pipeline runs on a deployed schedule, that monitoring is live, or that costs are billed amounts. It does not claim quarantined bad data has been demonstrated, qubit-day trends were analysed, or anything about Kp after 25 September 2026. Where dashboard and recomputation disagree, the recomputed result and its uncertainty take precedence. Kp is a coarse, planetary, mostly mid-latitude index; more direct exposures are neutron-monitor counts (NMDB) and GOES proton flux, which future analyses should pair with a snapshot-level qubit panel and local magnetometer data.
 
 \begin{table}[H]
 \centering
@@ -622,7 +629,7 @@ screenshots/ PDF and page PNGs & 12-page dashboard export and rendered pages \\
 \code{python deliverables/analysis/step3\_analysis.py}\\
 \code{python deliverables/analysis/step4\_analysis.py}
 \end{quote}
-The scripts regenerate every figure and table deterministically (seed 20261216; 2,000 bootstrap replicates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). They were run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1 (pinned in \code{analysis/requirements.lock}; container recipe in \code{analysis/Dockerfile}); the frozen snapshot package is in \code{deliverables/zenodo/}. The code snapshot is commit \code{dd51b48} on branch \code{chore/pause-ibm-schedule}. The analysis is reproducible from the frozen exports and scripts; the live pipeline is not currently scheduled (the IBM collector was paused after 19 October and the job specification has an empty existing cluster ID).
+The scripts regenerate every figure and table deterministically (seed 20261216; 2,000 bootstrap replicates in Step 3 and 5,000 for Step-4 variant/effect-bound estimates with 7-day circular blocks; 10,000 day-level permutations; BH-FDR). They were run with Python 3.11.9, pandas 3.0.6, numpy 2.4.6, scipy 1.17.1 and matplotlib 3.11.1 (pinned in \code{analysis/requirements.lock}; container recipe in \code{analysis/Dockerfile}); the frozen snapshot package is in \code{deliverables/zenodo/}. The code snapshot is commit \code{dd51b48} on branch \code{chore/pause-ibm-schedule}. The analysis is reproducible from the frozen exports and scripts; the live pipeline is not currently scheduled (the IBM collector was paused after 19 October and the job specification has an empty existing cluster ID).
 
 \section{Glossary}
 
@@ -686,38 +693,6 @@ Crops from the 12-page PDF export; defect IDs match \code{known\_limitations.md}
 \caption{Dashboard display defects, cropped from the PDF export.}
 \end{figure}
 
-\section{Full statistical tables (Appendix D)}
-
-\subsection{Full storm-contrast table (16 tests)}
-Table~\ref{tab:app_storm} presents all 16 storm-versus-quiet daily tests (4 metrics $\times$ 4 series) with circular-shift $p_{\text{circ}}$ and BH-FDR $q$ values.
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabular}{llrrrrrr}
-\toprule
-Metric & Series & $\Delta$ (\%) & 95\% CI (\%) & $p$ & $p_{\text{circ}}$ & $g$ & $q$ \\
-\midrule
-$T_1$ & pooled & $+2.02$ & [$-2.19$, $+6.29$] & 0.336 & 0.374 & 0.215 & 0.569 \\
-$T_1$ & ibm\_fez & $+1.26$ & [$-2.89$, $+5.35$] & 0.582 & 0.609 & 0.122 & 0.716 \\
-$T_1$ & ibm\_kingston & $+0.98$ & [$-3.69$, $+5.36$] & 0.710 & 0.609 & 0.088 & 0.757 \\
-$T_1$ & ibm\_marrakesh & $+3.82$ & [$-0.03$, $+7.44$] & 0.083 & 0.286 & 0.404 & 0.442 \\
-$T_2$ & pooled & $+0.82$ & [$-2.65$, $+4.37$] & 0.656 & 0.714 & 0.100 & 0.750 \\
-$T_2$ & ibm\_fez & $+0.54$ & [$-2.57$, $+3.47$] & 0.770 & 0.761 & 0.061 & 0.770 \\
-$T_2$ & ibm\_kingston & $-2.38$ & [$-6.18$, $+1.12$] & 0.274 & 0.353 & $-0.260$ & 0.569 \\
-$T_2$ & ibm\_marrakesh & $+4.65$ & [$-0.98$, $+9.82$] & 0.116 & 0.382 & 0.373 & 0.466 \\
-Readout & pooled & $+2.41$ & [$-1.83$, $+6.73$] & 0.311 & 0.534 & 0.222 & 0.569 \\
-Readout & ibm\_fez & $+9.00$ & [$-0.43$, $+18.1$] & 0.060 & 0.437 & 0.437 & 0.442 \\
-Readout & ibm\_kingston & $+3.66$ & [$-4.45$, $+11.9$] & 0.385 & 0.521 & 0.187 & 0.569 \\
-Readout & ibm\_marrakesh & $-3.55$ & [$-9.68$, $+2.30$] & 0.309 & 0.492 & $-0.230$ & 0.569 \\
-$T_2/T_1$ & pooled & $-0.90$ & [$-2.10$, $+0.36$] & 0.172 & 0.193 & $-0.310$ & 0.552 \\
-$T_2/T_1$ & ibm\_fez & $-0.70$ & [$-2.09$, $+0.77$] & 0.391 & 0.500 & $-0.210$ & 0.569 \\
-$T_2/T_1$ & ibm\_kingston & $-3.44$ & [$-6.08$, $-0.58$] & 0.028 & 0.063 & $-0.515$ & 0.442 \\
-$T_2/T_1$ & ibm\_marrakesh & $+0.78$ & [$-1.90$, $+3.28$] & 0.544 & 0.689 & 0.126 & 0.716 \\
-\bottomrule
-\end{tabular}
-\caption{Full 16-test storm versus quiet contrasts (Appendix D).}
-\label{tab:app_storm}
-\end{table}
+\input{appendix_tables}
 
 \end{document}
