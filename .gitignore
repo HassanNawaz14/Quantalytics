@@ -10,6 +10,13 @@ __pycache__/
 .venv/
 venv/
 
+# Raw IBM calibration exports (not redistributable; kept locally only)
+data/Full_Load.rar
+data/Incremental_*.csv
+data/Latest_State.csv
+data/sample/Sample_Full_Load.csv
+data/sample/Sample_Incremental_Load.csv
+
 # LaTeX build artifacts
 *.aux
 *.blg
